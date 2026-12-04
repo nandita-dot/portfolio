@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/500.css";
+@import "@fontsource/public-sans/600.css";
+@import "@fontsource/public-sans/700.css";
+
+:root {
+  --bg-ink: #0F1222;
+  --bg-panel: #171B33;
+  --bg-panel-elevated: #1E2340;
+  --border-line: #2A3052;
+  --text-primary: #E8EAF6;
+  --text-muted: #9AA1C4;
+  --accent-violet: #8B7CFF;
+  --accent-amber: #FFB86B;
+
+  --radius-card: 20px;
+  --radius-pill: 9999px;
+  --radius-chip: 8px;
+
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Public Sans", system-ui, -apple-system, sans-serif;
+
+  --mx: 50vw;
+  --my: 38vh;
+  --spotlight-opacity: 0;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-ink);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-ink);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.65;
+    overflow-x: clip;
+    min-height: 100svh;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-violet);
+    outline-offset: 3px;
+  }
+}
+
+/* Fluid type helpers */
+.text-hero-title {
+  font-size: clamp(2.65rem, 6.2vw + 1rem, 5.5rem);
+  line-height: 1.02;
+}
+
+.text-section-title {
+  font-size: clamp(1.75rem, 2.4vw + 1rem, 2.5rem);
+  line-height: 1.15;
+}
+
+.text-card-title {
+  font-size: clamp(1.18rem, 0.8vw + 0.96rem, 1.4rem);
+  line-height: 1.25;
+}
+
+.text-lead {
+  font-size: clamp(1.0625rem, 0.7vw + 0.9rem, 1.3125rem);
+  line-height: 1.55;
+}
+
+/* Cursor spotlight + fine grid reveal */
+.spotlight-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--spotlight-opacity);
+  transition: opacity 320ms ease;
+  background:
+    radial-gradient(
+      480px circle at var(--mx) var(--my),
+      rgba(139, 124, 255, 0.065),
+      rgba(139, 124, 255, 0.018) 44%,
+      transparent 72%
+    );
+}
+
+.spotlight-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: calc(var(--spotlight-opacity) * 0.34);
+  background-image:
+    linear-gradient(to right, rgba(42, 48, 82, 0.42) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 48, 82, 0.42) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.3) 50%,
+    transparent 78%
+  );
+}
+
+/* Hide native cursor only when custom cursor is active on fine pointer */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.custom-cursor-enabled,
+  html.custom-cursor-enabled body,
+  html.custom-cursor-enabled a,
+  html.custom-cursor-enabled button,
+  html.custom-cursor-enabled [role="button"],
+  html.custom-cursor-enabled [role="tab"] {
+    cursor: none !important;
+  }
+
+  html.custom-cursor-enabled input,
+  html.custom-cursor-enabled textarea,
+  html.custom-cursor-enabled select,
+  html.custom-cursor-enabled option,
+  html.custom-cursor-enabled [contenteditable="true"] {
+    cursor: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .spotlight-backdrop,
+  .spotlight-grid {
+    display: none;
+  }
+}
+
+/* Custom scrollbar (subtle dark) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0F1222;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A3052;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3B4370;
+}

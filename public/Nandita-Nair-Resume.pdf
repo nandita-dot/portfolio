@@ -1,0 +1,136 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 8099 >>
+stream
+BT /F2 14.5 Tf 1 0 0 1 246 760.0 Tm (NANDITA NAIR) Tj ET
+BT /F1 8.5 Tf 1 0 0 1 194 747.5 Tm (Bangalore, Karnataka  |  nanditanair1805@gmail.com) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 102 737.0 Tm (LinkedIn: linkedin.com/in/nandita-nair-n  |  GitHub: github.com/nandita-dot  |  LeetCode: leetcode.com/u/nandita1805) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 42 726.0 Tm (EDUCATION) Tj ET
+0.5 w 0.25 0.25 0.25 RG 42 722.8 m 570 722.8 l S
+BT /F2 8.8 Tf 1 0 0 1 42 713.3 Tm (Acharya Institute of Technology) Tj ET
+BT /F3 8.4 Tf 1 0 0 1 485.328 713.3 Tm (September 2023 - 2027) Tj ET
+BT /F3 8.5 Tf 1 0 0 1 42 703.3 Tm (Bachelor of Engineering in Computer Science and Engineering) Tj ET
+BT /F2 8.5 Tf 1 0 0 1 516.96 703.3 Tm (CGPA: 9.33/10) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 42 692.3 Tm (TECHNICAL SKILLS) Tj ET
+0.5 w 0.25 0.25 0.25 RG 42 689.1 m 570 689.1 l S
+BT /F2 8.3 Tf 1 0 0 1 42 679.6 Tm (Programming:) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 128 679.6 Tm (Java, Python, C++, C, SQL, JavaScript) Tj ET
+BT /F2 8.3 Tf 1 0 0 1 42 669.8 Tm (Frontend:) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 128 669.8 Tm (HTML, CSS, Responsive UI Development) Tj ET
+BT /F2 8.3 Tf 1 0 0 1 42 660.0 Tm (Backend:) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 128 660.0 Tm (Spring Boot, Spring Data JPA, Hibernate, REST APIs, FastAPI, JDBC) Tj ET
+BT /F2 8.3 Tf 1 0 0 1 42 650.2 Tm (Databases:) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 128 650.2 Tm (MySQL, SQLite, Relational Database Design, SQL Joins, Transactions) Tj ET
+BT /F2 8.3 Tf 1 0 0 1 42 640.4 Tm (Tools & Platforms:) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 128 640.4 Tm (Git, GitHub, Linux, Docker, Docker Compose, GitHub Actions, Postman) Tj ET
+BT /F2 8.3 Tf 1 0 0 1 42 630.6 Tm (Core Concepts:) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 128 630.6 Tm (Data Structures and Algorithms \(350+ LeetCode problems\), OOP, DBMS, OS, Computer Networks) Tj ET
+BT /F2 8.3 Tf 1 0 0 1 42 620.8 Tm (AI/ML:) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 128 620.8 Tm (NLP, BERTopic, VADER, Transformers, Random Forest, TreeSHAP, Streamlit, Plotly) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 42 602.0 Tm (PROJECTS) Tj ET
+0.5 w 0.25 0.25 0.25 RG 42 598.8 m 570 598.8 l S
+BT /F2 8.8 Tf 1 0 0 1 42 589.3 Tm (VAAYANA - Local-First Educational Desktop Application) Tj ET
+BT /F3 8.3 Tf 1 0 0 1 514.224 589.3 Tm (2026 - Present) Tj ET
+BT /F3 8.2 Tf 1 0 0 1 42 579.8 Tm (React, TypeScript, Electron, FastAPI, SQLite, IndexedDB, GitHub Actions) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 569.8 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 569.8 Tm (Designed and shipped a cross-platform educational desktop application for a Kerala government school,) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 560.0 Tm (creating interactive learning experiences for Malayalam-medium Class 4 students across Maths, EVS, and) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 550.2 Tm (English.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 540.4 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 540.4 Tm (Developed subject-based classroom interfaces and integrated the frontend with a FastAPI backend to support) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 530.6 Tm (interactive learning workflows.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 520.8 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 520.8 Tm (Implemented local-first data management using SQLite and IndexedDB, enabling classroom use without student) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 511.0 Tm (accounts or dependence on a cloud database.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 501.2 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 501.2 Tm (Packaged the application for Windows and Linux using Electron and configured automated release and update) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 491.4 Tm (workflows through GitHub Actions.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 481.6 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 481.6 Tm (Deployed and tested the application in a real classroom environment, gathering feedback from teachers and) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 471.8 Tm (students.) Tj ET
+BT /F2 8.8 Tf 1 0 0 1 42 460.0 Tm (Customer Feedback Intelligence System) Tj ET
+BT /F3 8.2 Tf 1 0 0 1 42 450.5 Tm (Python, BERTopic, Transformers, spaCy, VADER, Random Forest, TreeSHAP, Streamlit, Plotly) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 440.5 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 440.5 Tm (Engineered an NLP pipeline to analyse 535K+ dated customer reviews spanning 2011-2020.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 430.7 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 430.7 Tm (Combined VADER sentiment analysis with BERTopic using embeddings, UMAP, and HDBSCAN to discover and label) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 420.9 Tm (emerging customer issues.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 411.1 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 411.1 Tm (Tracked temporal issue drift using cosine similarity between topic distributions and performed SKU-level) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 401.3 Tm (analysis to identify product-specific hotspots.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 391.5 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 391.5 Tm (Developed a Random Forest model for escalation prediction, using TreeSHAP for interpretability and PR-AUC) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 381.7 Tm (with Purged Walk-Forward Cross-Validation for evaluation.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 371.9 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 371.9 Tm (Designed severity scoring and corrective-action recommendations using review volume growth, negative) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 362.1 Tm (sentiment shifts, and issue persistence; presented insights through a Streamlit and Plotly dashboard.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 352.3 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 352.3 Tm (Prepared a research paper based on the system for submission.) Tj ET
+BT /F2 8.8 Tf 1 0 0 1 42 340.5 Tm (Revia - Food Recognition and Recipe Recommendation) Tj ET
+BT /F3 8.2 Tf 1 0 0 1 42 331.0 Tm (HTML, CSS, JavaScript, Gemini Multimodal API) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 321.0 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 321.0 Tm (Built a web application that identifies ingredients from food images using a multimodal API and Base64) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 311.2 Tm (image encoding.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 301.4 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 301.4 Tm (Integrated structured JSON-based recipe generation, dynamic recipe cards, asynchronous API handling, error) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 291.6 Tm (handling, and persistent theme preferences using localStorage.) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 42 271.8 Tm (ACHIEVEMENTS) Tj ET
+0.5 w 0.25 0.25 0.25 RG 42 268.6 m 570 268.6 l S
+BT /F1 8.3 Tf 1 0 0 1 46 259.1 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 259.1 Tm (Top 10 National Team - IBM National Hackathon 2026: Developed RoadSafe India, a road-safety intelligence) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 249.3 Tm (platform; contributed to frontend development, UX design, testing, and quality assurance \(QA\).) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 239.5 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 239.5 Tm (1st Runner-Up - IDEATHON 2024.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 229.7 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 229.7 Tm (CoCubes: Scored 615 and secured 6th rank.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 219.9 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 219.9 Tm (Smart India Hackathon 2025: Shortlisted at the college level.) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 42 201.1 Tm (LEADERSHIP AND POSITIONS OF RESPONSIBILITY) Tj ET
+0.5 w 0.25 0.25 0.25 RG 42 197.9 m 570 197.9 l S
+BT /F1 8.3 Tf 1 0 0 1 46 188.4 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 188.4 Tm (Technical Head, Student Council: Led technical initiatives and coordinated technical teams for student) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 178.6 Tm (council.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 168.8 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 168.8 Tm (Class Representative \(7 Semesters\): Served as liaison between faculty and 60+ students, coordinating) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 159.0 Tm (academic communication and student concerns.) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 46 149.2 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 149.2 Tm (Model United Nations Participant: Strengthened negotiation, teamwork, and public-speaking skills.) Tj ET
+BT /F2 9.5 Tf 1 0 0 1 42 130.4 Tm (CERTIFICATIONS) Tj ET
+0.5 w 0.25 0.25 0.25 RG 42 127.2 m 570 127.2 l S
+BT /F1 8.3 Tf 1 0 0 1 46 117.7 Tm (-) Tj ET
+BT /F1 8.3 Tf 1 0 0 1 55 117.7 Tm (Google Cloud Associate Cloud Engineer \(ACE\) - In Progress.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000261 00000 n 
+0000008412 00000 n 
+0000008482 00000 n 
+0000008557 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+8635
+%%EOF
