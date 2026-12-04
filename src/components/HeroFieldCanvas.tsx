@@ -25,6 +25,7 @@ interface FieldNode {
   driftSpeed: number;
   driftAmp: number;
   isHollowOrDashed: boolean;
+  priority: number;
   project?: PortfolioItem;
 }
 
@@ -32,6 +33,13 @@ interface HoveredNodeInfo {
   project: PortfolioItem;
   x: number;
   y: number;
+}
+
+interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 
 const CLUSTERS: SkillCluster[] = [
@@ -42,65 +50,76 @@ const CLUSTERS: SkillCluster[] = [
   'Hardware and IoT',
 ];
 
-// Normalized (0..1) cluster centers for desktop vs narrow viewports
-const DESKTOP_CLUSTER_CENTERS: Record<SkillCluster, [number, number]> = {
-  'AI/ML': [0.71, 0.17],
-  Backend: [0.89, 0.44],
-  Data: [0.64, 0.61],
-  'Systems and tools': [0.56, 0.28],
-  'Hardware and IoT': [0.84, 0.86],
+// Normalized anchors scoped strictly inside the right-side graph panel (0..1)
+const CLUSTER_CENTERS: Record<SkillCluster, [number, number]> = {
+  'AI/ML': [0.36, 0.26],
+  Backend: [0.68, 0.44],
+  Data: [0.36, 0.62],
+  'Systems and tools': [0.70, 0.22],
+  'Hardware and IoT': [0.68, 0.78],
 };
 
-const COMPACT_CLUSTER_CENTERS: Record<SkillCluster, [number, number]> = {
-  'AI/ML': [0.16, 0.81],
-  Backend: [0.84, 0.81],
-  Data: [0.50, 0.95],
-  'Systems and tools': [0.16, 0.10],
-  'Hardware and IoT': [0.84, 0.10],
+const PROJECT_ANCHORS: Record<string, [number, number]> = {
+  'issue-escalation-research': [0.24, 0.16],
+  'customer-feedback-intelligence': [0.54, 0.22],
+  roadsafe: [0.80, 0.17],
+  vaayana: [0.20, 0.46],
+  ledgerflow: [0.50, 0.49],
+  movieverse: [0.80, 0.47],
+  revia: [0.24, 0.76],
+  'butterfly-claw-clip': [0.52, 0.80],
+  'sensor-drift-chapter': [0.79, 0.74],
 };
 
-// Fixed normalized anchors for the public named project/research nodes
-const DESKTOP_PROJECT_ANCHORS: Record<string, [number, number]> = {
-  vaayana: [0.59, 0.46],
-  'customer-feedback-intelligence': [0.74, 0.25],
-  roadsafe: [0.89, 0.27],
-  movieverse: [0.87, 0.56],
-  revia: [0.64, 0.72],
-  ledgerflow: [0.75, 0.48],
-  'issue-escalation-research': [0.60, 0.21],
-  'sensor-drift-chapter': [0.83, 0.75],
-  'butterfly-claw-clip': [0.69, 0.86],
+const PROJECT_PRIORITY: Record<string, number> = {
+  vaayana: 1,
+  ledgerflow: 2,
+  roadsafe: 3,
+  movieverse: 4,
+  'customer-feedback-intelligence': 5,
+  revia: 6,
+  'butterfly-claw-clip': 7,
+  'issue-escalation-research': 8,
+  'sensor-drift-chapter': 9,
 };
 
-const COMPACT_PROJECT_ANCHORS: Record<string, [number, number]> = {
-  vaayana: [0.22, 0.75],
-  'customer-feedback-intelligence': [0.52, 0.72],
-  roadsafe: [0.80, 0.75],
-  movieverse: [0.30, 0.86],
-  revia: [0.70, 0.86],
-  ledgerflow: [0.50, 0.89],
-  'issue-escalation-research': [0.22, 0.16],
-  'sensor-drift-chapter': [0.78, 0.16],
-  'butterfly-claw-clip': [0.50, 0.13],
-};
-
-// Deterministic pseudo-random generator so SSR/resize doesn't jump wildly
 function seeded(index: number) {
   const x = Math.sin(index * 12.9898 + 78.233) * 43758.5453;
   return x - Math.floor(x);
+}
+
+function clamp(val: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, val));
+}
+
+function rectsOverlap(a: Rect, b: Rect, padX = 4, padY = 3): boolean {
+  return !(
+    a.x + a.w + padX <= b.x ||
+    b.x + b.w + padX <= a.x ||
+    a.y + a.h + padY <= b.y ||
+    b.y + b.h + padY <= a.y
+  );
+}
+
+function rectIntersectsCircle(rect: Rect, cx: number, cy: number, r: number): boolean {
+  const closestX = clamp(cx, rect.x, rect.x + rect.w);
+  const closestY = clamp(cy, rect.y, rect.y + rect.h);
+  const dx = cx - closestX;
+  const dy = cy - closestY;
+  return dx * dx + dy * dy < r * r;
 }
 
 export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const nodesRef = useRef<FieldNode[]>([]);
-  const sizeRef = useRef({ width: 1200, height: 760, dpr: 1 });
+  const sizeRef = useRef({ width: 520, height: 390, dpr: 1 });
   const isVisibleRef = useRef(true);
   const touchPointerRef = useRef({ x: 0, y: 0, active: false });
   const hoveredIdRef = useRef<string | null>(null);
 
   const [hoveredInfo, setHoveredInfo] = useState<HoveredNodeInfo | null>(null);
-  const [containerSize, setContainerSize] = useState({ width: 1200, height: 760 });
+  const [containerSize, setContainerSize] = useState({ width: 520, height: 390 });
 
   const { isFinePointer, prefersReducedMotion, setCursorMode, subscribeFrame } = usePointer();
 
@@ -109,28 +128,34 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
     [],
   );
 
-  // Build / re-layout nodes when viewport dimensions change
   const buildNodes = (width: number, height: number) => {
-    const isDesktop = width >= 920;
-    const centers = isDesktop ? DESKTOP_CLUSTER_CENTERS : COMPACT_CLUSTER_CENTERS;
-    const projectAnchors = isDesktop ? DESKTOP_PROJECT_ANCHORS : COMPACT_PROJECT_ANCHORS;
+    const isWidePanel = width >= 440;
+    const padX = Math.max(24, width * 0.08);
+    const padY = Math.max(24, height * 0.09);
 
-    // Area-scaled skill node count (capped between 20 and 48)
     const targetSkillCount = Math.min(
-      48,
-      Math.max(20, Math.floor((width * height) / 25000)),
+      34,
+      Math.max(16, Math.floor((width * height) / 7200)),
     );
 
     const activeSkills = skills.slice(0, targetSkillCount);
     const nextNodes: FieldNode[] = [];
 
     activeSkills.forEach((skill, idx) => {
-      const [cx, cy] = centers[skill.cluster];
+      const [cx, cy] = CLUSTER_CENTERS[skill.cluster];
       const angle = seeded(idx + 1) * Math.PI * 2;
-      const spreadX = (isDesktop ? 0.14 : 0.18) * (0.35 + seeded(idx + 31) * 0.85);
-      const spreadY = (isDesktop ? 0.14 : 0.08) * (0.35 + seeded(idx + 67) * 0.85);
-      const hx = Math.min(0.95, Math.max(0.05, cx + Math.cos(angle) * spreadX)) * width;
-      const hy = Math.min(0.94, Math.max(0.08, cy + Math.sin(angle) * spreadY)) * height;
+      const spreadX = 0.22 * (0.28 + seeded(idx + 31) * 0.85);
+      const spreadY = 0.20 * (0.28 + seeded(idx + 67) * 0.85);
+      const hx = clamp(
+        (cx + Math.cos(angle) * spreadX) * width,
+        14,
+        width - 14,
+      );
+      const hy = clamp(
+        (cy + Math.sin(angle) * spreadY) * height,
+        14,
+        height - 14,
+      );
 
       nextNodes.push({
         id: `skill-${skill.id}`,
@@ -143,18 +168,19 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
         y: hy,
         vx: 0,
         vy: 0,
-        radius: 2.3 + seeded(idx + 97) * 1.4,
+        radius: 2 + seeded(idx + 97) * 1.1,
         phase: seeded(idx + 131) * Math.PI * 2,
-        driftSpeed: 0.00045 + seeded(idx + 157) * 0.00035,
-        driftAmp: 5 + seeded(idx + 181) * 7,
+        driftSpeed: 0.00042 + seeded(idx + 157) * 0.0003,
+        driftAmp: 3.5 + seeded(idx + 181) * 4.5,
         isHollowOrDashed: Boolean(skill.inProgressOnly),
+        priority: 99,
       });
     });
 
     publicProjects.forEach((proj, idx) => {
-      const anchor = projectAnchors[proj.id] ?? [0.72, 0.5];
-      const hx = anchor[0] * width;
-      const hy = anchor[1] * height;
+      const anchor = PROJECT_ANCHORS[proj.id] ?? [0.5, 0.5];
+      const hx = clamp(anchor[0] * width, padX, width - padX);
+      const hy = clamp(anchor[1] * height, padY, height - padY);
       const isHollowOrDashed =
         proj.status === 'In progress' || proj.status === 'Submitted, awaiting decision';
 
@@ -169,11 +195,12 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
         y: hy,
         vx: 0,
         vy: 0,
-        radius: isDesktop ? 7.5 : 6.2,
+        radius: isWidePanel ? 6 : 5.2,
         phase: seeded(idx + 211) * Math.PI * 2,
-        driftSpeed: 0.0004 + seeded(idx + 229) * 0.0002,
-        driftAmp: 4,
+        driftSpeed: 0.00038 + seeded(idx + 229) * 0.0002,
+        driftAmp: 3,
         isHollowOrDashed,
+        priority: PROJECT_PRIORITY[proj.id] ?? 20,
         project: proj,
       });
     });
@@ -181,7 +208,6 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
     nodesRef.current = nextNodes;
   };
 
-  // Draw one frame onto canvas
   const drawFrame = (
     now: number,
     pointerLocalX: number,
@@ -201,16 +227,23 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, width, height);
 
-    const attractRadius = Math.min(200, Math.max(130, width * 0.16));
-    const linkRadius = Math.min(138, Math.max(96, width * 0.11));
-    const pointerLinkRadius = Math.min(165, Math.max(120, width * 0.14));
+    // Strictly clip all rendered nodes, rings, links, and labels inside the panel bounds
+    ctx.beginPath();
+    ctx.rect(0, 0, width, height);
+    ctx.clip();
+
+    const attractRadius = Math.min(150, Math.max(90, width * 0.28));
+    const linkRadius = Math.min(115, Math.max(75, width * 0.22));
+    const pointerLinkRadius = Math.min(130, Math.max(85, width * 0.24));
 
     let nextHoveredId: string | null = null;
-    let bestHoverDist = 28;
+    let bestHoverDist = 26;
 
-    // 1. Update physics (skipped in reduced-motion static mode)
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
+      const safeMarginX = n.kind === 'project' ? 22 : 10;
+      const safeMarginY = n.kind === 'project' ? 22 : 10;
+
       if (!isStatic) {
         const idleX = n.homeX + Math.cos(now * n.driftSpeed + n.phase) * n.driftAmp;
         const idleY = n.homeY + Math.sin(now * n.driftSpeed * 0.85 + n.phase) * n.driftAmp;
@@ -224,16 +257,21 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
           const dist = Math.hypot(dx, dy);
 
           if (dist < attractRadius && dist > 1) {
-            const strength = Math.pow(1 - dist / attractRadius, 1.35) * (n.kind === 'project' ? 0.22 : 0.38);
+            const strength =
+              Math.pow(1 - dist / attractRadius, 1.35) *
+              (n.kind === 'project' ? 0.16 : 0.28);
             targetX = idleX + dx * strength;
             targetY = idleY + dy * strength;
           }
         }
 
-        n.vx = (n.vx + (targetX - n.x) * 0.065) * 0.82;
-        n.vy = (n.vy + (targetY - n.y) * 0.065) * 0.82;
-        n.x += n.vx;
-        n.y += n.vy;
+        targetX = clamp(targetX, safeMarginX, width - safeMarginX);
+        targetY = clamp(targetY, safeMarginY, height - safeMarginY);
+
+        n.vx = (n.vx + (targetX - n.x) * 0.07) * 0.82;
+        n.vy = (n.vy + (targetY - n.y) * 0.07) * 0.82;
+        n.x = clamp(n.x + n.vx, safeMarginX, width - safeMarginX);
+        n.y = clamp(n.y + n.vy, safeMarginY, height - safeMarginY);
       }
 
       if (pointerInside && n.kind === 'project') {
@@ -258,7 +296,6 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
     } else if (nextHoveredId) {
       const found = nodes.find((node) => node.id === nextHoveredId);
       if (found?.project) {
-        // Keep tooltip tracking gently without excess state churn (threshold > 1.5px)
         setHoveredInfo((prev) => {
           if (!prev) return { project: found.project!, x: found.x, y: found.y };
           if (Math.abs(prev.x - found.x) > 1.5 || Math.abs(prev.y - found.y) > 1.5) {
@@ -269,25 +306,7 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
       }
     }
 
-    // 2. Subtle cluster labels in the background (skip if too close to any project node)
-    const isDesktop = width >= 920;
-    const centers = isDesktop ? DESKTOP_CLUSTER_CENTERS : COMPACT_CLUSTER_CENTERS;
-    ctx.font = '500 11px "Public Sans", system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    CLUSTERS.forEach((cluster) => {
-      const [cx, cy] = centers[cluster];
-      const lx = cx * width;
-      const ly = cy * height;
-      const tooClose = nodes.some(
-        (n) => n.kind === 'project' && Math.hypot(n.x - lx, n.y - ly) < 46,
-      );
-      if (tooClose) return;
-      ctx.fillStyle = 'rgba(154, 161, 196, 0.30)';
-      ctx.fillText(cluster, lx, ly);
-    });
-
-    // 3. Draw links between nearby nodes
+    // Links between nearby nodes
     ctx.lineWidth = 1;
     for (let i = 0; i < nodes.length; i++) {
       const a = nodes[i];
@@ -297,11 +316,11 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
         const dy = b.y - a.y;
         const dist = Math.hypot(dx, dy);
         if (dist < linkRadius) {
-          const alpha = (1 - dist / linkRadius) * 0.28;
+          const alpha = (1 - dist / linkRadius) * 0.25;
           const involvesHover = a.id === hoveredIdRef.current || b.id === hoveredIdRef.current;
           ctx.strokeStyle = involvesHover
-            ? `rgba(255, 184, 107, ${(alpha * 1.8).toFixed(3)})`
-            : `rgba(42, 48, 82, ${(alpha * 2.2).toFixed(3)})`;
+            ? `rgba(241, 232, 207, ${(alpha * 1.9).toFixed(3)})`
+            : `rgba(54, 156, 104, ${(alpha * 1.65).toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -310,17 +329,17 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
       }
     }
 
-    // 4. Draw links from pointer (temporary node) to nearby nodes
+    // Pointer temporary links
     if (pointerInside && !isStatic) {
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         const dist = Math.hypot(pointerLocalX - n.x, pointerLocalY - n.y);
         if (dist < pointerLinkRadius) {
-          const alpha = (1 - dist / pointerLinkRadius) * 0.45;
+          const alpha = (1 - dist / pointerLinkRadius) * 0.42;
           ctx.strokeStyle =
             n.id === hoveredIdRef.current
-              ? `rgba(255, 184, 107, ${alpha.toFixed(3)})`
-              : `rgba(139, 124, 255, ${alpha.toFixed(3)})`;
+              ? `rgba(241, 232, 207, ${alpha.toFixed(3)})`
+              : `rgba(100, 217, 139, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(pointerLocalX, pointerLocalY);
           ctx.lineTo(n.x, n.y);
@@ -329,7 +348,9 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
       }
     }
 
-    // 5. Draw nodes
+    // Draw skill nodes & project nodes
+    const projectNodes: FieldNode[] = [];
+
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
       const isHovered = n.id === hoveredIdRef.current;
@@ -338,80 +359,200 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
         if (n.isHollowOrDashed) {
-          ctx.strokeStyle = 'rgba(139, 124, 255, 0.45)';
+          ctx.strokeStyle = 'rgba(241, 232, 207, 0.36)';
           ctx.lineWidth = 1;
           ctx.stroke();
         } else {
-          ctx.fillStyle = 'rgba(139, 124, 255, 0.42)';
+          ctx.fillStyle = 'rgba(100, 217, 139, 0.34)';
           ctx.fill();
         }
         continue;
       }
 
-      // Project / Research larger named node
-      const ringRadius = isHovered ? n.radius + 5 : n.radius + 3;
+      projectNodes.push(n);
 
-      // Soft outer halo
-      const grad = ctx.createRadialGradient(n.x, n.y, 1, n.x, n.y, ringRadius * 2.4);
+      const ringRadius = isHovered ? n.radius + 5 : n.radius + 3;
+      const grad = ctx.createRadialGradient(n.x, n.y, 1, n.x, n.y, ringRadius * 2.2);
       grad.addColorStop(
         0,
-        isHovered ? 'rgba(255, 184, 107, 0.34)' : 'rgba(139, 124, 255, 0.24)',
+        isHovered ? 'rgba(241, 232, 207, 0.32)' : 'rgba(100, 217, 139, 0.24)',
       );
-      grad.addColorStop(1, 'rgba(15, 18, 34, 0)');
+      grad.addColorStop(1, 'rgba(13, 16, 21, 0)');
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(n.x, n.y, ringRadius * 2.4, 0, Math.PI * 2);
+      ctx.arc(n.x, n.y, ringRadius * 2.2, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.save();
       if (n.isHollowOrDashed) {
-        // Hollow dashed ring for In progress (LedgerFlow) & Submitted research
         ctx.beginPath();
         ctx.setLineDash([3, 3]);
-        ctx.lineWidth = 1.8;
-        ctx.strokeStyle = isHovered ? '#FFB86B' : '#8B7CFF';
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = isHovered ? '#F1E8CF' : '#64D98B';
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.beginPath();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#0F1222';
-        ctx.arc(n.x, n.y, Math.max(2, n.radius - 2.5), 0, Math.PI * 2);
+        ctx.fillStyle = '#0D1015';
+        ctx.arc(n.x, n.y, Math.max(2, n.radius - 2.2), 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // Solid node for completed / implemented / deployed / hackathon work
         ctx.beginPath();
-        ctx.fillStyle = isHovered ? '#FFB86B' : '#8B7CFF';
+        ctx.fillStyle = isHovered ? '#F1E8CF' : '#64D98B';
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.beginPath();
-        ctx.fillStyle = '#E8EAF6';
-        ctx.arc(n.x, n.y, Math.max(2, n.radius * 0.36), 0, Math.PI * 2);
+        ctx.fillStyle = '#0D1015';
+        ctx.arc(n.x, n.y, Math.max(1.8, n.radius * 0.35), 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.restore();
+    }
 
-      // Node label (shown cleanly on desktop or compact screens without clipping)
-      if (width >= 420 || isHovered) {
-        ctx.font = isHovered
-          ? '600 12px "Public Sans", system-ui, sans-serif'
-          : '500 11.5px "Public Sans", system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        const labelY = n.y + n.radius + 7;
-        const textWidth = ctx.measureText(n.label).width;
-        const clampedX = Math.min(width - textWidth / 2 - 12, Math.max(textWidth / 2 + 12, n.x));
+    // Dynamic Collision-Aware Project Label Placement (hovered first, then priority order)
+    const sortedForLabels = [...projectNodes].sort((a, b) => {
+      if (a.id === hoveredIdRef.current) return -1;
+      if (b.id === hoveredIdRef.current) return 1;
+      return a.priority - b.priority;
+    });
 
-        ctx.fillStyle = isHovered ? '#FFB86B' : 'rgba(232, 234, 246, 0.86)';
-        ctx.fillText(n.label, clampedX, labelY);
+    const placedLabelRects: Rect[] = [];
+    const baseFontSize = width >= 460 ? 10.5 : width >= 360 ? 9.5 : 9;
+    const edgePad = 6;
+
+    const labelsToDraw: Array<{
+      node: FieldNode;
+      rect: Rect;
+      fontSize: number;
+      isHovered: boolean;
+    }> = [];
+
+    for (const n of sortedForLabels) {
+      const isHovered = n.id === hoveredIdRef.current;
+      const fontSize = isHovered ? baseFontSize + 1 : baseFontSize;
+      ctx.font = `${isHovered ? 600 : 500} ${fontSize}px "JetBrains Mono", monospace`;
+
+      const textW = ctx.measureText(n.label).width;
+      const boxW = Math.ceil(textW + 10);
+      const boxH = Math.ceil(fontSize + 6);
+
+      // 4 candidate positions around the node: below, above, right, left
+      const candidates: Rect[] = [
+        {
+          x: clamp(Math.round(n.x - boxW / 2), edgePad, width - boxW - edgePad),
+          y: Math.round(n.y + n.radius + 5),
+          w: boxW,
+          h: boxH,
+        },
+        {
+          x: clamp(Math.round(n.x - boxW / 2), edgePad, width - boxW - edgePad),
+          y: Math.round(n.y - n.radius - 5 - boxH),
+          w: boxW,
+          h: boxH,
+        },
+        {
+          x: Math.round(n.x + n.radius + 7),
+          y: clamp(Math.round(n.y - boxH / 2), edgePad, height - boxH - edgePad),
+          w: boxW,
+          h: boxH,
+        },
+        {
+          x: Math.round(n.x - n.radius - 7 - boxW),
+          y: clamp(Math.round(n.y - boxH / 2), edgePad, height - boxH - edgePad),
+          w: boxW,
+          h: boxH,
+        },
+      ];
+
+      let chosen: Rect | null = null;
+      for (const cand of candidates) {
+        // Must fit cleanly inside safe canvas bounds
+        if (
+          cand.x < edgePad ||
+          cand.y < edgePad ||
+          cand.x + cand.w > width - edgePad ||
+          cand.y + cand.h > height - edgePad
+        ) {
+          continue;
+        }
+
+        // Must not overlap any already placed label
+        const hitsLabel = placedLabelRects.some((r) => rectsOverlap(cand, r, 5, 4));
+        if (hitsLabel) continue;
+
+        // Must not overlap any project node circle (including its own dot)
+        const hitsNode = projectNodes.some((pn) =>
+          rectIntersectsCircle(cand, pn.x, pn.y, pn.radius + 4),
+        );
+        if (hitsNode) continue;
+
+        chosen = cand;
+        break;
       }
+
+      // If no clean non-overlapping slot exists on narrow viewports, hide secondary label cleanly
+      if (!chosen) continue;
+
+      placedLabelRects.push(chosen);
+      labelsToDraw.push({ node: n, rect: chosen, fontSize, isHovered });
+    }
+
+    // Draw faint cluster captions only on wider panels where they avoid all nodes and placed labels
+    if (width >= 430) {
+      ctx.font = '500 9.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      CLUSTERS.forEach((cluster) => {
+        const [cx, cy] = CLUSTER_CENTERS[cluster];
+        const lx = cx * width;
+        const ly = cy * height;
+        const cWidth = ctx.measureText(cluster).width + 8;
+        const cRect: Rect = { x: lx - cWidth / 2, y: ly - 7, w: cWidth, h: 14 };
+        if (
+          cRect.x < 8 ||
+          cRect.y < 8 ||
+          cRect.x + cRect.w > width - 8 ||
+          cRect.y + cRect.h > height - 8
+        ) {
+          return;
+        }
+        const overlapsPlaced = placedLabelRects.some((r) => rectsOverlap(cRect, r, 6, 4));
+        const overlapsNode = projectNodes.some((pn) =>
+          rectIntersectsCircle(cRect, pn.x, pn.y, pn.radius + 14),
+        );
+        if (overlapsPlaced || overlapsNode) return;
+
+        ctx.fillStyle = 'rgba(146, 155, 154, 0.22)';
+        ctx.fillText(cluster, lx, ly);
+      });
+    }
+
+    // Draw collision-free project label pills on top of links
+    for (const item of labelsToDraw) {
+      const { node, rect, fontSize, isHovered } = item;
+      ctx.fillStyle = isHovered ? 'rgba(23, 28, 36, 0.92)' : 'rgba(13, 16, 21, 0.76)';
+      ctx.beginPath();
+      ctx.roundRect(rect.x, rect.y, rect.w, rect.h, 4);
+      ctx.fill();
+
+      if (isHovered) {
+        ctx.strokeStyle = 'rgba(100, 217, 139, 0.65)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      ctx.font = `${isHovered ? 600 : 500} ${fontSize}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isHovered ? '#F1E8CF' : 'rgba(231, 233, 232, 0.88)';
+      ctx.fillText(node.label, rect.x + rect.w / 2, rect.y + rect.h / 2 + 0.5);
     }
 
     ctx.restore();
   };
 
-  // ResizeObserver & DPR handling
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
@@ -419,8 +560,8 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
 
     const updateSize = () => {
       const rect = container.getBoundingClientRect();
-      const width = Math.max(300, Math.floor(rect.width));
-      const height = Math.max(420, Math.floor(rect.height));
+      const width = Math.max(260, Math.floor(rect.width));
+      const height = Math.max(260, Math.floor(rect.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       sizeRef.current = { width, height, dpr };
@@ -442,7 +583,6 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
     return () => ro.disconnect();
   }, [prefersReducedMotion, publicProjects]);
 
-  // IntersectionObserver to pause simulation when hero is off-screen
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -457,7 +597,6 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
     return () => io.disconnect();
   }, []);
 
-  // Subscribe to single shared rAF loop
   useEffect(() => {
     if (prefersReducedMotion) {
       drawFrame(performance.now(), 0, 0, false, true);
@@ -482,17 +621,16 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
         localX = rawX - rect.left;
         localY = rawY - rect.top;
         inside =
-          localX >= -40 &&
-          localX <= rect.width + 40 &&
-          localY >= -40 &&
-          localY <= rect.height + 40;
+          localX >= -20 &&
+          localX <= rect.width + 20 &&
+          localY >= -20 &&
+          localY <= rect.height + 20;
       }
 
       drawFrame(now, localX, localY, inside, false);
     });
   }, [isFinePointer, prefersReducedMotion, subscribeFrame]);
 
-  // Cleanup cursor mode on unmount
   useEffect(() => {
     return () => setCursorMode('default');
   }, [setCursorMode]);
@@ -505,7 +643,7 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
     const ly = e.clientY - rect.top;
 
     let closest: FieldNode | null = null;
-    let bestDist = 32;
+    let bestDist = 30;
     for (const n of nodesRef.current) {
       if (n.kind !== 'project') continue;
       const d = Math.hypot(lx - n.x, ly - n.y);
@@ -548,23 +686,20 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
     touchPointerRef.current.active = false;
   };
 
-  // Clamp tooltip inside container bounds
   const tooltipStyle = useMemo(() => {
     if (!hoveredInfo) return undefined;
-    const boxW = Math.min(288, containerSize.width - 24);
-    const left = Math.min(
-      Math.max(12, hoveredInfo.x - boxW / 2),
-      Math.max(12, containerSize.width - boxW - 12),
-    );
-    const placeAbove = hoveredInfo.y > 175;
+    const boxW = Math.min(272, Math.max(200, containerSize.width - 20));
+    const left = clamp(hoveredInfo.x - boxW / 2, 10, containerSize.width - boxW - 10);
+    const placeAbove = hoveredInfo.y > 160;
+    const estH = 124;
     const top = placeAbove
-      ? Math.max(16, hoveredInfo.y - 134)
-      : Math.min(containerSize.height - 130, hoveredInfo.y + 22);
+      ? Math.max(10, hoveredInfo.y - estH - 12)
+      : Math.min(Math.max(10, containerSize.height - estH - 10), hoveredInfo.y + 18);
     return { left, top, width: boxW };
   }, [hoveredInfo, containerSize]);
 
   return (
-    <div ref={containerRef} className="absolute inset-0 z-0 overflow-hidden">
+    <div ref={containerRef} className="relative h-full w-full overflow-hidden">
       <canvas
         ref={canvasRef}
         onClick={handleCanvasClick}
@@ -575,23 +710,22 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
         className="block h-full w-full touch-pan-y"
       />
 
-      {/* Hovered project/research node summary card */}
       {hoveredInfo && tooltipStyle && (
         <div
           role="status"
           aria-live="polite"
           style={tooltipStyle}
-          className="pointer-events-none absolute z-20 rounded-[14px] border border-[#FFB86B]/50 bg-[#171B33] p-3.5 shadow-xl"
+          className="pointer-events-none absolute z-20 rounded-[10px] border border-[#64D98B] bg-[#171C24]/95 p-3 shadow-xl backdrop-blur-xs"
         >
-          <div className="mb-1.5 flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-[#FFB86B]">
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <span className="font-mono-code text-xs font-semibold text-[#64D98B]">
               {hoveredInfo.project.shortTitle}
             </span>
           </div>
-          <div className="mb-2">
+          <div className="mb-1.5">
             <StatusBadge status={hoveredInfo.project.status} />
           </div>
-          <p className="line-clamp-2 text-xs leading-relaxed text-[#E8EAF6]/90">
+          <p className="line-clamp-2 text-[11px] leading-relaxed text-[#E7E9E8]/90">
             {hoveredInfo.project.summary}
           </p>
         </div>

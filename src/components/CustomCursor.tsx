@@ -90,30 +90,30 @@ export function CustomCursor() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[9999]">
-      {/* Subtle center dot over ordinary content */}
+      {/* Terminal pixel dot over ordinary content */}
       <div
         ref={dotRef}
-        className={`fixed left-0 top-0 rounded-full transition-[width,height,opacity,background-color] duration-150 ${
+        className={`fixed left-0 top-0 rounded-[2px] transition-[width,height,opacity,background-color] duration-150 ${
           isView
             ? 'h-0 w-0 opacity-0'
             : isLink
-              ? 'h-1.5 w-1.5 bg-[#8B7CFF]'
-              : 'h-1.5 w-1.5 bg-[#E8EAF6]/90'
+              ? 'h-1.5 w-1.5 bg-[#64D98B]'
+              : 'h-1.5 w-1.5 bg-[#E7E9E8]'
         }`}
       />
 
-      {/* Restrained trailing ring: expands gently over links, displays View over project cards */}
+      {/* Restrained trailing ring: green over links, View label over project cards */}
       <div
         ref={ringRef}
-        className={`fixed left-0 top-0 flex items-center justify-center rounded-full border transition-[width,height,border-color,background-color,opacity] duration-180 ${
+        className={`fixed left-0 top-0 flex items-center justify-center rounded-full border transition-[width,height,border-color,background-color,opacity] duration-150 ${
           isView
-            ? 'h-10 w-14 border-[#FFB86B]/90 bg-[#171B33] text-[11px] font-medium text-[#FFB86B] shadow-md'
+            ? 'font-pixel h-9 w-16 rounded-[6px] border-[#64D98B] bg-[#171C24] text-[10px] text-[#64D98B] shadow-md'
             : isLink
-              ? 'h-9 w-9 border-[#8B7CFF]/85 bg-[#8B7CFF]/10'
-              : 'h-5 w-5 border-[#8B7CFF]/35 opacity-60'
+              ? 'h-9 w-9 border-[#64D98B]/85 bg-[#64D98B]/10'
+              : 'h-5 w-5 border-[#369C68]/45 opacity-65'
         }`}
       >
-        {isView ? <span>View</span> : null}
+        {isView ? <span>VIEW</span> : null}
       </div>
     </div>
   );

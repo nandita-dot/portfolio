@@ -18,34 +18,38 @@ const statusConfig: Record<
   {
     Icon: typeof CheckCircle2;
     toneClass: string;
-    dashed?: boolean;
+    iconColor: string;
   }
 > = {
   'Deployed in a classroom': {
     Icon: GraduationCap,
-    toneClass: 'border-[#8B7CFF]/45 bg-[#8B7CFF]/12 text-[#E8EAF6]',
+    toneClass: 'border-[#64D98B]/60 bg-[#64D98B]/12 text-[#64D98B]',
+    iconColor: 'text-[#64D98B]',
   },
   'Completed prototype': {
     Icon: Wrench,
-    toneClass: 'border-[#8B7CFF]/35 bg-[#1E2340] text-[#E8EAF6]',
+    toneClass: 'border-[#369C68]/60 bg-[#202832] text-[#E7E9E8]',
+    iconColor: 'text-[#64D98B]',
   },
   Implemented: {
     Icon: CheckCircle2,
-    toneClass: 'border-[#2A3052] bg-[#1E2340] text-[#E8EAF6]',
+    toneClass: 'border-[#2A333E] bg-[#202832] text-[#E7E9E8]',
+    iconColor: 'text-[#64D98B]',
   },
   'Submitted, awaiting decision': {
     Icon: Clock,
-    toneClass: 'border-dashed border-[#8B7CFF]/55 bg-[#171B33] text-[#E8EAF6]',
-    dashed: true,
+    toneClass: 'border-dashed border-[#F1E8CF]/55 bg-[#171C24] text-[#F1E8CF]',
+    iconColor: 'text-[#F1E8CF]',
   },
   'In progress': {
     Icon: Compass,
-    toneClass: 'border-dashed border-[#FFB86B]/55 bg-[#FFB86B]/10 text-[#E8EAF6]',
-    dashed: true,
+    toneClass: 'border-dashed border-[#F1E8CF]/65 bg-[#F1E8CF]/10 text-[#F1E8CF]',
+    iconColor: 'text-[#F1E8CF]',
   },
   'Hackathon project': {
     Icon: Award,
-    toneClass: 'border-[#8B7CFF]/40 bg-[#1E2340] text-[#E8EAF6]',
+    toneClass: 'border-[#F1E8CF]/50 bg-[#202832] text-[#F1E8CF]',
+    iconColor: 'text-[#F1E8CF]',
   },
 };
 
@@ -55,9 +59,9 @@ export function StatusBadge({ status, className = '' }: StatusBadgeProps) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-1 text-xs font-medium leading-none ${cfg.toneClass} ${className}`}
+      className={`font-mono-code inline-flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-[11px] font-medium leading-none ${cfg.toneClass} ${className}`}
     >
-      <Icon className="h-3.5 w-3.5 shrink-0 text-[#8B7CFF]" aria-hidden="true" />
+      <Icon className={`h-3.5 w-3.5 shrink-0 ${cfg.iconColor}`} aria-hidden="true" />
       <span>{status}</span>
     </span>
   );

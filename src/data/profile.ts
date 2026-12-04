@@ -1,11 +1,15 @@
 export const profile = {
   name: 'Nandita Nair',
+  handle: 'nandita-nair',
+  githubHandle: 'nandita-dot',
   location: 'Bangalore, Karnataka',
+  roleLine: 'Backend Developer | Java & Spring Boot | AI/ML',
   degree: 'BE in Computer Science and Engineering',
   institution: 'Acharya Institute of Technology',
   studyPeriod: 'Sept 2023 to 2027',
   cgpa: '9.33/10',
-  heroHeadline: 'I build AI/ML and backend systems that hold up in real use.',
+  heroHeadline:
+    'Building scalable systems and exploring how software works in real-world environments.',
   heroSubline: 'Currently building LedgerFlow, a payments and reconciliation platform.',
   email: 'nanditanair1805@gmail.com',
   resumeFileName: 'Nandita-Nair-Resume.pdf',

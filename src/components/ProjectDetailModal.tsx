@@ -17,7 +17,6 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  // Capture triggering element, lock body scroll, focus close button, and trap Tab focus
   useEffect(() => {
     if (!project) return;
 
@@ -26,7 +25,6 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus close button on open
     requestAnimationFrame(() => {
       closeBtnRef.current?.focus();
     });
@@ -78,14 +76,12 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           aria-modal="true"
           aria-labelledby="detail-modal-title"
         >
-          {/* Backdrop */}
           <div
             onClick={onClose}
-            className="fixed inset-0 bg-[#0F1222]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0D1015]/85 backdrop-blur-sm"
             aria-hidden="true"
           />
 
-          {/* Detail panel */}
           <motion.div
             ref={dialogRef}
             layoutId={prefersReducedMotion ? undefined : `card-${project.id}`}
@@ -95,16 +91,18 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 ? { opacity: 0 }
                 : { opacity: 0, scale: 0.98, transition: { duration: 0.14 } }
             }
-            className="relative z-10 max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-[20px] border border-[#2A3052] bg-[#171B33] p-5 shadow-2xl sm:p-8"
+            className="relative z-10 max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-[16px] border border-[#2A333E] bg-[#171C24] p-5 shadow-2xl sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <StatusBadge status={project.status} />
                 {project.timeframe && (
-                  <span className="text-xs text-[#9AA1C4]">{project.timeframe}</span>
+                  <span className="font-mono-code text-xs text-[#929B9A]">
+                    {project.timeframe}
+                  </span>
                 )}
                 {project.targetRelease && (
-                  <span className="text-xs font-medium text-[#FFB86B]">
+                  <span className="font-mono-code text-xs font-medium text-[#F1E8CF]">
                     {project.targetRelease}
                   </span>
                 )}
@@ -115,7 +113,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 type="button"
                 onClick={onClose}
                 aria-label="Close project detail"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2A3052] bg-[#0F1222] text-[#E8EAF6] transition-colors hover:border-[#8B7CFF] hover:text-[#FFB86B]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-[#2A333E] bg-[#0D1015] text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -123,40 +121,40 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
             <h3
               id="detail-modal-title"
-              className="mt-4 text-2xl font-bold leading-tight text-[#E8EAF6] sm:text-3xl"
+              className="mt-4 text-2xl font-bold leading-tight text-[#F1E8CF] sm:text-3xl"
             >
               {project.title}
             </h3>
 
-            <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#E8EAF6]/90">
+            <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#E7E9E8]/90">
               {project.summary}
             </p>
 
             <div className="mt-6 space-y-6">
-              {/* Problem */}
               <div>
-                <h4 className="text-sm font-semibold text-[#9AA1C4]">Problem</h4>
-                <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-[#E8EAF6]/90 sm:text-base">
+                <h4 className="font-mono-code text-xs font-semibold text-[#64D98B]">
+                  // PROBLEM
+                </h4>
+                <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-[#E7E9E8]/90 sm:text-base">
                   {project.problem}
                 </p>
               </div>
 
-              {/* Built / Designed to do */}
               <div>
-                <h4 className="text-sm font-semibold text-[#9AA1C4]">
+                <h4 className="font-mono-code text-xs font-semibold text-[#64D98B]">
                   {project.status === 'In progress'
-                    ? 'What it is designed to do'
-                    : 'What I built'}
+                    ? '// DESIGNED_TO_DO'
+                    : '// WHAT_I_BUILT'}
                 </h4>
                 <ul className="mt-2 space-y-2">
                   {project.built.map((point, idx) => (
                     <li
                       key={idx}
-                      className="flex max-w-[65ch] items-start gap-2.5 text-sm leading-relaxed text-[#E8EAF6]/90 sm:text-base"
+                      className="flex max-w-[65ch] items-start gap-2.5 text-sm leading-relaxed text-[#E7E9E8]/90 sm:text-base"
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#8B7CFF]"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#64D98B]"
                       />
                       <span>{point}</span>
                     </li>
@@ -164,19 +162,17 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 </ul>
               </div>
 
-              {/* Architecture Strip (MovieVerse / LedgerFlow) */}
               {project.architecture && <ArchitectureStrip diagram={project.architecture} />}
 
-              {/* Stack */}
               <div>
-                <h4 className="text-sm font-semibold text-[#9AA1C4]">
-                  {project.status === 'In progress' ? 'Planned stack' : 'Stack'}
+                <h4 className="font-mono-code text-xs font-semibold text-[#64D98B]">
+                  {project.status === 'In progress' ? '// PLANNED_STACK' : '// STACK'}
                 </h4>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-[8px] border border-[#2A3052] bg-[#0F1222] px-2.5 py-1 text-xs font-medium text-[#E8EAF6]"
+                      className="font-mono-code rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-2.5 py-1 text-xs font-medium text-[#E7E9E8]"
                     >
                       {tech}
                     </span>
@@ -184,24 +180,24 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 </div>
               </div>
 
-              {/* Outcome */}
               <div>
-                <h4 className="text-sm font-semibold text-[#9AA1C4]">Outcome</h4>
-                <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-[#E8EAF6]/90 sm:text-base">
+                <h4 className="font-mono-code text-xs font-semibold text-[#64D98B]">
+                  // OUTCOME
+                </h4>
+                <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-[#E7E9E8]/90 sm:text-base">
                   {project.outcome}
                 </p>
               </div>
 
-              {/* Links */}
               {project.links.length > 0 && (
-                <div className="flex flex-wrap gap-3 border-t border-[#2A3052] pt-5">
+                <div className="flex flex-wrap gap-3 border-t border-[#2A333E] pt-5">
                   {project.links.map((link) => (
                     <a
                       key={link.url}
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#8B7CFF]/60 bg-[#0F1222] px-5 py-2.5 text-sm font-medium text-[#E8EAF6] transition-colors hover:border-[#FFB86B] hover:text-[#FFB86B]"
+                      className="font-mono-code inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-[#64D98B]/60 bg-[#0D1015] px-5 py-2.5 text-xs font-medium text-[#64D98B] transition-colors hover:bg-[#64D98B] hover:text-[#0D1015]"
                     >
                       <span>{link.label}</span>
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />

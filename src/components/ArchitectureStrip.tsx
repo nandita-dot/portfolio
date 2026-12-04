@@ -15,11 +15,11 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
   const externalLayers = diagram.layers.filter((l) => l.group === 'external');
 
   return (
-    <div className="rounded-[16px] border border-[#2A3052] bg-[#0F1222]/85 p-4 sm:p-5">
+    <div className="rounded-[12px] border border-[#2A333E] bg-[#0D1015] p-4 sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm font-semibold text-[#E8EAF6]">{diagram.label}</p>
+        <p className="font-mono-code text-xs font-semibold text-[#E7E9E8]">{diagram.label}</p>
         {diagram.isPlanned && (
-          <span className="rounded-[8px] border border-dashed border-[#FFB86B]/60 bg-[#FFB86B]/10 px-2.5 py-1 text-xs font-medium text-[#FFB86B]">
+          <span className="font-mono-code rounded-[6px] border border-dashed border-[#F1E8CF]/60 bg-[#F1E8CF]/10 px-2.5 py-1 text-[11px] font-medium text-[#F1E8CF]">
             Planned design
           </span>
         )}
@@ -27,9 +27,8 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
 
       {isMonolithDiagram ? (
         <div className="grid gap-3 md:grid-cols-[1fr_auto_minmax(170px,220px)] md:items-center">
-          {/* Modular monolith container */}
-          <div className="rounded-[14px] border border-dashed border-[#8B7CFF]/45 bg-[#171B33]/80 p-3">
-            <p className="mb-2.5 text-xs font-medium text-[#9AA1C4]">
+          <div className="rounded-[10px] border border-dashed border-[#369C68]/60 bg-[#171C24] p-3">
+            <p className="font-mono-code mb-2.5 text-[11px] font-medium text-[#929B9A]">
               Modular monolith (Spring Modulith + ArchUnit)
             </p>
             <div className="flex flex-wrap gap-2">
@@ -43,10 +42,10 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
                     onFocus={() => setActiveId(layer.id)}
                     onClick={() => setActiveId(layer.id)}
                     aria-pressed={isSelected}
-                    className={`min-h-[38px] rounded-[8px] border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`font-mono-code min-h-[38px] rounded-[6px] border px-3 py-1.5 text-xs font-medium transition-colors ${
                       isSelected
-                        ? 'border-[#FFB86B] bg-[#FFB86B]/15 text-[#FFB86B]'
-                        : 'border-[#2A3052] bg-[#0F1222] text-[#E8EAF6] hover:border-[#8B7CFF]/70'
+                        ? 'border-[#64D98B] bg-[#64D98B]/15 text-[#64D98B]'
+                        : 'border-[#2A333E] bg-[#0D1015] text-[#E7E9E8] hover:border-[#369C68]'
                     }`}
                   >
                     {layer.label}
@@ -56,13 +55,12 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
             </div>
           </div>
 
-          {/* SVG link connector */}
           <div className="flex items-center justify-center" aria-hidden="true">
             <svg
               width="36"
               height="24"
               viewBox="0 0 36 24"
-              className="rotate-90 text-[#8B7CFF] md:rotate-0"
+              className="rotate-90 text-[#64D98B] md:rotate-0"
             >
               <line
                 x1="2"
@@ -84,7 +82,6 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
             </svg>
           </div>
 
-          {/* External simulated bank */}
           <div className="flex flex-col gap-2">
             {externalLayers.map((layer) => {
               const isSelected = layer.id === activeLayer?.id;
@@ -96,10 +93,10 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
                   onFocus={() => setActiveId(layer.id)}
                   onClick={() => setActiveId(layer.id)}
                   aria-pressed={isSelected}
-                  className={`min-h-[44px] rounded-[12px] border border-dashed px-3.5 py-2.5 text-left text-xs font-medium transition-colors ${
+                  className={`font-mono-code min-h-[44px] rounded-[8px] border border-dashed px-3.5 py-2.5 text-left text-xs font-medium transition-colors ${
                     isSelected
-                      ? 'border-[#FFB86B] bg-[#FFB86B]/15 text-[#FFB86B]'
-                      : 'border-[#8B7CFF]/55 bg-[#171B33] text-[#E8EAF6] hover:border-[#8B7CFF]'
+                      ? 'border-[#F1E8CF] bg-[#F1E8CF]/12 text-[#F1E8CF]'
+                      : 'border-[#64D98B]/50 bg-[#171C24] text-[#E7E9E8] hover:border-[#64D98B]'
                   }`}
                 >
                   {layer.label}
@@ -109,7 +106,6 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
           </div>
         </div>
       ) : (
-        /* Linear flow strip (MovieVerse) */
         <div className="flex flex-wrap items-center gap-1.5">
           {diagram.layers.map((layer, index) => {
             const isSelected = layer.id === activeLayer?.id;
@@ -121,10 +117,10 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
                   onFocus={() => setActiveId(layer.id)}
                   onClick={() => setActiveId(layer.id)}
                   aria-pressed={isSelected}
-                  className={`min-h-[38px] rounded-[8px] border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                  className={`font-mono-code min-h-[38px] rounded-[6px] border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                     isSelected
-                      ? 'border-[#FFB86B] bg-[#FFB86B]/15 text-[#FFB86B]'
-                      : 'border-[#2A3052] bg-[#171B33] text-[#E8EAF6] hover:border-[#8B7CFF]/70'
+                      ? 'border-[#64D98B] bg-[#64D98B]/15 text-[#64D98B]'
+                      : 'border-[#2A333E] bg-[#171C24] text-[#E7E9E8] hover:border-[#369C68]'
                   }`}
                 >
                   {layer.label}
@@ -135,7 +131,7 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
                     height="12"
                     viewBox="0 0 18 14"
                     aria-hidden="true"
-                    className="shrink-0 text-[#9AA1C4]"
+                    className="shrink-0 text-[#929B9A]"
                   >
                     <path
                       d="M1 7h14m-4-4l4 4-4 4"
@@ -153,18 +149,19 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
         </div>
       )}
 
-      {/* One-line explanation panel */}
       <div
         aria-live="polite"
-        className="mt-3 rounded-[10px] border border-[#2A3052]/80 bg-[#171B33]/75 px-3.5 py-2.5 text-xs leading-relaxed text-[#E8EAF6]"
+        className="mt-3 rounded-[8px] border border-[#2A333E] bg-[#171C24] px-3.5 py-2.5 text-xs leading-relaxed text-[#E7E9E8]"
       >
         {activeLayer ? (
           <>
-            <span className="font-semibold text-[#FFB86B]">{activeLayer.label}: </span>
-            <span className="text-[#E8EAF6]/90">{activeLayer.role}</span>
+            <span className="font-mono-code font-semibold text-[#64D98B]">
+              {activeLayer.label}:{' '}
+            </span>
+            <span className="text-[#E7E9E8]/90">{activeLayer.role}</span>
           </>
         ) : (
-          <span className="text-[#9AA1C4]">{diagram.caption}</span>
+          <span className="text-[#929B9A]">{diagram.caption}</span>
         )}
       </div>
     </div>

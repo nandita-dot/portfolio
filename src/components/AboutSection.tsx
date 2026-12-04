@@ -1,282 +1,230 @@
+import { ExternalLink } from 'lucide-react';
 import { profile } from '../data/profile';
 
-const PILLARS = [
-  {
-    id: 'software',
-    tag: '01 / Systems & Backends',
-    title: 'Software engineering',
-    description:
-      'Local-first desktop tools for classrooms, database-enforced booking consistency, and modular payment systems with explicit state machines.',
-    anchor: 'VAAYANA · MovieVerse · LedgerFlow (in progress)',
-    projectsText: 'VAAYANA, MovieVerse, LedgerFlow (in progress)',
-    align: 'left' as const,
-  },
-  {
-    id: 'aiml',
-    tag: '02 / Applied Intelligence',
-    title: 'AI and machine learning',
-    description:
-      'Topic modelling over 535K+ customer reviews, cosine-similarity drift tracking, TreeSHAP interpretability, and multimodal JSON extraction.',
-    anchor: 'Customer Feedback Intelligence, Revia, RoadSafe India',
-    projectsText: 'Customer Feedback Intelligence, Revia, RoadSafe India',
-    align: 'right' as const,
-  },
-  {
-    id: 'research',
-    tag: '03 / Empirical Rigour',
-    title: 'Research and experimentation',
-    description:
-      'Leakage-aware chronological walk-forward cross-validation, PR-AUC benchmarking, and literature synthesis on edge IoT sensor drift.',
-    anchor: 'Two submitted manuscripts (awaiting decision)',
-    projectsText: 'Two submitted manuscripts (awaiting decision)',
-    align: 'left' as const,
-  },
-  {
-    id: 'hardware',
-    tag: '04 / Physical Builds',
-    title: 'Hardware and prototyping',
-    description:
-      'Translating mechanical concepts into working physical prototypes with 3D-printed linkages, servo actuation, and embedded iteration.',
-    anchor: 'Butterfly claw clip (completed prototype)',
-    projectsText: 'Butterfly claw clip (completed prototype)',
-    align: 'right' as const,
-  },
-];
-
 export function AboutSection() {
+  const githubUrl =
+    profile.links.find((l) => l.label === 'GitHub')?.url ?? 'https://github.com/nandita-dot';
+  const linkedinUrl =
+    profile.links.find((l) => l.label === 'LinkedIn')?.url ??
+    'https://www.linkedin.com/in/nandita-nair-n';
+  const leetcodeUrl =
+    profile.links.find((l) => l.label === 'LeetCode')?.url ??
+    'https://leetcode.com/u/nandita1805';
+
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative z-10 overflow-hidden border-t border-[#2A3052]/70 py-24 sm:py-32"
+      className="relative z-10 mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
     >
-      {/* Oversized architectural watermark typography */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-8 top-10 hidden select-none text-[clamp(6rem,15vw,14rem)] font-bold leading-none tracking-tighter text-transparent lg:block"
-        style={{
-          fontFamily: 'var(--font-display)',
-          WebkitTextStroke: '1px rgba(139, 124, 255, 0.14)',
-        }}
-      >
-        Practice
+      <div className="dotted-green-divider mb-14" aria-hidden="true" />
+
+      <div className="mb-8 flex items-center gap-3">
+        <span className="font-pixel text-sm text-[#64D98B] sm:text-base">&gt; ABOUT</span>
+        <span className="font-mono-code text-xs text-[#929B9A]">// developer_profile</span>
       </div>
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        {/* Editorial Spread Header (No dark container boxes) */}
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+      {/* Compact Terminal Profile Panel (Inspired by GitHub > ABOUT card) */}
+      <div className="overflow-hidden rounded-[14px] border border-[#2A333E] bg-[#171C24]">
+        <div className="grid items-center gap-6 p-6 sm:grid-cols-[1fr_auto] sm:p-8">
           <div>
-            <p className="text-sm font-medium text-[#8B7CFF]">Engineering practice</p>
             <h2
               id="about-heading"
-              className="mt-3 text-[clamp(2.25rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-tight text-[#E8EAF6]"
+              className="text-3xl font-bold tracking-tight text-[#F1E8CF] sm:text-4xl"
             >
-              Building systems that hold up across code, data, and hardware.
+              {profile.name}
             </h2>
-          </div>
-
-          <div className="border-l-2 border-[#8B7CFF]/60 pl-5">
-            <p className="text-base leading-relaxed text-[#9AA1C4]">
-              Final-year Computer Science undergraduate in {profile.location} at{' '}
-              <span className="text-[#E8EAF6]">{profile.institution}</span> ({profile.studyPeriod}).
+            <p className="font-mono-code mt-2 text-sm font-medium text-[#64D98B]">
+              {profile.roleLine}
             </p>
-            <div className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+
+            <div className="mt-5 grid gap-3 border-t border-[#2A333E] pt-4 text-sm sm:grid-cols-3">
               <div>
-                <span className="block text-xs text-[#9AA1C4]">Academic standing</span>
-                <span className="font-semibold text-[#FFB86B]">CGPA {profile.cgpa}</span>
+                <span className="font-mono-code block text-[11px] text-[#929B9A]">
+                  EDUCATION
+                </span>
+                <span className="mt-0.5 block font-medium text-[#E7E9E8]">
+                  {profile.degree}
+                </span>
+                <span className="text-xs text-[#929B9A]">{profile.institution}</span>
               </div>
               <div>
-                <span className="block text-xs text-[#9AA1C4]">Active build</span>
-                <span className="font-semibold text-[#E8EAF6]">LedgerFlow (target 14 Feb 2027)</span>
+                <span className="font-mono-code block text-[11px] text-[#929B9A]">
+                  PERIOD
+                </span>
+                <span className="mt-0.5 block font-medium text-[#E7E9E8]">
+                  {profile.studyPeriod}
+                </span>
+                <span className="text-xs text-[#929B9A]">{profile.location}</span>
+              </div>
+              <div>
+                <span className="font-mono-code block text-[11px] text-[#929B9A]">
+                  CGPA
+                </span>
+                <span className="font-mono-code mt-0.5 block text-lg font-bold text-[#64D98B]">
+                  {profile.cgpa}
+                </span>
               </div>
             </div>
+          </div>
+
+          {/* Pixel Sprite Emblem */}
+          <div className="flex justify-start sm:justify-end">
+            <svg
+              viewBox="0 0 96 96"
+              shapeRendering="crispEdges"
+              className="h-24 w-24 rounded-[10px] border border-[#369C68]/60 bg-[#0D1015] p-2 sm:h-28 sm:w-28"
+              aria-hidden="true"
+            >
+              <rect x="8" y="8" width="80" height="80" fill="#0D1015" />
+              <rect x="20" y="22" width="16" height="16" fill="#64D98B" />
+              <rect x="60" y="22" width="16" height="16" fill="#64D98B" />
+              <rect x="36" y="38" width="24" height="16" fill="#64D98B" />
+              <rect x="26" y="48" width="10" height="24" fill="#64D98B" />
+              <rect x="60" y="48" width="10" height="24" fill="#64D98B" />
+              <rect x="36" y="54" width="24" height="10" fill="#64D98B" />
+            </svg>
           </div>
         </div>
 
-        {/* Large Unified 4-Discipline Engineering Mural (Open on Canvas, NO 4 generic boxes) */}
-        <div className="relative mt-16">
-          {/* Desktop unified blueprint SVG backbone connecting all 4 disciplines */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1120 560"
-            className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
+        {/* Retro Stat & Connect Badges Strip */}
+        <div className="flex flex-wrap items-center gap-2.5 border-t border-[#2A333E] bg-[#10151C] px-6 py-4 sm:px-8">
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono-code inline-flex min-h-[40px] items-center gap-2 rounded-[6px] border border-[#2A333E] bg-[#171C24] px-3 py-1.5 text-xs font-medium text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B]"
           >
-            {/* Outer blueprint frame arcs */}
-            <circle cx="560" cy="280" r="210" fill="none" stroke="#2A3052" strokeWidth="1" strokeDasharray="6 6" />
-            <circle cx="560" cy="280" r="92" fill="#0F1222" stroke="#8B7CFF" strokeOpacity="0.45" strokeWidth="1.4" />
-            <circle cx="560" cy="280" r="14" fill="#8B7CFF" fillOpacity="0.2" stroke="#FFB86B" strokeWidth="1.5" />
-            <circle cx="560" cy="280" r="4" fill="#FFB86B" />
+            <span className="text-[#64D98B]">LINKEDIN</span>
+            <span>CONNECT</span>
+            <ExternalLink className="h-3 w-3 text-[#929B9A]" aria-hidden="true" />
+          </a>
 
-            {/* Diagonal conduit lines radiating from central hub to the 4 disciplines */}
-            <path d="M 480 210 L 350 135 H 275" fill="none" stroke="#8B7CFF" strokeOpacity="0.3" strokeWidth="1.4" />
-            <path d="M 640 210 L 770 135 H 845" fill="none" stroke="#FFB86B" strokeOpacity="0.3" strokeWidth="1.4" />
-            <path d="M 480 350 L 350 425 H 275" fill="none" stroke="#8B7CFF" strokeOpacity="0.3" strokeWidth="1.4" strokeDasharray="4 4" />
-            <path d="M 640 350 L 770 425 H 845" fill="none" stroke="#FFB86B" strokeOpacity="0.3" strokeWidth="1.4" />
+          <a
+            href={leetcodeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono-code inline-flex min-h-[40px] items-center gap-2 rounded-[6px] border border-[#2A333E] bg-[#171C24] px-3 py-1.5 text-xs font-medium text-[#F1E8CF] transition-colors hover:border-[#64D98B]"
+          >
+            <span className="text-[#64D98B]">LEETCODE</span>
+            <span>350+ SOLVED</span>
+            <ExternalLink className="h-3 w-3 text-[#929B9A]" aria-hidden="true" />
+          </a>
 
-            {/* Junction dots */}
-            <circle cx="350" cy="135" r="3.5" fill="#8B7CFF" />
-            <circle cx="770" cy="135" r="3.5" fill="#FFB86B" />
-            <circle cx="350" cy="425" r="3.5" fill="#8B7CFF" />
-            <circle cx="770" cy="425" r="3.5" fill="#FFB86B" />
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono-code inline-flex min-h-[40px] items-center gap-2 rounded-[6px] border border-[#2A333E] bg-[#171C24] px-3 py-1.5 text-xs font-medium text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B]"
+          >
+            <span className="text-[#64D98B]">GITHUB</span>
+            <span>NANDITA-DOT</span>
+            <ExternalLink className="h-3 w-3 text-[#929B9A]" aria-hidden="true" />
+          </a>
 
-            {/* Center hub caption */}
-            <text x="560" y="315" textAnchor="middle" fill="#9AA1C4" fontSize="11" fontWeight="600">
-              Four connected tracks
-            </text>
+          <span className="font-mono-code inline-flex min-h-[40px] items-center rounded-[6px] border border-[#2A333E] bg-[#171C24] px-3 py-1.5 text-xs text-[#929B9A]">
+            COCUBES 615 (6TH RANK IN COLLEGE)
+          </span>
+        </div>
+      </div>
+
+      {/* Short Engineering Introduction */}
+      <p className="mt-8 max-w-[68ch] text-base leading-relaxed text-[#E7E9E8]/90 sm:text-lg">
+        I work at the intersection of backend engineering, applied AI/ML, algorithmic problem-solving,
+        and physical prototyping—focusing on how systems fail, stay consistent under load or offline
+        constraints, and hold up in real-world use.
+      </p>
+
+      {/* Four Areas Graphical Composition (Asymmetrical Terminal & Pixel-Inspired Visuals) */}
+      <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-12">
+        {/* 1. Software Engineering */}
+        <div className="grid items-center gap-5 border-l-2 border-[#64D98B]/60 pl-5 sm:grid-cols-[200px_1fr]">
+          <svg viewBox="0 0 210 150" shapeRendering="crispEdges" className="h-36 w-full" aria-hidden="true">
+            <rect x="10" y="14" width="136" height="28" rx="4" fill="#171C24" stroke="#64D98B" strokeWidth="1.5" />
+            <text x="24" y="32" fill="#E7E9E8" fontFamily="JetBrains Mono, monospace" fontSize="10">Controllers &amp; UI</text>
+            <rect x="26" y="58" width="136" height="28" rx="4" fill="#171C24" stroke="#369C68" strokeWidth="1.5" />
+            <text x="40" y="76" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="10">@Transactional</text>
+            <rect x="42" y="102" width="136" height="28" rx="4" fill="#0D1015" stroke="#F1E8CF" strokeDasharray="4 3" strokeWidth="1.4" />
+            <text x="56" y="120" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="10">SQLite / MySQL</text>
+            <rect x="156" y="24" width="6" height="28" fill="#369C68" />
+            <rect x="172" y="68" width="6" height="28" fill="#64D98B" />
           </svg>
+          <div>
+            <span className="font-pixel text-[10px] text-[#64D98B]">01 // SOFTWARE ENGINEERING</span>
+            <h3 className="mt-1.5 text-xl font-bold text-[#F1E8CF]">
+              Local-first &amp; transactional systems
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#929B9A]">
+              Classroom desktop apps with offline SQLite/IndexedDB storage, seat-consistent Spring Boot backends, and fault-tolerant ledger design.
+            </p>
+          </div>
+        </div>
 
-          {/* 4 Large Illustrated Compositions */}
-          <div className="relative z-10 grid gap-12 lg:grid-cols-2 lg:gap-x-36 lg:gap-y-16">
-            {/* 1. Software Engineering */}
-            <div className="grid items-center gap-6 sm:grid-cols-[210px_1fr]">
-              <svg viewBox="0 0 220 180" className="h-44 w-full shrink-0" aria-hidden="true">
-                {/* Isometric-inspired multi-tier software architecture */}
-                <polygon points="110,16 196,52 110,88 24,52" fill="#171B33" stroke="#8B7CFF" strokeWidth="1.6" />
-                <text x="110" y="56" textAnchor="middle" fill="#E8EAF6" fontSize="10" fontWeight="600">Client &amp; Desktop UI</text>
+        {/* 2. AI and Machine Learning */}
+        <div className="grid items-center gap-5 border-l-2 border-[#369C68]/60 pl-5 sm:grid-cols-[200px_1fr]">
+          <svg viewBox="0 0 210 150" className="h-36 w-full" aria-hidden="true">
+            <rect x="6" y="10" width="198" height="130" rx="8" fill="#171C24" stroke="#2A333E" />
+            <circle cx="52" cy="56" r="26" fill="#64D98B" fillOpacity="0.12" stroke="#64D98B" strokeWidth="1.4" />
+            <circle cx="78" cy="48" r="16" fill="#F1E8CF" fillOpacity="0.1" stroke="#F1E8CF" strokeDasharray="3 2" />
+            <line x1="18" y1="98" x2="190" y2="98" stroke="#F1E8CF" strokeOpacity="0.5" strokeDasharray="4 3" />
+            <path d="M 18 124 C 58 120, 88 86, 124 94 C 154 100, 170 62, 190 68" fill="none" stroke="#64D98B" strokeWidth="2.2" />
+            <circle cx="124" cy="94" r="4" fill="#F1E8CF" />
+            <circle cx="190" cy="68" r="4" fill="#64D98B" />
+          </svg>
+          <div>
+            <span className="font-pixel text-[10px] text-[#64D98B]">02 // AI &amp; MACHINE LEARNING</span>
+            <h3 className="mt-1.5 text-xl font-bold text-[#F1E8CF]">
+              Explainable NLP &amp; drift analytics
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#929B9A]">
+              BERTopic clustering, VADER sentiment, cosine-similarity drift tracking, TreeSHAP feature attribution, and multimodal Gemini extraction.
+            </p>
+          </div>
+        </div>
 
-                <polygon points="110,64 196,100 110,136 24,100" fill="#171B33" stroke="#2A3052" strokeWidth="1.5" />
-                <text x="110" y="104" textAnchor="middle" fill="#9AA1C4" fontSize="10">FastAPI / Spring Boot</text>
+        {/* 3. Research and Experimentation */}
+        <div className="grid items-center gap-5 border-l-2 border-[#F1E8CF]/45 pl-5 sm:grid-cols-[200px_1fr]">
+          <svg viewBox="0 0 210 150" shapeRendering="crispEdges" className="h-36 w-full" aria-hidden="true">
+            <rect x="6" y="10" width="198" height="130" rx="8" fill="#171C24" stroke="#2A333E" />
+            <text x="18" y="30" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="9">WALK-FORWARD + PURGE</text>
+            {[0, 1, 2].map((i) => (
+              <g key={i}>
+                <rect x="18" y={42 + i * 20} width={54 + i * 22} height="11" fill="#369C68" />
+                <rect x={76 + i * 22} y={42 + i * 20} width="10" height="11" fill="none" stroke="#F1E8CF" strokeDasharray="2 2" />
+                <rect x={90 + i * 22} y={42 + i * 20} width="24" height="11" fill="#64D98B" />
+              </g>
+            ))}
+            <rect x="18" y="110" width="132" height="10" fill="#64D98B" />
+            <text x="156" y="119" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="9">0.3739</text>
+          </svg>
+          <div>
+            <span className="font-pixel text-[10px] text-[#F1E8CF]">03 // RESEARCH &amp; LABS</span>
+            <h3 className="mt-1.5 text-xl font-bold text-[#F1E8CF]">
+              Honest validation &amp; edge synthesis
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#929B9A]">
+              Chronological walk-forward evaluation on imbalanced escalation signals and literature synthesis on IoT sensor drift (awaiting decision).
+            </p>
+          </div>
+        </div>
 
-                <polygon points="110,112 196,148 110,174 24,148" fill="#0F1222" stroke="#FFB86B" strokeDasharray="4 3" strokeWidth="1.4" />
-                <text x="110" y="150" textAnchor="middle" fill="#FFB86B" fontSize="9.5">SQLite / MySQL / Ledger</text>
-
-                <line x1="36" y1="52" x2="36" y2="148" stroke="#8B7CFF" strokeOpacity="0.4" strokeDasharray="3 3" />
-                <line x1="184" y1="52" x2="184" y2="148" stroke="#FFB86B" strokeOpacity="0.4" strokeDasharray="3 3" />
-              </svg>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#E8EAF6]">{PILLARS[0].title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#9AA1C4]">
-                  {PILLARS[0].description}
-                </p>
-                <p className="mt-3 text-xs font-medium text-[#8B7CFF]">
-                  {PILLARS[0].projectsText}
-                </p>
-              </div>
-            </div>
-
-            {/* 2. AI and Machine Learning */}
-            <div className="grid items-center gap-6 sm:grid-cols-[210px_1fr]">
-              <svg viewBox="0 0 220 180" className="h-44 w-full shrink-0" aria-hidden="true">
-                {/* Large Topic Cluster + Cosine Drift Waveform */}
-                <circle cx="58" cy="58" r="36" fill="#8B7CFF" fillOpacity="0.1" stroke="#8B7CFF" strokeWidth="1.4" />
-                <circle cx="92" cy="48" r="22" fill="#FFB86B" fillOpacity="0.1" stroke="#FFB86B" strokeDasharray="3 2" strokeWidth="1.2" />
-                <circle cx="48" cy="50" r="3.5" fill="#E8EAF6" />
-                <circle cx="66" cy="68" r="3.5" fill="#8B7CFF" />
-                <circle cx="94" cy="48" r="3.5" fill="#FFB86B" />
-
-                {/* Drift threshold line */}
-                <line x1="20" y1="118" x2="204" y2="118" stroke="#FFB86B" strokeOpacity="0.6" strokeDasharray="4 3" strokeWidth="1.2" />
-                <text x="198" y="112" textAnchor="end" fill="#FFB86B" fontSize="8.5">0.75 drift threshold</text>
-
-                {/* Signal curve */}
-                <path
-                  d="M 20 156 C 58 152, 82 110, 118 122 C 150 132, 168 86, 202 92"
-                  fill="none"
-                  stroke="#8B7CFF"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <circle cx="118" cy="122" r="4" fill="#FFB86B" />
-                <circle cx="202" cy="92" r="4" fill="#8B7CFF" />
-              </svg>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#E8EAF6]">{PILLARS[1].title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#9AA1C4]">
-                  {PILLARS[1].description}
-                </p>
-                <p className="mt-3 text-xs font-medium text-[#FFB86B]">
-                  {PILLARS[1].projectsText}
-                </p>
-              </div>
-            </div>
-
-            {/* 3. Research and Experimentation */}
-            <div className="grid items-center gap-6 sm:grid-cols-[210px_1fr]">
-              <svg viewBox="0 0 220 180" className="h-44 w-full shrink-0" aria-hidden="true">
-                {/* Walk-forward cross-validation fold stack + PR-AUC comparison */}
-                <text x="16" y="24" fill="#9AA1C4" fontSize="9" fontWeight="600">Walk-forward folds + 2m purge</text>
-                {[0, 1, 2].map((row) => {
-                  const y = 36 + row * 24;
-                  const trainW = 54 + row * 24;
-                  const valX = 16 + trainW + 18;
-                  return (
-                    <g key={row}>
-                      <rect x="16" y={y} width={trainW} height="14" rx="4" fill="#8B7CFF" fillOpacity="0.45" stroke="#8B7CFF" strokeWidth="1" />
-                      <rect x={16 + trainW + 4} y={y} width="10" height="14" rx="2" fill="none" stroke="#FFB86B" strokeDasharray="2 2" />
-                      <rect x={valX} y={y} width="28" height="14" rx="4" fill="#FFB86B" fillOpacity="0.85" />
-                    </g>
-                  );
-                })}
-                {/* Mini PR-AUC comparison at bottom */}
-                <line x1="16" y1="120" x2="204" y2="120" stroke="#2A3052" strokeWidth="1" />
-                <rect x="16" y="132" width="142" height="10" rx="5" fill="#FFB86B" />
-                <text x="165" y="140" fill="#FFB86B" fontSize="8.5" fontWeight="600">LogReg 0.3739</text>
-                <rect x="16" y="150" width="118" height="10" rx="5" fill="#8B7CFF" fillOpacity="0.7" />
-                <text x="141" y="158" fill="#9AA1C4" fontSize="8.5">RF 0.3191</text>
-              </svg>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#E8EAF6]">{PILLARS[2].title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#9AA1C4]">
-                  {PILLARS[2].description}
-                </p>
-                <p className="mt-3 text-xs font-medium text-[#8B7CFF]">
-                  {PILLARS[2].projectsText}
-                </p>
-              </div>
-            </div>
-
-            {/* 4. Hardware and Prototyping */}
-            <div className="grid items-center gap-6 sm:grid-cols-[210px_1fr]">
-              <svg viewBox="0 0 220 180" className="h-44 w-full shrink-0" aria-hidden="true">
-                {/* Detailed mechanical butterfly wing + servo gear teeth */}
-                <path
-                  d="M 106 94 C 78 24, 16 20, 16 74 C 16 108, 68 118, 106 94 Z"
-                  fill="#8B7CFF"
-                  fillOpacity="0.16"
-                  stroke="#8B7CFF"
-                  strokeWidth="1.6"
-                />
-                <path
-                  d="M 106 98 C 78 122, 34 146, 50 158 C 72 164, 96 130, 106 98 Z"
-                  fill="#8B7CFF"
-                  fillOpacity="0.09"
-                  stroke="#8B7CFF"
-                  strokeWidth="1.2"
-                />
-                <path
-                  d="M 114 94 C 142 24, 204 20, 204 74 C 204 108, 152 118, 114 94 Z"
-                  fill="#FFB86B"
-                  fillOpacity="0.14"
-                  stroke="#FFB86B"
-                  strokeWidth="1.6"
-                />
-                <path
-                  d="M 114 98 C 142 122, 186 146, 170 158 C 148 164, 124 130, 114 98 Z"
-                  fill="#FFB86B"
-                  fillOpacity="0.09"
-                  stroke="#FFB86B"
-                  strokeWidth="1.2"
-                />
-                {/* Servo center horn & actuation arc */}
-                <rect x="102" y="64" width="16" height="58" rx="8" fill="#171B33" stroke="#E8EAF6" strokeWidth="1.4" />
-                <circle cx="110" cy="94" r="7" fill="#0F1222" stroke="#FFB86B" strokeWidth="1.8" />
-                <circle cx="110" cy="94" r="2.5" fill="#FFB86B" />
-                <path d="M 56 34 A 66 66 0 0 1 164 34" fill="none" stroke="#9AA1C4" strokeOpacity="0.55" strokeDasharray="4 4" strokeWidth="1.2" />
-              </svg>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#E8EAF6]">{PILLARS[3].title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#9AA1C4]">
-                  {PILLARS[3].description}
-                </p>
-                <p className="mt-3 text-xs font-medium text-[#FFB86B]">
-                  {PILLARS[3].projectsText}
-                </p>
-              </div>
-            </div>
+        {/* 4. Hardware and Prototyping */}
+        <div className="grid items-center gap-5 border-l-2 border-[#64D98B]/60 pl-5 sm:grid-cols-[200px_1fr]">
+          <svg viewBox="0 0 210 150" className="h-36 w-full" aria-hidden="true">
+            <rect x="6" y="10" width="198" height="130" rx="8" fill="#171C24" stroke="#2A333E" />
+            <path d="M 101 76 C 74 26, 22 24, 22 64 C 22 92, 68 100, 101 76 Z" fill="#64D98B" fillOpacity="0.16" stroke="#64D98B" strokeWidth="1.5" />
+            <path d="M 109 76 C 136 26, 188 24, 188 64 C 188 92, 142 100, 109 76 Z" fill="#F1E8CF" fillOpacity="0.12" stroke="#F1E8CF" strokeWidth="1.5" />
+            <rect x="98" y="50" width="14" height="54" rx="7" fill="#0D1015" stroke="#E7E9E8" strokeWidth="1.3" />
+            <circle cx="105" cy="76" r="5" fill="#64D98B" />
+          </svg>
+          <div>
+            <span className="font-pixel text-[10px] text-[#64D98B]">04 // HARDWARE PROTOTYPING</span>
+            <h3 className="mt-1.5 text-xl font-bold text-[#F1E8CF]">
+              Physical mechanisms &amp; actuation
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#929B9A]">
+              3D-printed assemblies, servo-driven motion, and iterative electronics prototyping translating digital concepts into working hardware.
+            </p>
           </div>
         </div>
       </div>

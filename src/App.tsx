@@ -41,15 +41,15 @@ function PortfolioShell() {
   };
 
   return (
-    <div className="relative min-h-[100svh] bg-[#0F1222] text-[#E8EAF6]">
+    <div className="relative min-h-[100svh] bg-[#0D1015] text-[#E7E9E8]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-full focus:bg-[#8B7CFF] focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#0F1222]"
+        className="font-mono-code sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-[8px] focus:bg-[#64D98B] focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-[#0D1015]"
       >
         Skip to main content
       </a>
 
-      {/* Cursor spotlight & fine grid texture */}
+      {/* Cursor spotlight & terminal grid texture */}
       <div className="spotlight-backdrop" aria-hidden="true" />
       <div className="spotlight-grid" aria-hidden="true" />
 

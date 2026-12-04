@@ -32,7 +32,7 @@ export function TiltCard({
     const rect = cardRef.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const ry = (px - 0.5) * 6.5; // capped ~3.25 deg
+    const ry = (px - 0.5) * 6.5;
     const rx = (0.5 - py) * 6.5;
     setTilt({
       rx: Math.max(-3.5, Math.min(3.5, rx)),
@@ -50,12 +50,12 @@ export function TiltCard({
 
   const variantClasses =
     variant === 'featured'
-      ? 'rounded-[24px] border bg-gradient-to-br from-[#171B33] via-[#13172B] to-[#0F1222] p-6 sm:p-10'
+      ? 'rounded-[16px] border bg-gradient-to-br from-[#171C24] via-[#131820] to-[#0D1015] p-6 sm:p-9'
       : variant === 'open'
-        ? 'rounded-[20px] border border-transparent bg-[#0F1222]/40 p-2 sm:p-4 hover:bg-[#171B33]/45'
+        ? 'rounded-[14px] border border-[#2A333E]/60 bg-[#0D1015]/60 p-4 sm:p-6 hover:bg-[#171C24]/55'
         : variant === 'blueprint'
-          ? 'rounded-[24px] border border-dashed bg-[#12162A]/95 p-6 sm:p-9'
-          : 'rounded-[20px] border bg-[#171B33]/85 p-6 sm:p-7';
+          ? 'rounded-[16px] border border-dashed bg-[#12171E] p-6 sm:p-8'
+          : 'rounded-[14px] border bg-[#171C24] p-6 sm:p-7';
 
   return (
     <motion.button
@@ -74,7 +74,7 @@ export function TiltCard({
         y: canTilt && tilt.active ? -2 : 0,
         boxShadow:
           canTilt && tilt.active
-            ? '0 18px 36px -22px rgba(6, 8, 18, 0.85)'
+            ? '0 18px 36px -22px rgba(4, 8, 12, 0.9)'
             : 'none',
         transition: tilt.active
           ? 'transform 110ms ease-out, border-color 180ms ease, background-color 200ms ease'
@@ -84,10 +84,10 @@ export function TiltCard({
         isDashed && variant !== 'blueprint' ? 'border-dashed' : ''
       } ${
         highlighted
-          ? 'border-[#FFB86B]'
+          ? 'border-[#64D98B]'
           : variant === 'open'
-            ? 'hover:border-[#2A3052]'
-            : 'border-[#2A3052] hover:border-[#8B7CFF]/70'
+            ? 'hover:border-[#369C68]/70'
+            : 'border-[#2A333E] hover:border-[#64D98B]/75'
       }`}
     >
       {canTilt && (
@@ -96,7 +96,7 @@ export function TiltCard({
           className="pointer-events-none absolute inset-0 transition-opacity duration-200"
           style={{
             opacity: tilt.active ? 1 : 0,
-            background: `radial-gradient(380px circle at ${tilt.gx}% ${tilt.gy}%, rgba(139, 124, 255, 0.085), transparent 65%)`,
+            background: `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, rgba(100, 217, 139, 0.08), transparent 65%)`,
           }}
         />
       )}

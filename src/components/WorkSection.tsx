@@ -50,358 +50,262 @@ export function WorkSection({
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="relative z-10 overflow-hidden border-t border-[#2A3052]/70 py-24 sm:py-32"
+      className="relative z-10 mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
     >
-      {/* Oversized architectural watermark typography */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-6 top-10 hidden select-none text-[clamp(6rem,14vw,13rem)] font-bold leading-none tracking-tighter text-transparent lg:block"
-        style={{
-          fontFamily: 'var(--font-display)',
-          WebkitTextStroke: '1px rgba(139, 124, 255, 0.14)',
-        }}
-      >
-        Projects
-      </div>
+      <div className="dotted-green-divider mb-14" aria-hidden="true" />
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-sm font-medium text-[#8B7CFF]">Selected work</p>
-            <h2
-              id="work-heading"
-              className="mt-2 text-[clamp(2.25rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-tight text-[#E8EAF6]"
-            >
-              Systems &amp; prototypes
-            </h2>
+      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div className="mb-2 flex items-center gap-3">
+            <span className="font-pixel text-sm text-[#64D98B] sm:text-base">&gt; QUESTS</span>
+            <span className="font-mono-code text-xs text-[#929B9A]">// engineering_builds</span>
           </div>
-
-          {/* Accessible tablist */}
-          <div
-            role="tablist"
-            aria-label="Filter work by category"
-            className="inline-flex w-fit flex-wrap items-center gap-1.5 rounded-full border border-[#2A3052] bg-[#171B33] p-1.5"
-          >
-            {CATEGORIES.map((category, idx) => {
-              const isSelected = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  ref={(el) => {
-                    tabRefs.current[idx] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`tab-${category.toLowerCase()}`}
-                  aria-selected={isSelected}
-                  aria-controls={`panel-${category.toLowerCase()}`}
-                  tabIndex={isSelected ? 0 : -1}
-                  onClick={() => onCategoryChange(category)}
-                  onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`min-h-[44px] rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                    isSelected
-                      ? 'bg-[#8B7CFF] text-[#0F1222]'
-                      : 'text-[#9AA1C4] hover:text-[#E8EAF6]'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+          <h2 id="work-heading" className="text-section-title font-bold text-[#F1E8CF]">
+            Projects &amp; prototypes
+          </h2>
+          <p className="mt-2 max-w-[60ch] text-sm text-[#929B9A] sm:text-base">
+            Each quest pairs actual implementation details, status, and stack with a bespoke conceptual visual.
+          </p>
         </div>
 
-        {/* Varied, Editorial Project Showcases (NOT uniform box grid) */}
         <div
-          role="tabpanel"
-          id={`panel-${activeCategory.toLowerCase()}`}
-          aria-labelledby={`tab-${activeCategory.toLowerCase()}`}
-          className="mt-14 space-y-12"
+          role="tablist"
+          aria-label="Filter quests by category"
+          className="inline-flex w-fit flex-wrap items-center gap-1.5 rounded-[10px] border border-[#2A333E] bg-[#171C24] p-1.5"
         >
-          {activeCategory === 'Software' ? (
-            <>
-              {/* 1. VAAYANA — Full-width featured showcase */}
-              {visibleItems
-                .filter((p) => p.id === 'vaayana')
-                .map((item) => (
-                  <div key={item.id} id={`project-card-${item.id}`}>
-                    <TiltCard
-                      layoutId={`card-${item.id}`}
-                      variant="featured"
-                      onClick={() => onSelectProject(item)}
-                      highlighted={highlightedProjectId === item.id}
-                      ariaLabel={`Open details for ${item.title}`}
-                    >
-                      <div className="grid gap-8 lg:grid-cols-[0.88fr_1.22fr] lg:items-center">
-                        <div>
-                          <div className="flex flex-wrap items-center gap-3">
-                            <StatusBadge status={item.status} />
-                            {item.timeframe && (
-                              <span className="text-xs text-[#9AA1C4]">{item.timeframe}</span>
-                            )}
-                          </div>
-                          <h3 className="mt-4 text-2xl font-bold leading-tight text-[#E8EAF6] transition-colors group-hover:text-[#FFB86B] sm:text-3xl">
-                            {item.title}
-                          </h3>
-                          <p className="mt-3 text-sm leading-relaxed text-[#9AA1C4] sm:text-base">
-                            {item.summary}
-                          </p>
-                          <div className="mt-5 flex flex-wrap gap-1.5">
-                            {item.stack.map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded-[8px] border border-[#2A3052] bg-[#0F1222]/90 px-2.5 py-1 text-xs text-[#E8EAF6]"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                          <p className="mt-5 text-xs font-semibold text-[#8B7CFF] transition-colors group-hover:text-[#FFB86B]">
-                            Inspect classroom case study and repository
-                          </p>
-                        </div>
+          {CATEGORIES.map((category, idx) => {
+            const isSelected = activeCategory === category;
+            return (
+              <button
+                key={category}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`tab-${category.toLowerCase()}`}
+                aria-selected={isSelected}
+                aria-controls={`panel-${category.toLowerCase()}`}
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => onCategoryChange(category)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
+                className={`font-mono-code min-h-[44px] rounded-[6px] px-4 py-2 text-xs font-semibold transition-colors ${
+                  isSelected
+                    ? 'bg-[#64D98B] text-[#0D1015]'
+                    : 'text-[#929B9A] hover:text-[#E7E9E8]'
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-                        <ProjectVisual projectId={item.id} />
-                      </div>
-                    </TiltCard>
-                  </div>
-                ))}
-
-              {/* 2. Customer Feedback Intelligence — Open asymmetrical spread */}
-              {visibleItems
-                .filter((p) => p.id === 'customer-feedback-intelligence')
-                .map((item) => (
-                  <div key={item.id} id={`project-card-${item.id}`}>
-                    <TiltCard
-                      layoutId={`card-${item.id}`}
-                      variant="open"
-                      onClick={() => onSelectProject(item)}
-                      highlighted={highlightedProjectId === item.id}
-                      ariaLabel={`Open details for ${item.title}`}
-                    >
-                      <div className="grid gap-8 lg:grid-cols-[1.15fr_0.95fr] lg:items-center">
-                        <ProjectVisual projectId={item.id} />
-                        <div>
-                          <StatusBadge status={item.status} />
-                          <h3 className="mt-3 text-2xl font-bold leading-snug text-[#E8EAF6] transition-colors group-hover:text-[#FFB86B]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-3 text-sm leading-relaxed text-[#9AA1C4] sm:text-base">
-                            {item.summary}
-                          </p>
-                          <div className="mt-4 flex flex-wrap gap-1.5">
-                            {item.stack.slice(0, 7).map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded-[8px] border border-[#2A3052] bg-[#171B33] px-2.5 py-1 text-xs text-[#E8EAF6]"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                            {item.stack.length > 7 && (
-                              <span className="rounded-[8px] border border-[#2A3052] bg-[#0F1222] px-2.5 py-1 text-xs text-[#9AA1C4]">
-                                +{item.stack.length - 7} more
-                              </span>
-                            )}
-                          </div>
-                          <p className="mt-4 text-xs font-semibold text-[#8B7CFF] transition-colors group-hover:text-[#FFB86B]">
-                            Inspect full NLP &amp; drift pipeline
-                          </p>
-                        </div>
-                      </div>
-                    </TiltCard>
-                  </div>
-                ))}
-
-              {/* 3. RoadSafe India & MovieVerse — Asymmetrical 2-column visual pair */}
-              <div className="grid gap-8 lg:grid-cols-12">
-                {visibleItems
-                  .filter((p) => p.id === 'roadsafe' || p.id === 'movieverse')
-                  .map((item) => (
-                    <div
-                      key={item.id}
-                      id={`project-card-${item.id}`}
-                      className={item.id === 'roadsafe' ? 'lg:col-span-6' : 'lg:col-span-6'}
-                    >
-                      <TiltCard
-                        layoutId={`card-${item.id}`}
-                        variant="panel"
-                        onClick={() => onSelectProject(item)}
-                        highlighted={highlightedProjectId === item.id}
-                        ariaLabel={`Open details for ${item.title}`}
-                      >
-                        <div>
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <StatusBadge status={item.status} />
-                            {item.timeframe && (
-                              <span className="text-xs text-[#9AA1C4]">{item.timeframe}</span>
-                            )}
-                          </div>
-                          <h3 className="mt-4 text-xl font-bold text-[#E8EAF6] transition-colors group-hover:text-[#FFB86B]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-2 text-sm leading-relaxed text-[#9AA1C4]">
-                            {item.summary}
-                          </p>
-                          <div className="mt-5">
-                            <ProjectVisual projectId={item.id} />
-                          </div>
-                        </div>
-
-                        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-                          <div className="flex flex-wrap gap-1.5">
-                            {item.stack.slice(0, 5).map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded-[8px] border border-[#2A3052] bg-[#0F1222] px-2.5 py-1 text-xs text-[#E8EAF6]"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                          <span className="text-xs font-semibold text-[#8B7CFF] transition-colors group-hover:text-[#FFB86B]">
-                            Inspect details
+      {/* Quests Showcase Grid */}
+      <div
+        role="tabpanel"
+        id={`panel-${activeCategory.toLowerCase()}`}
+        aria-labelledby={`tab-${activeCategory.toLowerCase()}`}
+        className="mt-12 space-y-10"
+      >
+        {activeCategory === 'Software' ? (
+          <>
+            {/* Flagship Quest 01: VAAYANA */}
+            {visibleItems
+              .filter((p) => p.id === 'vaayana')
+              .map((item) => (
+                <div key={item.id} id={`project-card-${item.id}`}>
+                  <TiltCard
+                    layoutId={`card-${item.id}`}
+                    variant="featured"
+                    onClick={() => onSelectProject(item)}
+                    highlighted={highlightedProjectId === item.id}
+                    ariaLabel={`Open details for ${item.title}`}
+                  >
+                    <div className="grid gap-8 lg:grid-cols-[0.88fr_1.22fr] lg:items-center">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <span className="font-pixel text-[10px] text-[#64D98B]">
+                            QUEST 01 // FLAGSHIP
                           </span>
-                        </div>
-                      </TiltCard>
-                    </div>
-                  ))}
-              </div>
-
-              {/* 4. Revia — Open horizontal visual split */}
-              {visibleItems
-                .filter((p) => p.id === 'revia')
-                .map((item) => (
-                  <div key={item.id} id={`project-card-${item.id}`}>
-                    <TiltCard
-                      layoutId={`card-${item.id}`}
-                      variant="open"
-                      onClick={() => onSelectProject(item)}
-                      highlighted={highlightedProjectId === item.id}
-                      ariaLabel={`Open details for ${item.title}`}
-                    >
-                      <div className="grid gap-8 lg:grid-cols-[0.9fr_1.15fr] lg:items-center">
-                        <div>
                           <StatusBadge status={item.status} />
-                          <h3 className="mt-3 text-2xl font-bold text-[#E8EAF6] transition-colors group-hover:text-[#FFB86B]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-2.5 text-sm leading-relaxed text-[#9AA1C4] sm:text-base">
-                            {item.summary}
-                          </p>
-                          <div className="mt-4 flex flex-wrap gap-1.5">
-                            {item.stack.map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded-[8px] border border-[#2A3052] bg-[#171B33] px-2.5 py-1 text-xs text-[#E8EAF6]"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                          <p className="mt-4 text-xs font-semibold text-[#8B7CFF] transition-colors group-hover:text-[#FFB86B]">
-                            Inspect multimodal workflow
-                          </p>
+                          {item.timeframe && (
+                            <span className="font-mono-code text-xs text-[#929B9A]">
+                              {item.timeframe}
+                            </span>
+                          )}
                         </div>
-                        <ProjectVisual projectId={item.id} />
-                      </div>
-                    </TiltCard>
-                  </div>
-                ))}
-
-              {/* 5. LedgerFlow — Full-width Architectural Blueprint Showcase */}
-              {visibleItems
-                .filter((p) => p.id === 'ledgerflow')
-                .map((item) => (
-                  <div key={item.id} id={`project-card-${item.id}`}>
-                    <TiltCard
-                      layoutId={`card-${item.id}`}
-                      variant="blueprint"
-                      isDashed
-                      onClick={() => onSelectProject(item)}
-                      highlighted={highlightedProjectId === item.id}
-                      ariaLabel={`Open details for ${item.title}`}
-                    >
-                      <div className="space-y-6">
-                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                          <div className="flex flex-wrap items-center gap-3">
-                            <StatusBadge status={item.status} />
-                            {item.targetRelease && (
-                              <span className="text-xs font-semibold text-[#FFB86B]">
-                                {item.targetRelease}
-                              </span>
-                            )}
-                          </div>
-                          <span className="text-xs font-semibold text-[#8B7CFF] transition-colors group-hover:text-[#FFB86B]">
-                            Inspect planned modular architecture
-                          </span>
-                        </div>
-
-                        <div>
-                          <h3 className="text-2xl font-bold text-[#E8EAF6] transition-colors group-hover:text-[#FFB86B]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[#9AA1C4] sm:text-base">
-                            {item.summary}
-                          </p>
-                        </div>
-
-                        <ProjectVisual projectId={item.id} />
-
-                        <div className="flex flex-wrap gap-1.5">
+                        <h3 className="mt-4 text-2xl font-bold leading-tight text-[#F1E8CF] transition-colors group-hover:text-[#64D98B] sm:text-3xl">
+                          {item.title}
+                        </h3>
+                        <p className="mt-3 text-sm leading-relaxed text-[#E7E9E8]/85 sm:text-base">
+                          {item.summary}
+                        </p>
+                        <div className="mt-5 flex flex-wrap gap-1.5">
                           {item.stack.map((tech) => (
                             <span
                               key={tech}
-                              className="rounded-[8px] border border-dashed border-[#2A3052] bg-[#0F1222] px-2.5 py-1 text-xs text-[#E8EAF6]/90"
+                              className="font-mono-code rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-2.5 py-1 text-xs text-[#E7E9E8]"
                             >
                               {tech}
                             </span>
                           ))}
                         </div>
+                        <p className="font-mono-code mt-5 text-xs font-semibold text-[#64D98B]">
+                          &gt; Inspect classroom deployment &amp; repository
+                        </p>
                       </div>
-                    </TiltCard>
-                  </div>
-                ))}
-            </>
-          ) : (
-            /* Research or Hardware tabs */
-            <div className="grid gap-8">
-              {visibleItems.map((item) => (
+
+                      <ProjectVisual projectId={item.id} />
+                    </div>
+                  </TiltCard>
+                </div>
+              ))}
+
+            {/* Quest 02: Customer Feedback Intelligence */}
+            {visibleItems
+              .filter((p) => p.id === 'customer-feedback-intelligence')
+              .map((item) => (
                 <div key={item.id} id={`project-card-${item.id}`}>
                   <TiltCard
                     layoutId={`card-${item.id}`}
-                    variant={item.category === 'Hardware' ? 'featured' : 'blueprint'}
-                    isDashed={item.status === 'Submitted, awaiting decision'}
+                    variant="open"
                     onClick={() => onSelectProject(item)}
                     highlighted={highlightedProjectId === item.id}
                     ariaLabel={`Open details for ${item.title}`}
                   >
-                    <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+                    <div className="grid gap-8 lg:grid-cols-[1.15fr_0.95fr] lg:items-center">
+                      <ProjectVisual projectId={item.id} />
                       <div>
                         <div className="flex flex-wrap items-center gap-3">
+                          <span className="font-pixel text-[10px] text-[#64D98B]">QUEST 02</span>
                           <StatusBadge status={item.status} />
-                          {item.timeframe && (
-                            <span className="text-xs text-[#9AA1C4]">{item.timeframe}</span>
-                          )}
                         </div>
-                        <h3 className="mt-4 text-2xl font-bold text-[#E8EAF6] transition-colors group-hover:text-[#FFB86B]">
+                        <h3 className="mt-3 text-2xl font-bold leading-snug text-[#F1E8CF] transition-colors group-hover:text-[#64D98B]">
                           {item.title}
                         </h3>
-                        <p className="mt-3 text-sm leading-relaxed text-[#9AA1C4] sm:text-base">
+                        <p className="mt-3 text-sm leading-relaxed text-[#929B9A] sm:text-base">
+                          {item.summary}
+                        </p>
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {item.stack.slice(0, 7).map((tech) => (
+                            <span
+                              key={tech}
+                              className="font-mono-code rounded-[6px] border border-[#2A333E] bg-[#171C24] px-2.5 py-1 text-xs text-[#E7E9E8]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                          {item.stack.length > 7 && (
+                            <span className="font-mono-code rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-2.5 py-1 text-xs text-[#929B9A]">
+                              +{item.stack.length - 7} more
+                            </span>
+                          )}
+                        </div>
+                        <p className="font-mono-code mt-4 text-xs font-semibold text-[#64D98B]">
+                          &gt; Inspect NLP &amp; drift pipeline
+                        </p>
+                      </div>
+                    </div>
+                  </TiltCard>
+                </div>
+              ))}
+
+            {/* Quests 03 & 04: RoadSafe India & MovieVerse */}
+            <div className="grid gap-8 lg:grid-cols-2">
+              {visibleItems
+                .filter((p) => p.id === 'roadsafe' || p.id === 'movieverse')
+                .map((item, idx) => (
+                  <div key={item.id} id={`project-card-${item.id}`}>
+                    <TiltCard
+                      layoutId={`card-${item.id}`}
+                      variant="panel"
+                      onClick={() => onSelectProject(item)}
+                      highlighted={highlightedProjectId === item.id}
+                      ariaLabel={`Open details for ${item.title}`}
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex items-center gap-2.5">
+                            <span className="font-pixel text-[10px] text-[#64D98B]">
+                              QUEST 0{idx + 3}
+                            </span>
+                            <StatusBadge status={item.status} />
+                          </div>
+                          {item.timeframe && (
+                            <span className="font-mono-code text-xs text-[#929B9A]">
+                              {item.timeframe}
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="mt-4 text-xl font-bold text-[#F1E8CF] transition-colors group-hover:text-[#64D98B]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#929B9A]">
+                          {item.summary}
+                        </p>
+                        <div className="mt-5">
+                          <ProjectVisual projectId={item.id} />
+                        </div>
+                      </div>
+
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.stack.slice(0, 5).map((tech) => (
+                            <span
+                              key={tech}
+                              className="font-mono-code rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-2.5 py-1 text-xs text-[#E7E9E8]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                        <span className="font-mono-code text-xs font-semibold text-[#64D98B]">
+                          &gt; View quest
+                        </span>
+                      </div>
+                    </TiltCard>
+                  </div>
+                ))}
+            </div>
+
+            {/* Quest 05: Revia */}
+            {visibleItems
+              .filter((p) => p.id === 'revia')
+              .map((item) => (
+                <div key={item.id} id={`project-card-${item.id}`}>
+                  <TiltCard
+                    layoutId={`card-${item.id}`}
+                    variant="open"
+                    onClick={() => onSelectProject(item)}
+                    highlighted={highlightedProjectId === item.id}
+                    ariaLabel={`Open details for ${item.title}`}
+                  >
+                    <div className="grid gap-8 lg:grid-cols-[0.9fr_1.15fr] lg:items-center">
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <span className="font-pixel text-[10px] text-[#64D98B]">QUEST 05</span>
+                          <StatusBadge status={item.status} />
+                        </div>
+                        <h3 className="mt-3 text-2xl font-bold text-[#F1E8CF] transition-colors group-hover:text-[#64D98B]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#929B9A] sm:text-base">
                           {item.summary}
                         </p>
                         <div className="mt-4 flex flex-wrap gap-1.5">
                           {item.stack.map((tech) => (
                             <span
                               key={tech}
-                              className="rounded-[8px] border border-[#2A3052] bg-[#0F1222] px-2.5 py-1 text-xs text-[#E8EAF6]"
+                              className="font-mono-code rounded-[6px] border border-[#2A333E] bg-[#171C24] px-2.5 py-1 text-xs text-[#E7E9E8]"
                             >
                               {tech}
                             </span>
                           ))}
                         </div>
-                        <p className="mt-5 text-xs font-semibold text-[#8B7CFF] transition-colors group-hover:text-[#FFB86B]">
-                          Inspect full details
+                        <p className="font-mono-code mt-4 text-xs font-semibold text-[#64D98B]">
+                          &gt; Inspect multimodal pipeline
                         </p>
                       </div>
                       <ProjectVisual projectId={item.id} />
@@ -409,9 +313,114 @@ export function WorkSection({
                   </TiltCard>
                 </div>
               ))}
-            </div>
-          )}
-        </div>
+
+            {/* Quest 06: LedgerFlow (In Progress) */}
+            {visibleItems
+              .filter((p) => p.id === 'ledgerflow')
+              .map((item) => (
+                <div key={item.id} id={`project-card-${item.id}`}>
+                  <TiltCard
+                    layoutId={`card-${item.id}`}
+                    variant="blueprint"
+                    isDashed
+                    onClick={() => onSelectProject(item)}
+                    highlighted={highlightedProjectId === item.id}
+                    ariaLabel={`Open details for ${item.title}`}
+                  >
+                    <div className="space-y-6">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <span className="font-pixel text-[10px] text-[#F1E8CF]">
+                            QUEST 06 // ACTIVE BUILD
+                          </span>
+                          <StatusBadge status={item.status} />
+                          {item.targetRelease && (
+                            <span className="font-mono-code text-xs font-semibold text-[#F1E8CF]">
+                              {item.targetRelease}
+                            </span>
+                          )}
+                        </div>
+                        <span className="font-mono-code text-xs font-semibold text-[#64D98B]">
+                          &gt; Inspect planned architecture
+                        </span>
+                      </div>
+
+                      <div>
+                        <h3 className="text-2xl font-bold text-[#F1E8CF] transition-colors group-hover:text-[#64D98B]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[#929B9A] sm:text-base">
+                          {item.summary}
+                        </p>
+                      </div>
+
+                      <ProjectVisual projectId={item.id} />
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="font-mono-code rounded-[6px] border border-dashed border-[#2A333E] bg-[#0D1015] px-2.5 py-1 text-xs text-[#E7E9E8]/90"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </TiltCard>
+                </div>
+              ))}
+          </>
+        ) : (
+          /* Research or Hardware tabs */
+          <div className="grid gap-8">
+            {visibleItems.map((item) => (
+              <div key={item.id} id={`project-card-${item.id}`}>
+                <TiltCard
+                  layoutId={`card-${item.id}`}
+                  variant={item.category === 'Hardware' ? 'featured' : 'blueprint'}
+                  isDashed={item.status === 'Submitted, awaiting decision'}
+                  onClick={() => onSelectProject(item)}
+                  highlighted={highlightedProjectId === item.id}
+                  ariaLabel={`Open details for ${item.title}`}
+                >
+                  <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <StatusBadge status={item.status} />
+                        {item.timeframe && (
+                          <span className="font-mono-code text-xs text-[#929B9A]">
+                            {item.timeframe}
+                          </span>
+                        )}
+                      </div>
+                      <h3 className="mt-4 text-2xl font-bold text-[#F1E8CF] transition-colors group-hover:text-[#64D98B]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#929B9A] sm:text-base">
+                        {item.summary}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {item.stack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="font-mono-code rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-2.5 py-1 text-xs text-[#E7E9E8]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="font-mono-code mt-5 text-xs font-semibold text-[#64D98B]">
+                        &gt; Inspect full details
+                      </p>
+                    </div>
+                    <ProjectVisual projectId={item.id} />
+                  </div>
+                </TiltCard>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

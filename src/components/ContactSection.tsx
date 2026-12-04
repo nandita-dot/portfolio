@@ -42,40 +42,34 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative z-10 overflow-hidden border-t border-[#2A3052]/70 py-24 sm:py-32"
+      className="relative z-10 mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
     >
-      {/* Oversized architectural watermark typography */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-4 bottom-10 hidden select-none text-[clamp(5.5rem,14vw,13rem)] font-bold leading-none tracking-tighter text-transparent lg:block"
-        style={{
-          fontFamily: 'var(--font-display)',
-          WebkitTextStroke: '1px rgba(139, 124, 255, 0.14)',
-        }}
-      >
-        Connect
-      </div>
+      <div className="dotted-green-divider mb-14" aria-hidden="true" />
 
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="relative grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+      <div className="overflow-hidden rounded-[14px] border border-[#2A333E] bg-[#171C24]">
+        {/* Terminal Header Bar */}
+        <div className="flex items-center justify-between border-b border-[#2A333E] bg-[#10151C] px-5 py-3">
+          <span className="font-mono-code text-xs font-semibold text-[#64D98B]">
+            $ ./connect-with-nandita
+          </span>
+          <span className="font-pixel text-[10px] text-[#929B9A]">END SESSION</span>
+        </div>
+
+        <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
           <div>
-            <p className="text-sm font-medium text-[#8B7CFF]">Get in touch</p>
-            <h2
-              id="contact-heading"
-              className="mt-2 text-[clamp(2.25rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-tight text-[#E8EAF6]"
-            >
-              Let&apos;s talk systems &amp; engineering.
+            <h2 id="contact-heading" className="text-section-title font-bold text-[#F1E8CF]">
+              Let&apos;s connect.
             </h2>
-            <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-[#9AA1C4]">
-              Based in {profile.location}. Open to AI/ML engineering, backend systems, and research conversations.
+            <p className="mt-3 max-w-[56ch] text-base leading-relaxed text-[#929B9A]">
+              Based in {profile.location}. Working on something interesting in AI/ML, backend engineering, or distributed systems? Reach out directly.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Magnetic>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-[#8B7CFF] px-6 py-3 text-sm font-semibold text-[#0F1222] transition-colors hover:bg-[#9E91FF]"
+                  className="font-mono-code inline-flex min-h-[46px] items-center gap-2.5 rounded-[8px] bg-[#64D98B] px-5 py-3 text-sm font-semibold text-[#0D1015] transition-colors hover:bg-[#7CE39E]"
                 >
                   {copied ? (
                     <Check className="h-4 w-4" aria-hidden="true" />
@@ -90,10 +84,10 @@ export function ContactSection() {
                 <a
                   href={`./${profile.resumeFileName}`}
                   download={profile.resumeFileName}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#2A3052] bg-[#171B33] px-6 py-3 text-sm font-medium text-[#E8EAF6] transition-colors hover:border-[#8B7CFF] hover:text-[#FFB86B]"
+                  className="font-mono-code inline-flex min-h-[46px] items-center gap-2 rounded-[8px] border border-[#2A333E] bg-[#0D1015] px-5 py-3 text-sm font-medium text-[#F1E8CF] transition-colors hover:border-[#64D98B] hover:text-[#64D98B]"
                 >
                   <Download className="h-4 w-4" aria-hidden="true" />
-                  <span>Download resume</span>
+                  <span>Download Resume</span>
                 </a>
               </Magnetic>
 
@@ -101,55 +95,54 @@ export function ContactSection() {
                 href={`./${profile.resumeFileName}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-[#9AA1C4] underline decoration-[#2A3052] underline-offset-4 transition-colors hover:text-[#FFB86B] hover:decoration-[#FFB86B]"
+                className="font-mono-code inline-flex min-h-[44px] items-center gap-1.5 text-xs text-[#929B9A] underline decoration-[#2A333E] underline-offset-4 transition-colors hover:text-[#64D98B]"
               >
-                <span>View resume PDF</span>
+                <span>View Resume PDF</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          {/* Right: Open blueprint contact links */}
-          <div className="border-l-2 border-[#2A3052] pl-6">
-            <p className="text-xs font-semibold text-[#9AA1C4]">Direct email</p>
+          <div className="border-l-2 border-[#369C68]/60 pl-6">
+            <p className="font-mono-code text-xs text-[#929B9A]">EMAIL</p>
             <a
               href={`mailto:${profile.email}`}
-              className="mt-1 inline-flex min-h-[44px] items-center text-base font-medium text-[#E8EAF6] underline decoration-[#8B7CFF]/60 underline-offset-4 transition-colors hover:text-[#FFB86B]"
+              className="font-mono-code mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-[#64D98B] underline decoration-[#369C68] underline-offset-4 transition-colors hover:text-[#F1E8CF]"
             >
               {profile.email}
             </a>
 
-            <p className="mt-5 text-xs font-semibold text-[#9AA1C4]">Profiles</p>
-            <div className="mt-2.5 flex flex-wrap gap-3">
+            <p className="font-mono-code mt-5 text-xs text-[#929B9A]">LINKS</p>
+            <div className="mt-2.5 flex flex-wrap gap-2.5">
               {profile.links.map((link) => (
                 <a
                   key={link.label}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#2A3052] bg-[#0B0E1B] px-4 py-2 text-sm font-medium text-[#E8EAF6] transition-colors hover:border-[#8B7CFF] hover:text-[#FFB86B]"
+                  className="font-mono-code inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-[#2A333E] bg-[#0D1015] px-4 py-2 text-xs font-medium text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B]"
                 >
                   <span>{link.label}</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-[#9AA1C4]" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 text-[#929B9A]" aria-hidden="true" />
                 </a>
               ))}
             </div>
           </div>
         </div>
-
-        <footer className="mt-20 flex flex-col justify-between gap-2 border-t border-[#2A3052]/70 pt-8 text-xs text-[#9AA1C4] sm:flex-row sm:items-center">
-          <p>{profile.name}</p>
-          <p>
-            {profile.degree}, {profile.institution} ({profile.studyPeriod})
-          </p>
-        </footer>
       </div>
+
+      <footer className="font-mono-code mt-12 flex flex-col justify-between gap-2 text-xs text-[#929B9A] sm:flex-row sm:items-center">
+        <p>&gt; {profile.name}</p>
+        <p>
+          {profile.degree}, {profile.institution} ({profile.studyPeriod})
+        </p>
+      </footer>
 
       {/* Confirmation toast */}
       <div
         role="status"
         aria-live="polite"
-        className={`fixed bottom-6 right-6 z-50 rounded-full border border-[#8B7CFF]/70 bg-[#171B33] px-5 py-3 text-sm font-medium text-[#E8EAF6] shadow-2xl transition-all duration-200 ${
+        className={`font-mono-code fixed bottom-6 right-6 z-50 rounded-[8px] border border-[#64D98B] bg-[#171C24] px-5 py-3 text-xs font-medium text-[#64D98B] shadow-2xl transition-all duration-200 ${
           copied
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none translate-y-3 opacity-0'

@@ -4,117 +4,136 @@ import { usePointer } from '../context/PointerContext';
 import { journeyItems } from '../data/journey';
 import type { JourneyIconKey, JourneyItem } from '../data/types';
 
-function MilestoneEmblem({ icon }: { icon: JourneyIconKey }) {
+function PixelStationSprite({ icon }: { icon: JourneyIconKey }) {
   switch (icon) {
     case 'education':
       return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#8B7CFF]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M4 12l12-5 12 5-12 5-12-5z" />
-          <path d="M9 14.5v6c0 1.8 3.1 3.3 7 3.3s7-1.5 7-3.3v-6" />
+        <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-6 w-6" aria-hidden="true">
+          <rect x="4" y="8" width="16" height="3" fill="#64D98B" />
+          <rect x="8" y="5" width="8" height="3" fill="#64D98B" />
+          <rect x="6" y="11" width="12" height="7" fill="#369C68" />
+          <rect x="18" y="11" width="2" height="7" fill="#F1E8CF" />
         </svg>
       );
     case 'hackathon':
       return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#FFB86B]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M10 6h12v6a6 6 0 0 1-12 0V6z" />
-          <path d="M10 8H6v2.5A3.5 3.5 0 0 0 9.5 14M22 8h4v2.5A3.5 3.5 0 0 1 22.5 14M16 18v7M11 25h10" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-6 w-6" aria-hidden="true">
+          <rect x="6" y="4" width="12" height="9" fill="#F1C453" />
+          <rect x="3" y="5" width="3" height="5" fill="#D9A441" />
+          <rect x="18" y="5" width="3" height="5" fill="#D9A441" />
+          <rect x="10" y="13" width="4" height="4" fill="#D9A441" />
+          <rect x="7" y="17" width="10" height="3" fill="#64D98B" />
         </svg>
       );
     case 'shortlist':
       return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#8B7CFF]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <circle cx="16" cy="16" r="10" strokeDasharray="3 3" />
-          <path d="M11 16l3.5 3.5L21.5 12" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-6 w-6" aria-hidden="true">
+          <rect x="5" y="12" width="3" height="3" fill="#64D98B" />
+          <rect x="8" y="15" width="3" height="3" fill="#64D98B" />
+          <rect x="11" y="12" width="3" height="3" fill="#64D98B" />
+          <rect x="14" y="9" width="3" height="3" fill="#F1E8CF" />
+          <rect x="17" y="6" width="3" height="3" fill="#F1E8CF" />
         </svg>
       );
     case 'classroom':
       return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#FFB86B]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <rect x="4" y="6" width="24" height="16" rx="3" />
-          <path d="M10 26h12M16 22v4M9 12h6M9 16h10" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-6 w-6" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="12" fill="#64D98B" />
+          <rect x="5" y="6" width="14" height="8" fill="#0D1015" />
+          <rect x="7" y="8" width="6" height="2" fill="#F1E8CF" />
+          <rect x="10" y="16" width="4" height="2" fill="#369C68" />
+          <rect x="7" y="18" width="10" height="2" fill="#64D98B" />
         </svg>
       );
     case 'analytics':
       return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#8B7CFF]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M6 25V7M6 25h20M10 20l4-6 5 3 6-8" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-6 w-6" aria-hidden="true">
+          <rect x="4" y="4" width="2" height="16" fill="#929B9A" />
+          <rect x="4" y="18" width="16" height="2" fill="#929B9A" />
+          <rect x="8" y="13" width="3" height="5" fill="#369C68" />
+          <rect x="12" y="9" width="3" height="9" fill="#64D98B" />
+          <rect x="16" y="6" width="3" height="12" fill="#F1E8CF" />
         </svg>
       );
     case 'research':
       return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#8B7CFF]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <rect x="7" y="4" width="18" height="24" rx="3" />
-          <path d="M11 11h10M11 16h10M11 21h6" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-6 w-6" aria-hidden="true">
+          <rect x="5" y="3" width="14" height="18" fill="#171C24" stroke="#F1E8CF" strokeWidth="1.5" />
+          <rect x="8" y="7" width="8" height="2" fill="#64D98B" />
+          <rect x="8" y="11" width="8" height="2" fill="#929B9A" />
+          <rect x="8" y="15" width="5" height="2" fill="#64D98B" />
         </svg>
       );
     case 'ledger':
       return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#FFB86B]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <rect x="5" y="6" width="9" height="8" rx="2" />
-          <rect x="18" y="18" width="9" height="8" rx="2" />
-          <path d="M14 10h6v8" strokeLinecap="round" strokeDasharray="3 2" />
+        <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-6 w-6" aria-hidden="true">
+          <rect x="4" y="5" width="7" height="6" fill="#64D98B" />
+          <rect x="13" y="13" width="7" height="6" fill="#F1E8CF" />
+          <rect x="11" y="7" width="4" height="2" fill="#369C68" />
+          <rect x="15" y="7" width="2" height="6" fill="#369C68" />
         </svg>
       );
     case 'benchmark':
       return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#8B7CFF]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M10 11l-5 5 5 5M22 11l5 5-5 5M18 8l-4 16" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-6 w-6" aria-hidden="true">
+          <rect x="4" y="10" width="3" height="4" fill="#64D98B" />
+          <rect x="7" y="7" width="3" height="3" fill="#64D98B" />
+          <rect x="7" y="14" width="3" height="3" fill="#64D98B" />
+          <rect x="17" y="10" width="3" height="4" fill="#F1E8CF" />
+          <rect x="14" y="7" width="3" height="3" fill="#F1E8CF" />
+          <rect x="14" y="14" width="3" height="3" fill="#F1E8CF" />
         </svg>
       );
     case 'leadership':
       return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#8B7CFF]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <circle cx="16" cy="9" r="3.5" />
-          <circle cx="8" cy="13" r="2.5" />
-          <circle cx="24" cy="13" r="2.5" />
-          <path d="M5 25c0-3.2 2.5-5 5.5-5M21.5 20c3 0 5.5 1.8 5.5 5M10.5 25c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-6 w-6" aria-hidden="true">
+          <rect x="10" y="4" width="4" height="4" fill="#64D98B" />
+          <rect x="8" y="9" width="8" height="4" fill="#369C68" />
+          <rect x="4" y="15" width="4" height="4" fill="#F1E8CF" />
+          <rect x="16" y="15" width="4" height="4" fill="#F1E8CF" />
         </svg>
       );
     case 'cloud':
-      return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#FFB86B]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <path d="M9 24h14a5 5 0 0 0 .7-9.95A7 7 0 0 0 9.4 11.5 4.5 4.5 0 0 0 9 24z" />
-        </svg>
-      );
-    case 'future':
     default:
       return (
-        <svg viewBox="0 0 32 32" className="h-7 w-7 text-[#FFB86B]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-          <circle cx="16" cy="16" r="10" strokeDasharray="4 3" />
-          <circle cx="16" cy="16" r="3" fill="currentColor" />
+        <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-6 w-6" aria-hidden="true">
+          <rect x="7" y="8" width="8" height="4" fill="#F1E8CF" />
+          <rect x="4" y="11" width="16" height="6" fill="#64D98B" />
         </svg>
       );
   }
 }
 
-function EditorialMilestone({ item }: { item: JourneyItem }) {
+function ProgressionStationCard({ item }: { item: JourneyItem }) {
   return (
     <div
-      className={`border-l-2 pl-4 ${
-        item.isDashed ? 'border-dashed border-[#FFB86B]/70' : 'border-[#8B7CFF]/60'
+      className={`rounded-[10px] border bg-[#171C24] p-4 transition-colors hover:border-[#64D98B] ${
+        item.isDashed ? 'border-dashed border-[#F1E8CF]/55' : 'border-[#2A333E]'
       }`}
     >
-      <div className="flex items-center gap-2.5">
-        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2A3052] bg-[#0B0E1B]">
-          <MilestoneEmblem icon={item.icon} />
-        </span>
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold text-[#8B7CFF]">{item.number}</span>
-            <span className="text-[11px] font-medium text-[#9AA1C4]">{item.stage}</span>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-[#2A333E] bg-[#0D1015]">
+            <PixelStationSprite icon={item.icon} />
+          </span>
+          <div>
+            <span className="font-pixel block text-[10px] text-[#64D98B]">
+              LV.{item.number}
+            </span>
+            <span className="font-mono-code text-[11px] text-[#929B9A]">{item.stage}</span>
           </div>
-          {item.period && (
-            <span className="block text-sm font-bold text-[#FFB86B]">{item.period}</span>
-          )}
         </div>
+        {item.period && (
+          <span className="font-mono-code shrink-0 whitespace-nowrap rounded-[4px] border border-[#2A333E] bg-[#0D1015] px-2 py-0.5 text-[11px] font-semibold text-[#F1E8CF]">
+            {item.period}
+          </span>
+        )}
       </div>
 
-      <h3 className="mt-3 text-base font-bold leading-snug text-[#E8EAF6]">
+      <h3 className="mt-3 text-sm font-bold leading-snug text-[#F1E8CF] sm:text-base">
         {item.title}
       </h3>
-      <p className="mt-1.5 text-xs leading-relaxed text-[#9AA1C4] sm:text-sm">
-        {item.detail}
-      </p>
+      <p className="mt-1.5 text-xs leading-relaxed text-[#929B9A]">{item.detail}</p>
     </div>
   );
 }
@@ -129,7 +148,7 @@ export function JourneySection() {
     [],
   );
 
-  // 3 serpentine rows of 4 stops for Desktop (lg+)
+  // 3 serpentine rows of 4 stations for Desktop (lg+)
   const desktopRows = useMemo(() => {
     const r1 = visibleJourney.slice(0, 4); // L -> R
     const r2 = visibleJourney.slice(4, 8).reverse(); // R -> L
@@ -141,7 +160,6 @@ export function JourneySection() {
     ];
   }, [visibleJourney]);
 
-  // Pairs for Tablet (md) zigzag
   const tabletPairs = useMemo(() => {
     const pairs: JourneyItem[][] = [];
     for (let i = 0; i < visibleJourney.length; i += 2) {
@@ -156,39 +174,31 @@ export function JourneySection() {
     <section
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative z-10 overflow-hidden border-t border-[#2A3052]/70 py-24 sm:py-32"
+      className="relative z-10 mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28"
     >
-      {/* Oversized architectural watermark typography */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-6 top-10 hidden select-none text-[clamp(6rem,14vw,13rem)] font-bold leading-none tracking-tighter text-transparent lg:block"
-        style={{
-          fontFamily: 'var(--font-display)',
-          WebkitTextStroke: '1px rgba(139, 124, 255, 0.14)',
-        }}
-      >
-        Journey
-      </div>
+      <div className="dotted-green-divider mb-14" aria-hidden="true" />
 
-      <div ref={mapRef} className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="relative max-w-2xl">
-          <p className="text-sm font-medium text-[#8B7CFF]">Chronological route</p>
-          <h2
-            id="journey-heading"
-            className="mt-2 text-[clamp(2.25rem,4.6vw,4rem)] font-bold leading-[1.06] tracking-tight text-[#E8EAF6]"
-          >
-            Engineering journey map
+      <div ref={mapRef}>
+        <div className="max-w-2xl">
+          <div className="mb-2 flex items-center gap-3">
+            <span className="font-pixel text-sm text-[#64D98B] sm:text-base">
+              &gt; PROGRESSION_MAP
+            </span>
+            <span className="font-mono-code text-xs text-[#929B9A]">// milestones_route</span>
+          </div>
+          <h2 id="journey-heading" className="text-section-title font-bold text-[#F1E8CF]">
+            Developer progression map
           </h2>
-          <p className="mt-3 text-base text-[#9AA1C4]">
-            A winding progression from classroom foundations and hackathons to deployed software, submitted research, leadership, and ongoing distributed-systems work.
+          <p className="mt-3 text-base text-[#929B9A]">
+            A winding progression route from university foundations and hackathons to classroom software deployment, research submissions, leadership, and active systems engineering.
           </p>
         </div>
 
-        {/* DESKTOP (lg+): Continuous Winding Serpentine Route (NO uniform card boxes) */}
-        <div className="mt-16 hidden space-y-12 lg:block">
+        {/* DESKTOP (lg+): Stepped Pixel-Inspired Winding Route */}
+        <div className="mt-14 hidden space-y-10 lg:block">
           {desktopRows.map((row, rowIdx) => (
             <div key={rowIdx} className="relative px-12">
-              {/* Horizontal Winding Track SVG centered at y=28 inside h-14 */}
+              {/* Horizontal Retro Game Stepped Route SVG */}
               <div className="relative h-14">
                 <svg
                   aria-hidden="true"
@@ -197,22 +207,21 @@ export function JourneySection() {
                   className="pointer-events-none h-full w-full"
                 >
                   <path
-                    d="M 0 28 C 125 6, 250 50, 375 28 C 500 6, 625 50, 750 28 C 875 6, 940 36, 1000 28"
+                    d="M 0 28 H 180 L 210 14 H 420 L 450 42 H 680 L 710 14 H 900 L 930 28 H 1000"
                     fill="none"
-                    stroke="#2A3052"
-                    strokeWidth="2.5"
+                    stroke="#2A333E"
+                    strokeWidth="3"
                     strokeDasharray="6 6"
                   />
                   <motion.path
                     d={
                       row.direction === 'ltr'
-                        ? 'M 0 28 C 125 6, 250 50, 375 28 C 500 6, 625 50, 750 28 C 875 6, 940 36, 1000 28'
-                        : 'M 1000 28 C 940 36, 875 6, 750 28 C 625 50, 500 6, 375 28 C 250 50, 125 6, 0 28'
+                        ? 'M 0 28 H 180 L 210 14 H 420 L 450 42 H 680 L 710 14 H 900 L 930 28 H 1000'
+                        : 'M 1000 28 H 930 L 900 14 H 710 L 680 42 H 450 L 420 14 H 210 L 180 28 H 0'
                     }
                     fill="none"
-                    stroke="#8B7CFF"
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
+                    stroke="#64D98B"
+                    strokeWidth="3"
                     pathLength={100}
                     strokeDasharray="100"
                     initial={{ strokeDashoffset: prefersReducedMotion ? 0 : 100 }}
@@ -226,59 +235,58 @@ export function JourneySection() {
                 </svg>
               </div>
 
-              {/* Seamless U-turn SVG connecting end of this track directly into next row's track */}
+              {/* Seamless Pixel Stepped U-Turn Connector */}
               {rowIdx < desktopRows.length - 1 && (
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 48 100"
                   preserveAspectRatio="none"
-                  className={`pointer-events-none absolute top-[28px] bottom-[-76px] w-12 ${
+                  className={`pointer-events-none absolute top-[28px] bottom-[-68px] w-12 ${
                     row.direction === 'ltr' ? 'right-0' : 'left-0'
                   }`}
                 >
                   <path
                     d={
                       row.direction === 'ltr'
-                        ? 'M 0 0 C 46 0, 46 100, 0 100'
-                        : 'M 48 0 C 2 0, 2 100, 48 100'
+                        ? 'M 0 0 H 38 V 100 H 0'
+                        : 'M 48 0 H 10 V 100 H 48'
                     }
                     fill="none"
-                    stroke="#8B7CFF"
-                    strokeOpacity="0.8"
-                    strokeWidth="2.5"
+                    stroke="#64D98B"
+                    strokeOpacity="0.85"
+                    strokeWidth="2.8"
                     vectorEffect="non-scaling-stroke"
                   />
                 </svg>
               )}
 
-              {/* 4 Milestone Stops anchored directly onto the horizontal winding road */}
-              <div className="relative z-10 -mt-9 grid grid-cols-4 gap-7">
+              {/* 4 Milestone Stations connected onto the stepped path */}
+              <div className="relative z-10 -mt-9 grid grid-cols-4 gap-6">
                 {row.items.map((item, colIdx) => {
                   const staggerDown = (rowIdx + colIdx) % 2 === 1;
                   return (
                     <div key={item.id} className="flex flex-col">
                       <div aria-hidden="true" className="mx-auto flex flex-col items-center">
                         <span
-                          className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${
+                          className={`flex h-5 w-5 items-center justify-center rounded-[3px] border-2 ${
                             item.isDashed
-                              ? 'border-dashed border-[#FFB86B] bg-[#0F1222]'
-                              : 'border-[#8B7CFF] bg-[#171B33]'
+                              ? 'border-dashed border-[#F1E8CF] bg-[#0D1015]'
+                              : 'border-[#64D98B] bg-[#171C24]'
                           }`}
                         >
                           <span
-                            className={`h-2 w-2 rounded-full ${
-                              item.isDashed ? 'bg-[#FFB86B]' : 'bg-[#E8EAF6]'
+                            className={`h-2 w-2 rounded-[1px] ${
+                              item.isDashed ? 'bg-[#F1E8CF]' : 'bg-[#64D98B]'
                             }`}
                           />
                         </span>
                         <span
-                          className={`w-[2px] bg-[#8B7CFF]/45 ${
-                            staggerDown ? 'h-12' : 'h-5'
+                          className={`w-[2px] bg-[#369C68] ${
+                            staggerDown ? 'h-11' : 'h-4'
                           }`}
                         />
                       </div>
-
-                      <EditorialMilestone item={item} />
+                      <ProgressionStationCard item={item} />
                     </div>
                   );
                 })}
@@ -287,29 +295,28 @@ export function JourneySection() {
           ))}
         </div>
 
-        {/* TABLET (md only): Compact 2-Column Zigzag Route */}
-        <div className="mt-12 hidden space-y-10 md:block lg:hidden">
+        {/* TABLET (md only): Zigzag Route */}
+        <div className="mt-12 hidden space-y-8 md:block lg:hidden">
           {tabletPairs.map((pair, pairIdx) => (
             <div key={pairIdx} className="relative">
               <svg
                 aria-hidden="true"
-                viewBox="0 0 680 42"
+                viewBox="0 0 680 40"
                 preserveAspectRatio="none"
-                className="pointer-events-none h-10 w-full"
+                className="pointer-events-none h-9 w-full"
               >
                 <path
-                  d="M 140 22 C 260 2, 420 40, 540 22"
+                  d="M 140 20 H 310 L 370 30 H 540"
                   fill="none"
-                  stroke="#8B7CFF"
+                  stroke="#64D98B"
                   strokeOpacity="0.75"
-                  strokeWidth="2.2"
-                  strokeDasharray="5 4"
+                  strokeWidth="2.5"
                 />
               </svg>
-              <div className="grid grid-cols-2 gap-8">
+              <div className="grid grid-cols-2 gap-6">
                 {pair.map((item, idx) => (
                   <div key={item.id} className={idx === 1 ? 'pt-6' : ''}>
-                    <EditorialMilestone item={item} />
+                    <ProgressionStationCard item={item} />
                   </div>
                 ))}
               </div>
@@ -317,26 +324,26 @@ export function JourneySection() {
           ))}
         </div>
 
-        {/* MOBILE (< md): Winding S-Curve Route on Left with Milestones Alongside */}
-        <div className="relative mt-12 pl-14 md:hidden">
+        {/* MOBILE (< md): Vertical Connected Pixel Route */}
+        <div className="relative mt-10 pl-12 md:hidden">
           <svg
             aria-hidden="true"
-            viewBox="0 0 52 1200"
+            viewBox="0 0 48 1200"
             preserveAspectRatio="none"
-            className="pointer-events-none absolute bottom-4 left-0 top-4 h-[calc(100%-2rem)] w-12"
+            className="pointer-events-none absolute bottom-4 left-0 top-4 h-[calc(100%-2rem)] w-10"
           >
             <path
-              d="M 26 0 C 48 60, 4 120, 26 180 C 48 240, 4 300, 26 360 C 48 420, 4 480, 26 540 C 48 600, 4 660, 26 720 C 48 780, 4 840, 26 900 C 48 960, 4 1020, 26 1080 C 48 1140, 26 1180, 26 1200"
+              d="M 20 0 V 140 L 34 170 V 320 L 10 350 V 500 L 34 530 V 680 L 10 710 V 860 L 34 890 V 1040 L 20 1070 V 1200"
               fill="none"
-              stroke="#2A3052"
-              strokeWidth="2.2"
+              stroke="#2A333E"
+              strokeWidth="2.5"
               strokeDasharray="4 4"
             />
             <motion.path
-              d="M 26 0 C 48 60, 4 120, 26 180 C 48 240, 4 300, 26 360 C 48 420, 4 480, 26 540 C 48 600, 4 660, 26 720 C 48 780, 4 840, 26 900 C 48 960, 4 1020, 26 1080 C 48 1140, 26 1180, 26 1200"
+              d="M 20 0 V 140 L 34 170 V 320 L 10 350 V 500 L 34 530 V 680 L 10 710 V 860 L 34 890 V 1040 L 20 1070 V 1200"
               fill="none"
-              stroke="#8B7CFF"
-              strokeWidth="2.6"
+              stroke="#64D98B"
+              strokeWidth="2.8"
               pathLength={100}
               strokeDasharray="100"
               initial={{ strokeDashoffset: prefersReducedMotion ? 0 : 100 }}
@@ -345,24 +352,24 @@ export function JourneySection() {
             />
           </svg>
 
-          <ol className="space-y-8">
+          <ol className="space-y-6">
             {visibleJourney.map((item) => (
               <li key={item.id} className="relative">
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[40px] top-4 flex h-5 w-5 items-center justify-center rounded-full border-2 ${
+                  className={`absolute -left-[35px] top-5 flex h-5 w-5 items-center justify-center rounded-[3px] border-2 ${
                     item.isDashed
-                      ? 'border-dashed border-[#FFB86B] bg-[#0F1222]'
-                      : 'border-[#8B7CFF] bg-[#171B33]'
+                      ? 'border-dashed border-[#F1E8CF] bg-[#0D1015]'
+                      : 'border-[#64D98B] bg-[#171C24]'
                   }`}
                 >
                   <span
-                    className={`h-2 w-2 rounded-full ${
-                      item.isDashed ? 'bg-[#FFB86B]' : 'bg-[#E8EAF6]'
+                    className={`h-2 w-2 rounded-[1px] ${
+                      item.isDashed ? 'bg-[#F1E8CF]' : 'bg-[#64D98B]'
                     }`}
                   />
                 </span>
-                <EditorialMilestone item={item} />
+                <ProgressionStationCard item={item} />
               </li>
             ))}
           </ol>

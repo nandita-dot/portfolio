@@ -5,15 +5,15 @@ import { Magnetic } from './Magnetic';
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
+  { id: 'work', label: 'Quests' },
   { id: 'research', label: 'Research' },
-  { id: 'stack-map', label: 'Stack map' },
+  { id: 'stack-map', label: 'Toolkit' },
   { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
 export function Navbar() {
-  const [activeId, setActiveId] = useState<string>('work');
+  const [activeId, setActiveId] = useState<string>('about');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -51,14 +51,16 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#2A3052]/65 bg-[#0F1222]/80 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-[#2A333E] bg-[#0D1015]/88 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
           href="#hero"
-          className="inline-flex min-h-[44px] items-center font-semibold tracking-tight text-[#E8EAF6] transition-colors hover:text-[#FFB86B]"
-          style={{ fontFamily: 'var(--font-display)' }}
+          className="font-pixel inline-flex min-h-[44px] items-center gap-2 text-xs tracking-tight text-[#E7E9E8] transition-colors hover:text-[#64D98B] sm:text-sm"
         >
-          {profile.name}
+          <span className="text-[#64D98B]" aria-hidden="true">
+            &gt;
+          </span>
+          <span>{profile.handle}</span>
         </a>
 
         {/* Desktop navigation */}
@@ -70,10 +72,10 @@ export function Navbar() {
                 <a
                   href={`#${item.id}`}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`inline-flex min-h-[44px] items-center rounded-full px-4 text-sm font-medium transition-colors ${
+                  className={`font-mono-code inline-flex min-h-[44px] items-center rounded-[8px] px-3.5 text-xs font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#171B33] text-[#FFB86B] ring-1 ring-[#2A3052]'
-                      : 'text-[#9AA1C4] hover:text-[#E8EAF6]'
+                      ? 'border border-[#64D98B]/50 bg-[#171C24] text-[#64D98B]'
+                      : 'border border-transparent text-[#929B9A] hover:text-[#F1E8CF]'
                   }`}
                 >
                   {item.label}
@@ -90,7 +92,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#2A3052] bg-[#171B33] text-[#E8EAF6] transition-colors hover:border-[#8B7CFF] md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-[#2A333E] bg-[#171C24] text-[#E7E9E8] transition-colors hover:border-[#64D98B] md:hidden"
         >
           {mobileOpen ? (
             <X className="h-5 w-5" aria-hidden="true" />
@@ -105,7 +107,7 @@ export function Navbar() {
         <nav
           id="mobile-nav-menu"
           aria-label="Mobile navigation"
-          className="border-t border-[#2A3052] bg-[#0F1222]/98 px-5 py-3 md:hidden"
+          className="border-t border-[#2A333E] bg-[#0D1015] px-5 py-3 md:hidden"
         >
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
@@ -116,13 +118,13 @@ export function Navbar() {
                     href={`#${item.id}`}
                     onClick={() => setMobileOpen(false)}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`flex min-h-[44px] items-center rounded-[12px] px-3 text-sm font-medium transition-colors ${
+                    className={`font-mono-code flex min-h-[44px] items-center rounded-[8px] px-3 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#171B33] text-[#FFB86B]'
-                        : 'text-[#9AA1C4] hover:bg-[#171B33]/60 hover:text-[#E8EAF6]'
+                        ? 'border border-[#64D98B]/40 bg-[#171C24] text-[#64D98B]'
+                        : 'text-[#929B9A] hover:bg-[#171C24] hover:text-[#E7E9E8]'
                     }`}
                   >
-                    {item.label}
+                    &gt; {item.label}
                   </a>
                 </li>
               );
