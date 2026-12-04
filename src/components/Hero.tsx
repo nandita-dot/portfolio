@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { usePointer } from '../context/PointerContext';
 import { profile } from '../data/profile';
 import type { PortfolioItem } from '../data/types';
+import { HeroBackdropGraphics } from './HeroBackdropGraphics';
 import { HeroFieldCanvas } from './HeroFieldCanvas';
 import { Magnetic } from './Magnetic';
 import { WorkstationIllustration } from './WorkstationIllustration';
@@ -12,6 +13,7 @@ interface HeroProps {
 }
 
 export function Hero({ onSelectProject }: HeroProps) {
+  const heroRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const titleRectRef = useRef({ cx: 0, cy: 0, dirty: true });
   const currentAxesRef = useRef({ wght: 700 });
@@ -68,6 +70,7 @@ export function Hero({ onSelectProject }: HeroProps) {
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-label="Introduction"
       className="relative flex min-h-[100svh] w-full items-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20"
@@ -86,10 +89,13 @@ export function Hero({ onSelectProject }: HeroProps) {
         }}
       />
 
+      {/* Atmospheric translucent background blueprints & pixel motifs */}
+      <HeroBackdropGraphics sectionRef={heroRef} />
+
       {/* Subtle radial readability glow behind intro */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_55%_64%_at_22%_48%,rgba(13,16,21,0.92),rgba(13,16,21,0.52)_65%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_55%_64%_at_22%_48%,rgba(13,16,21,0.92),rgba(13,16,21,0.52)_65%,transparent_100%)]"
       />
 
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-8">
