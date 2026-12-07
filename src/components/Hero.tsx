@@ -14,9 +14,16 @@ import { WorkstationIllustration } from './WorkstationIllustration';
 interface HeroProps {
   theme: PortfolioTheme;
   onSelectProject: (item: PortfolioItem) => void;
+  replaySignal?: number;
+  onReplayIntro?: () => void;
 }
 
-export function Hero({ theme, onSelectProject }: HeroProps) {
+export function Hero({
+  theme,
+  onSelectProject,
+  replaySignal = 0,
+  onReplayIntro,
+}: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const titleRectRef = useRef({ cx: 0, cy: 0, dirty: true });
@@ -24,6 +31,12 @@ export function Hero({ theme, onSelectProject }: HeroProps) {
   const { isFinePointer, prefersReducedMotion, subscribeFrame } = usePointer();
   const isScreenMode = useScreenMode();
   const [heroMode, setHeroMode] = useState<'workstation' | 'graph'>('workstation');
+
+  useEffect(() => {
+    if (replaySignal > 0) {
+      setHeroMode('workstation');
+    }
+  }, [replaySignal]);
 
   useEffect(() => {
     if (!isFinePointer || prefersReducedMotion) return;
@@ -167,11 +180,26 @@ export function Hero({ theme, onSelectProject }: HeroProps) {
       className="relative min-w-0"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono-code text-xs text-muted">
-          {heroMode === 'graph'
-            ? 'interactive_node_field.canvas'
-            : 'pixel_workstation.svg'}
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="font-mono-code text-xs text-muted">
+            {heroMode === 'graph'
+              ? 'interactive_node_field.canvas'
+              : 'pixel_workstation.svg'}
+          </span>
+          {onReplayIntro && isScreenMode && !prefersReducedMotion && (
+            <button
+              type="button"
+              onClick={() => {
+                setHeroMode('workstation');
+                onReplayIntro();
+              }}
+              data-replay-intro
+              className="font-mono-code text-xs text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              Replay intro
+            </button>
+          )}
+        </div>
         <div
           role="group"
           aria-label="Hero visual mode"
@@ -254,7 +282,11 @@ export function Hero({ theme, onSelectProject }: HeroProps) {
               : undefined
           }
         >
-          <WorkstationIllustration theme={theme} isScreenMode={isScreenMode} />
+          <WorkstationIllustration
+            theme={theme}
+            isScreenMode={isScreenMode}
+            replaySignal={replaySignal}
+          />
         </div>
       )}
     </motion.div>

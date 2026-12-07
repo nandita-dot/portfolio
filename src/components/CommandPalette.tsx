@@ -19,6 +19,7 @@ interface CommandPaletteProps {
   onClose: () => void;
   onJumpSection: (id: PortfolioSectionId) => void;
   onSelectProject: (item: PortfolioItem) => void;
+  onReplayIntro?: () => void;
 }
 
 export function CommandPalette({
@@ -26,6 +27,7 @@ export function CommandPalette({
   onClose,
   onJumpSection,
   onSelectProject,
+  onReplayIntro,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -161,6 +163,21 @@ export function CommandPalette({
           onJumpSection('contact');
         },
       },
+      ...(onReplayIntro
+        ? [
+            {
+              id: 'cmd-replay-intro',
+              command: 'replay intro',
+              label: 'replay intro — Replay Hero workstation arrival',
+              hint: '#hero',
+              keywords: 'replay intro hero workstation arrival animation boot',
+              action: () => {
+                onClose();
+                onReplayIntro();
+              },
+            },
+          ]
+        : []),
     ];
 
     const projectShortcuts: CommandEntry[] = publicProjects.map((proj) => ({
@@ -181,6 +198,7 @@ export function CommandPalette({
     backendProjects,
     onClose,
     onJumpSection,
+    onReplayIntro,
     onSelectProject,
     publicProjects,
   ]);

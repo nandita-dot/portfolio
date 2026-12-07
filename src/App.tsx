@@ -47,6 +47,7 @@ function PortfolioShell() {
   const { theme, setTheme } = useTheme();
   const { soundEnabled, toggleSound, playJumpTone } = useSoundToggle(prefersReducedMotion);
   const [pageTurn, setPageTurn] = useState<PageTurnState | null>(null);
+  const [arrivalReplaySignal, setArrivalReplaySignal] = useState(0);
   const turnKeyRef = useRef(0);
   const pendingScrollTargetRef = useRef<HTMLElement | null>(null);
   const activeIndexRef = useRef(activeIndex);
@@ -240,6 +241,13 @@ function PortfolioShell() {
     performSectionJump(id);
   };
 
+  const handleReplayIntro = () => {
+    setArrivalReplaySignal((n) => n + 1);
+    if (activeId !== 'hero') {
+      performSectionJump('hero');
+    }
+  };
+
   const handleHeroNodeSelect = (item: PortfolioItem) => {
     setActiveCategory(item.category);
     setHighlightedProjectId(item.id);
@@ -281,7 +289,12 @@ function PortfolioShell() {
       />
 
       <main id="main-content" tabIndex={-1} className="outline-none">
-        <Hero theme={theme} onSelectProject={handleHeroNodeSelect} />
+        <Hero
+          theme={theme}
+          onSelectProject={handleHeroNodeSelect}
+          replaySignal={arrivalReplaySignal}
+          onReplayIntro={handleReplayIntro}
+        />
 
         <AboutSection />
 
@@ -317,6 +330,7 @@ function PortfolioShell() {
             onClose={() => setPaletteOpen(false)}
             onJumpSection={jumpToSection}
             onSelectProject={setSelectedProject}
+            onReplayIntro={handleReplayIntro}
           />
         </Suspense>
       )}
