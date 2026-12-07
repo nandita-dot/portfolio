@@ -6,8 +6,9 @@ interface RollingBallTrackProps {
   activeIndex: number;
 }
 
-const SPRITE_SIZE = 24;
+const SPRITE_SIZE = 48;
 const ROLL_DURATION_MS = 620;
+const BUBBLE_HOLD_MS = 2500;
 
 const POSES = [
   'typing',
@@ -19,6 +20,16 @@ const POSES = [
   'waving',
 ] as const;
 
+const SECTION_CAPTIONS = [
+  'Coffee ready. Ready to explore?',
+  'Always testing at the edges.',
+  'Shipping it.',
+  'Checking every single citation.',
+  'Tracing how the pieces connect.',
+  'Still leveling up every semester.',
+  'Drop a message anytime.',
+] as const;
+
 type CompanionPose = (typeof POSES)[number];
 
 function PixelCompanionSprite({ pose }: { pose: CompanionPose }) {
@@ -26,7 +37,7 @@ function PixelCompanionSprite({ pose }: { pose: CompanionPose }) {
     <svg
       viewBox="0 0 24 24"
       shapeRendering="crispEdges"
-      className="h-6 w-6 drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
+      className="h-12 w-12 drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]"
       aria-hidden="true"
     >
       {/* Hair + green pixel pin */}
@@ -106,6 +117,7 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
   const [trackWidth, setTrackWidth] = useState(0);
   const [facingRight, setFacingRight] = useState(true);
   const [isMoving, setIsMoving] = useState(false);
+  const [bubbleVisible, setBubbleVisible] = useState(() => !prefersReducedMotion);
 
   // Measure horizontal track length on mount/resize without layout work during motion
   useLayoutEffect(() => {
@@ -127,6 +139,19 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
   const targetX = isRightEnd ? maxTravel : 0;
   const poseIdx = Math.max(0, Math.min(POSES.length - 1, activeIndex));
   const pose = POSES[poseIdx] ?? 'typing';
+  const caption = SECTION_CAPTIONS[poseIdx] ?? SECTION_CAPTIONS[0];
+
+  // Auto-hide initial hero speech bubble after ~2.5s
+  useEffect(() => {
+    if (prefersReducedMotion || !isScreenMode) {
+      setBubbleVisible(false);
+      return;
+    }
+    const initialFade = window.setTimeout(() => {
+      setBubbleVisible(false);
+    }, BUBBLE_HOLD_MS);
+    return () => window.clearTimeout(initialFade);
+  }, [isScreenMode, prefersReducedMotion]);
 
   useEffect(() => {
     if (prevIdxRef.current === activeIndex) return;
@@ -134,17 +159,35 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
     const nowRight = activeIndex % 2 === 1;
     prevIdxRef.current = activeIndex;
 
-    if (prefersReducedMotion || wasRight === nowRight) return;
+    if (prefersReducedMotion) {
+      setBubbleVisible(false);
+      return;
+    }
 
-    setFacingRight(nowRight);
-    setIsMoving(true);
+    setBubbleVisible(false);
+    const arrivalDelay = wasRight === nowRight ? 80 : ROLL_DURATION_MS;
 
-    const settleTimer = window.setTimeout(() => {
-      setIsMoving(false);
-    }, ROLL_DURATION_MS);
+    let settleTimer: number | undefined;
+    if (wasRight !== nowRight) {
+      setFacingRight(nowRight);
+      setIsMoving(true);
+      settleTimer = window.setTimeout(() => {
+        setIsMoving(false);
+      }, ROLL_DURATION_MS);
+    }
+
+    const showBubbleTimer = window.setTimeout(() => {
+      setBubbleVisible(true);
+    }, arrivalDelay);
+
+    const hideBubbleTimer = window.setTimeout(() => {
+      setBubbleVisible(false);
+    }, arrivalDelay + BUBBLE_HOLD_MS);
 
     return () => {
-      window.clearTimeout(settleTimer);
+      if (settleTimer !== undefined) window.clearTimeout(settleTimer);
+      window.clearTimeout(showBubbleTimer);
+      window.clearTimeout(hideBubbleTimer);
     };
   }, [activeIndex, prefersReducedMotion]);
 
@@ -162,19 +205,19 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
       className="pointer-events-none fixed inset-x-0 z-30 flex justify-center px-5 sm:px-8"
       style={{ bottom: 'calc(max(0.85rem, env(safe-area-inset-bottom)) - 2px)' }}
     >
-      <div ref={trackRef} className="relative h-[24px] w-full max-w-6xl">
+      <div ref={trackRef} className="relative h-[48px] w-full max-w-6xl">
         {/* Subtle pixel trail dots lagging during travel */}
         {!prefersReducedMotion &&
           [0, 1, 2, 3].map((step) => {
             const lagMs = 70 * (step + 1);
             const trailScale = 1 - step * 0.16;
             const trailX = isRightEnd
-              ? Math.max(0, targetX - (step + 1) * 14)
-              : Math.min(maxTravel, targetX + SPRITE_SIZE + step * 14);
+              ? Math.max(0, targetX - (step + 1) * 16)
+              : Math.min(maxTravel, targetX + SPRITE_SIZE + step * 16);
             return (
               <span
                 key={step}
-                className="absolute bottom-[3px] h-[5px] w-[5px] rounded-[1px] bg-accent"
+                className="absolute bottom-[3px] h-[6px] w-[6px] rounded-[1px] bg-accent"
                 style={{
                   transform: `translate3d(${trailX}px, 0, 0) scale(${trailScale})`,
                   opacity: isMoving ? 0.55 - step * 0.12 : 0,
@@ -184,12 +227,12 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
             );
           })}
 
-        {/* Scroll-following pixel Nandita companion */}
+        {/* Scroll-following 48px pixel Nandita companion + arrival speech bubble */}
         <div
           data-rolling-ball
           data-companion-pose={pose}
           data-end={isRightEnd ? 'right' : 'left'}
-          className="absolute top-0"
+          className="absolute top-0 flex items-center"
           style={{
             width: `${SPRITE_SIZE}px`,
             height: `${SPRITE_SIZE}px`,
@@ -205,6 +248,17 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
           >
             <PixelCompanionSprite pose={pose} />
           </div>
+
+          {!prefersReducedMotion && (
+            <div
+              data-companion-bubble
+              className={`font-mono-code absolute bottom-[10px] whitespace-nowrap rounded-[8px] border border-accent bg-canvas px-2.5 py-1 text-[11px] font-medium text-accent shadow-lg transition-opacity duration-200 ${
+                isRightEnd ? 'right-[54px]' : 'left-[54px]'
+              } ${bubbleVisible ? 'opacity-100' : 'opacity-0'}`}
+            >
+              {caption}
+            </div>
+          )}
         </div>
       </div>
     </div>

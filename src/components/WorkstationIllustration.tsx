@@ -55,13 +55,13 @@ export function WorkstationIllustration({
       return;
     }
 
-    const t1 = window.setTimeout(() => setArrivalStage((s) => Math.max(s, 1)), 400);
-    const t2 = window.setTimeout(() => setArrivalStage((s) => Math.max(s, 2)), 1000);
-    const t3 = window.setTimeout(() => setArrivalStage((s) => Math.max(s, 3)), 1900);
+    const t1 = window.setTimeout(() => setArrivalStage((s) => Math.max(s, 1)), 140);
+    const t2 = window.setTimeout(() => setArrivalStage((s) => Math.max(s, 2)), 1350);
+    const t3 = window.setTimeout(() => setArrivalStage((s) => Math.max(s, 3)), 2400);
     const t4 = window.setTimeout(() => {
       setArrivalStage(4);
       markArrivalPlayed();
-    }, 2500);
+    }, 3350);
 
     return () => {
       window.clearTimeout(t1);
@@ -91,9 +91,15 @@ export function WorkstationIllustration({
         ? 'warm sunset horizon'
         : 'night sky moon and stars';
 
-  const deskVisible = arrivalStage >= 1;
-  const spriteVisible = arrivalStage >= 2;
-  const spriteWalking = arrivalStage === 2 && !prefersReducedMotion;
+  const deskInPlace = arrivalStage >= 1;
+  const isPushing = arrivalStage <= 1 && !prefersReducedMotion;
+  const isWalkingToChair = arrivalStage === 2 && !prefersReducedMotion;
+  const isSeated = arrivalStage >= 3 || prefersReducedMotion;
+  // Stage 0: desk + pushing sprite shifted +150px right (hand braced at monitor/desk edge)
+  // Stage 1: desk + pushing sprite slide together +150px -> 0px
+  // Stage 2: desk stays at 0px; standing sprite walks left across floor from x~440 -> chair x~90 (-350px)
+  const standingTransformX =
+    arrivalStage === 0 ? 145 : arrivalStage === 1 ? 0 : -350;
   const annotationVisible = arrivalStage >= 3;
   const isBooting = arrivalStage < 4;
 
@@ -151,15 +157,6 @@ export function WorkstationIllustration({
           <rect x="90" y="40" width="4" height="136" fill="var(--bg-elevated)" />
           <rect x="34" y="106" width="116" height="4" fill="var(--bg-elevated)" />
 
-          {/* Desk, monitor, shelf, trophy & cat piece-by-piece group */}
-          <g
-            style={{
-              opacity: deskVisible ? 1 : 0,
-              transform: deskVisible ? 'translateY(0)' : 'translateY(6px)',
-              transition: prefersReducedMotion ? 'none' : 'opacity 280ms ease, transform 280ms ease',
-            }}
-          >
-
           {/* Wall Clock */}
           <rect x="556" y="34" width="44" height="44" fill="var(--border-line)" />
           <rect x="560" y="38" width="36" height="36" fill="#F1E8CF" />
@@ -185,6 +182,16 @@ export function WorkstationIllustration({
           <rect x="550" y="68" width="12" height="8" fill="#64D98B" />
           <rect x="566" y="62" width="12" height="8" fill="#64D98B" />
           <rect x="556" y="54" width="12" height="8" fill="#64D98B" />
+
+          {/* Pushable Workstation Desk Unit sliding in from the RIGHT */}
+          <g
+            style={{
+              transform: deskInPlace ? 'translateX(0px)' : 'translateX(150px)',
+              transition: prefersReducedMotion
+                ? 'none'
+                : 'transform 1100ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          >
 
           {/* Desk Surface */}
           <rect x="130" y="252" width="484" height="18" fill="var(--border-line)" />
@@ -282,6 +289,7 @@ export function WorkstationIllustration({
           <rect x="546" y="234" width="6" height="12" fill="#F1E8CF" />
           <rect x="530" y="220" width="4" height="6" fill="#929B9A" fillOpacity="0.55" />
           <rect x="538" y="216" width="4" height="8" fill="#929B9A" fillOpacity="0.45" />
+          </g>
 
           {/* Sleeping Pixel Cat on Floor Mat (bottom right) */}
           <rect x="500" y="328" width="104" height="26" fill="var(--bg-surface)" stroke="var(--border-line)" strokeWidth="2" />
@@ -299,52 +307,80 @@ export function WorkstationIllustration({
           >
             z z
           </text>
-          </g>
 
           {/* Desk Chair on Left of Workstation */}
           <g
             style={{
-              opacity: deskVisible ? 1 : 0,
+              opacity: isSeated ? 1 : 0.85,
               transition: prefersReducedMotion ? 'none' : 'opacity 280ms ease',
             }}
           >
-            <rect x="66" y="232" width="10" height="58" fill="#202832" />
-            <rect x="76" y="280" width="48" height="10" fill="#2A333E" />
-            <rect x="94" y="290" width="8" height="42" fill="#202832" />
-            <rect x="74" y="332" width="48" height="6" fill="#2A333E" />
-            <rect x="74" y="338" width="8" height="8" fill="#10151C" />
-            <rect x="114" y="338" width="8" height="8" fill="#10151C" />
+            <rect x="64" y="216" width="12" height="72" fill="#202832" />
+            <rect x="76" y="278" width="54" height="10" fill="#2A333E" />
+            <rect x="98" y="288" width="10" height="42" fill="#202832" />
+            <rect x="74" y="330" width="56" height="6" fill="#2A333E" />
+            <rect x="74" y="336" width="10" height="8" fill="#10151C" />
+            <rect x="120" y="336" width="10" height="8" fill="#10151C" />
           </g>
 
-          {/* Pixel Nandita Sprite walking in & sitting at desk */}
+          {/* Large Pixel Nandita Avatar (walks in from right pushing desk, sits & types) */}
           <g
+            data-hero-avatar
             style={{
-              opacity: spriteVisible ? 1 : 0,
-              transform: spriteVisible ? 'translateX(0px)' : 'translateX(-58px)',
+              transform: isSeated ? 'translateX(0px)' : `translateX(${standingTransformX}px)`,
               transition: prefersReducedMotion
                 ? 'none'
-                : 'transform 820ms steps(8, end), opacity 220ms ease',
+                : isPushing
+                  ? 'transform 1100ms cubic-bezier(0.22, 1, 0.36, 1)'
+                  : 'transform 950ms cubic-bezier(0.22, 1, 0.36, 1)',
             }}
           >
-            <g className={spriteWalking ? 'animate-sprite-bob' : undefined}>
-              {/* Hair & clip */}
-              <rect x="80" y="196" width="32" height="32" fill="#181D24" />
-              <rect x="78" y="212" width="10" height="22" fill="#181D24" />
-              <rect x="84" y="200" width="6" height="4" fill="#64D98B" />
-              {/* Face */}
-              <rect x="92" y="204" width="22" height="20" fill="#E6B89C" />
-              <rect x="108" y="210" width="4" height="4" fill="#10151C" />
-              {/* Green hoodie torso */}
-              <rect x="84" y="226" width="32" height="44" fill="#369C68" />
-              <rect x="106" y="226" width="6" height="44" fill="#64D98B" />
-              {/* Arm reaching toward keyboard on desk */}
-              <rect x="112" y="242" width="26" height="10" fill="#369C68" />
-              <rect x="136" y="244" width="8" height="8" fill="#E6B89C" />
-              {/* Seated legs & shoes */}
-              <rect x="88" y="270" width="36" height="14" fill="#202832" />
-              <rect x="114" y="284" width="12" height="42" fill="#202832" />
-              <rect x="114" y="326" width="18" height="8" fill="#F1E8CF" />
-            </g>
+            {!isSeated ? (
+              /* Standing / pushing pose braced against right side of desk/monitor facing LEFT */
+              <g className={isPushing || isWalkingToChair ? 'animate-sprite-bob' : undefined}>
+                {/* Hair & green pixel clip (top y=176 -> bottom shoes y=334 => 158 SVG units) */}
+                <rect x="462" y="176" width="44" height="40" fill="#181D24" />
+                <rect x="496" y="196" width="14" height="28" fill="#181D24" />
+                <rect x="484" y="182" width="8" height="6" fill="#64D98B" />
+                {/* Face facing left */}
+                <rect x="456" y="186" width="32" height="28" fill="#E6B89C" />
+                <rect x="462" y="196" width="5" height="5" fill="#10151C" />
+                {/* Green hoodie torso */}
+                <rect x="462" y="216" width="42" height="62" fill="#369C68" />
+                <rect x="462" y="216" width="8" height="62" fill="#64D98B" />
+                {/* Braced arms pushing desk leftwards */}
+                <rect x="434" y="230" width="34" height="14" fill="#369C68" />
+                <rect x="424" y="232" width="12" height="12" fill="#E6B89C" />
+                {/* Striding legs & sneakers */}
+                <rect x="464" y="278" width="16" height="46" fill="#202832" />
+                <rect x="486" y="278" width="16" height="46" fill="#202832" />
+                <rect x="456" y="324" width="24" height="10" fill="#F1E8CF" />
+                <rect x="482" y="324" width="24" height="10" fill="#F1E8CF" />
+              </g>
+            ) : (
+              /* Seated typing pose on left chair facing right (158 SVG units: y=176..334) */
+              <g>
+                {/* Hair & clip */}
+                <rect x="78" y="176" width="44" height="40" fill="#181D24" />
+                <rect x="74" y="196" width="14" height="30" fill="#181D24" />
+                <rect x="86" y="182" width="8" height="6" fill="#64D98B" />
+                {/* Face facing right */}
+                <rect x="94" y="186" width="32" height="28" fill="#E6B89C" />
+                <rect x="116" y="196" width="5" height="5" fill="#10151C" />
+                {/* Green hoodie torso */}
+                <rect x="80" y="216" width="44" height="58" fill="#369C68" />
+                <rect x="112" y="216" width="8" height="58" fill="#64D98B" />
+                {/* Animated typing arms & hands over desk/keyboard */}
+                <g className={!prefersReducedMotion ? 'animate-typing-hands' : undefined}>
+                  <rect x="116" y="236" width="36" height="14" fill="#369C68" />
+                  <rect x="150" y="238" width="14" height="12" fill="#E6B89C" />
+                </g>
+                {/* Seated legs & sneakers */}
+                <rect x="86" y="274" width="46" height="16" fill="#202832" />
+                <rect x="120" y="286" width="16" height="40" fill="#202832" />
+                <rect x="120" y="324" width="24" height="10" fill="#F1E8CF" />
+              </g>
+            )}
           </g>
         </svg>
 

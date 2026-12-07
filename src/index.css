@@ -313,6 +313,7 @@ html {
   .animate-terminal-blink,
   .animate-cloud-drift,
   .animate-sprite-bob,
+  .animate-typing-hands,
   .animate-page-flip-forward,
   .animate-page-flip-backward,
   .animate-page-flip-scrim {
@@ -416,6 +417,19 @@ html {
 
 .animate-sprite-bob {
   animation: spriteWalkBob 0.28s steps(2, end) infinite;
+}
+
+@keyframes typingHands {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-typing-hands {
+  animation: typingHands 0.36s steps(2, end) infinite;
 }
 
 /* Theme-aware scrollbar */
