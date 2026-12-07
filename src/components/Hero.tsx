@@ -4,6 +4,7 @@ import { usePointer } from '../context/PointerContext';
 import { profile } from '../data/profile';
 import type { PortfolioItem } from '../data/types';
 import { useScreenMode } from '../hooks/useScreenMode';
+import type { PortfolioTheme } from '../hooks/useTheme';
 import { HeroBackdropGraphics } from './HeroBackdropGraphics';
 import { HeroFieldCanvas } from './HeroFieldCanvas';
 import { Magnetic } from './Magnetic';
@@ -11,10 +12,11 @@ import { SectionShell } from './SectionShell';
 import { WorkstationIllustration } from './WorkstationIllustration';
 
 interface HeroProps {
+  theme: PortfolioTheme;
   onSelectProject: (item: PortfolioItem) => void;
 }
 
-export function Hero({ onSelectProject }: HeroProps) {
+export function Hero({ theme, onSelectProject }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const titleRectRef = useRef({ cx: 0, cy: 0, dirty: true });
@@ -72,14 +74,18 @@ export function Hero({ onSelectProject }: HeroProps) {
         className="pointer-events-none absolute inset-0 z-0 opacity-35"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(42,51,62,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(42,51,62,0.35) 1px, transparent 1px)',
+            'linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px), linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
         }}
       />
       <HeroBackdropGraphics sectionRef={heroRef} />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_55%_64%_at_22%_48%,rgba(13,16,21,0.82),rgba(13,16,21,0.42)_65%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 z-[2]"
+        style={{
+          background:
+            'radial-gradient(ellipse 55% 64% at 22% 48%, var(--hero-glow-center), var(--hero-glow-mid) 65%, transparent 100%)',
+        }}
       />
     </>
   );
@@ -90,9 +96,9 @@ export function Hero({ onSelectProject }: HeroProps) {
         initial={initialAnim}
         animate={animateState}
         transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="font-pixel mb-4 inline-flex items-center gap-2 rounded-[6px] border border-[#2A333E] bg-[#171C24] px-3 py-1.5 text-[11px] text-[#64D98B]"
+        className="font-pixel mb-4 inline-flex items-center gap-2 rounded-[6px] border border-line bg-surface px-3 py-1.5 text-[11px] text-accent"
       >
-        <span className="h-2 w-2 rounded-[1px] bg-[#64D98B]" aria-hidden="true" />
+        <span className="h-2 w-2 rounded-[1px] bg-accent" aria-hidden="true" />
         <span>{profile.location}</span>
       </motion.p>
 
@@ -101,7 +107,7 @@ export function Hero({ onSelectProject }: HeroProps) {
         initial={initialAnim}
         animate={animateState}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="text-hero-title font-bold tracking-tight text-[#F1E8CF]"
+        className="text-hero-title font-bold tracking-tight text-heading"
       >
         {profile.name}
       </motion.h1>
@@ -110,7 +116,7 @@ export function Hero({ onSelectProject }: HeroProps) {
         initial={initialAnim}
         animate={animateState}
         transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-        className="font-mono-code mt-3 text-sm font-medium text-[#64D98B] xl:text-base"
+        className="font-mono-code mt-3 text-sm font-medium text-accent xl:text-base"
       >
         {profile.roleLine}
       </motion.p>
@@ -119,7 +125,7 @@ export function Hero({ onSelectProject }: HeroProps) {
         initial={initialAnim}
         animate={animateState}
         transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className="text-lead mt-4 max-w-[44ch] text-[#E7E9E8]"
+        className="text-lead mt-4 max-w-[44ch] text-ink"
       >
         {profile.heroHeadline}
       </motion.p>
@@ -134,7 +140,7 @@ export function Hero({ onSelectProject }: HeroProps) {
         <Magnetic>
           <a
             href="#work"
-            className="font-mono-code inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-[8px] bg-[#64D98B] px-5 py-2.5 text-sm font-semibold text-[#0D1015] transition-colors hover:bg-[#7CE39E]"
+            className="font-mono-code inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-[8px] bg-accent-fill px-5 py-2.5 text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90"
           >
             View Projects
           </a>
@@ -144,7 +150,7 @@ export function Hero({ onSelectProject }: HeroProps) {
           <a
             href={`./${profile.resumeFileName}`}
             download={profile.resumeFileName}
-            className="font-mono-code inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-[8px] border border-[#2A333E] bg-[#0D1015]/75 px-5 py-2.5 text-sm font-medium text-[#F1E8CF] transition-colors hover:border-[#64D98B] hover:text-[#64D98B]"
+            className="font-mono-code inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-[8px] border border-line bg-charcoal/75 px-5 py-2.5 text-sm font-medium text-heading transition-colors hover:border-accent hover:text-accent"
           >
             Download Resume
           </a>
@@ -161,7 +167,7 @@ export function Hero({ onSelectProject }: HeroProps) {
       className="relative min-w-0"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono-code text-xs text-[#929B9A]">
+        <span className="font-mono-code text-xs text-muted">
           {heroMode === 'graph'
             ? 'interactive_node_field.canvas'
             : 'pixel_workstation.svg'}
@@ -169,7 +175,7 @@ export function Hero({ onSelectProject }: HeroProps) {
         <div
           role="group"
           aria-label="Hero visual mode"
-          className="inline-flex rounded-[8px] border border-[#2A333E] bg-[#171C24] p-1"
+          className="inline-flex rounded-[8px] border border-line bg-surface p-1"
         >
           <button
             type="button"
@@ -177,8 +183,8 @@ export function Hero({ onSelectProject }: HeroProps) {
             aria-pressed={heroMode === 'workstation'}
             className={`font-mono-code min-h-[44px] rounded-[6px] px-3 py-1 text-xs font-medium transition-colors lg:min-h-[36px] ${
               heroMode === 'workstation'
-                ? 'bg-[#64D98B] text-[#0D1015]'
-                : 'text-[#929B9A] hover:text-[#E7E9E8]'
+                ? 'bg-accent-fill text-accent-fg'
+                : 'text-muted hover:text-ink'
             }`}
           >
             Workstation
@@ -189,8 +195,8 @@ export function Hero({ onSelectProject }: HeroProps) {
             aria-pressed={heroMode === 'graph'}
             className={`font-mono-code min-h-[44px] rounded-[6px] px-3 py-1 text-xs font-medium transition-colors lg:min-h-[36px] ${
               heroMode === 'graph'
-                ? 'bg-[#64D98B] text-[#0D1015]'
-                : 'text-[#929B9A] hover:text-[#E7E9E8]'
+                ? 'bg-accent-fill text-accent-fg'
+                : 'text-muted hover:text-ink'
             }`}
           >
             System Graph
@@ -199,23 +205,23 @@ export function Hero({ onSelectProject }: HeroProps) {
       </div>
 
       {heroMode === 'graph' ? (
-        <div className="flex flex-col overflow-hidden rounded-[14px] border border-[#2A333E] bg-[#10151C] shadow-2xl">
-          <div className="flex items-center justify-between gap-2 border-b border-[#2A333E] bg-[#171C24] px-4 py-2.5">
+        <div className="flex flex-col overflow-hidden rounded-[14px] border border-line bg-deep shadow-2xl">
+          <div className="flex items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2.5">
             <div className="flex min-w-0 items-center gap-2" aria-hidden="true">
-              <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-[#64D98B]" />
-              <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-[#369C68]" />
-              <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-[#F1E8CF]" />
-              <span className="font-pixel ml-1 truncate text-[10px] text-[#E7E9E8]">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-accent" />
+              <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-accent-dim" />
+              <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-heading" />
+              <span className="font-pixel ml-1 truncate text-[10px] text-ink">
                 SYSTEM_GRAPH // NODES
               </span>
             </div>
-            <span className="font-mono-code shrink-0 text-[11px] text-[#64D98B]">
+            <span className="font-mono-code shrink-0 text-[11px] text-accent">
               interactive map
             </span>
           </div>
 
           <div
-            className={`relative w-full overflow-hidden bg-[#0D1015] ${
+            className={`relative w-full overflow-hidden bg-charcoal ${
               isScreenMode
                 ? 'h-[clamp(210px,42dvh,390px)]'
                 : 'h-[320px] sm:h-[360px]'
@@ -224,17 +230,17 @@ export function Hero({ onSelectProject }: HeroProps) {
             <HeroFieldCanvas onSelectProject={onSelectProject} />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#2A333E] bg-[#171C24] px-4 py-2.5 text-[11px] text-[#929B9A]">
-            <span className="font-mono-code text-[#E7E9E8]/90">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface px-4 py-2.5 text-[11px] text-muted">
+            <span className="font-mono-code text-ink/90">
               Click any node to jump to its case study.
             </span>
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#64D98B]" />
+                <span className="h-2 w-2 rounded-full bg-accent" />
                 <span>Deployed</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full border border-dashed border-[#64D98B]" />
+                <span className="h-2 w-2 rounded-full border border-dashed border-accent" />
                 <span>In progress</span>
               </span>
             </div>
@@ -248,7 +254,7 @@ export function Hero({ onSelectProject }: HeroProps) {
               : undefined
           }
         >
-          <WorkstationIllustration />
+          <WorkstationIllustration theme={theme} />
         </div>
       )}
     </motion.div>

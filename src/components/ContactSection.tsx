@@ -50,15 +50,15 @@ export function ContactSection() {
     <div className="space-y-5">
       <div>
         <div className="mb-1.5 flex items-center gap-3">
-          <span className="font-pixel text-sm text-[#64D98B] sm:text-base">
+          <span className="font-pixel text-sm text-accent sm:text-base">
             &gt; END_SESSION
           </span>
-          <span className="font-mono-code text-xs text-[#929B9A]">// connect_with_nandita</span>
+          <span className="font-mono-code text-xs text-muted">// connect_with_nandita</span>
         </div>
-        <h2 id="contact-heading" className="text-section-title font-bold text-[#F1E8CF]">
+        <h2 id="contact-heading" className="text-section-title font-bold text-heading">
           Let&apos;s connect.
         </h2>
-        <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-[#929B9A] xl:text-base">
+        <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-muted xl:text-base">
           Working on AI/ML, backend engineering, or distributed systems? Reach out directly by email or social channels.
         </p>
       </div>
@@ -69,7 +69,7 @@ export function ContactSection() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="font-mono-code inline-flex min-h-[46px] items-center gap-2.5 rounded-[8px] bg-[#64D98B] px-5 py-3 text-sm font-semibold text-[#0D1015] transition-colors hover:bg-[#7CE39E]"
+            className="font-mono-code inline-flex min-h-[46px] items-center gap-2.5 rounded-[8px] bg-accent-fill px-5 py-3 text-sm font-semibold text-accent-fg transition-opacity hover:opacity-90"
           >
             {copied ? (
               <Check className="h-4 w-4" aria-hidden="true" />
@@ -84,7 +84,7 @@ export function ContactSection() {
           <a
             href={`./${profile.resumeFileName}`}
             download={profile.resumeFileName}
-            className="font-mono-code inline-flex min-h-[46px] items-center gap-2 rounded-[8px] border border-[#2A333E] bg-[#171C24] px-5 py-3 text-sm font-medium text-[#F1E8CF] transition-colors hover:border-[#64D98B] hover:text-[#64D98B]"
+            className="font-mono-code inline-flex min-h-[46px] items-center gap-2 rounded-[8px] border border-line bg-surface px-5 py-3 text-sm font-medium text-heading transition-colors hover:border-accent hover:text-accent"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
             <span>Download Resume</span>
@@ -93,10 +93,10 @@ export function ContactSection() {
       </div>
 
       {/* Inline contact links */}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#2A333E] pt-4 text-xs font-medium">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4 text-xs font-medium">
         <a
           href={`mailto:${profile.email}`}
-          className="font-mono-code inline-flex min-h-[44px] items-center text-[#64D98B] underline decoration-[#369C68] underline-offset-4 hover:text-[#F1E8CF]"
+          className="font-mono-code inline-flex min-h-[44px] items-center text-accent underline decoration-accent-dim underline-offset-4 hover:text-heading"
         >
           {profile.email}
         </a>
@@ -107,10 +107,10 @@ export function ContactSection() {
             href={link.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono-code inline-flex min-h-[44px] items-center gap-1.5 text-[#E7E9E8] hover:text-[#64D98B]"
+            className="font-mono-code inline-flex min-h-[44px] items-center gap-1.5 text-ink hover:text-accent"
           >
             <span>{link.label}</span>
-            <ExternalLink className="h-3 w-3 text-[#929B9A]" aria-hidden="true" />
+            <ExternalLink className="h-3 w-3 text-muted" aria-hidden="true" />
           </a>
         ))}
 
@@ -118,7 +118,7 @@ export function ContactSection() {
           href={`./${profile.resumeFileName}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono-code inline-flex min-h-[44px] items-center gap-1.5 text-[#929B9A] underline decoration-[#2A333E] underline-offset-4 hover:text-[#64D98B]"
+          className="font-mono-code inline-flex min-h-[44px] items-center gap-1.5 text-muted underline decoration-line underline-offset-4 hover:text-accent"
         >
           <span>View Resume PDF</span>
           <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -129,29 +129,29 @@ export function ContactSection() {
 
   const visualColumn = (
     <>
-      <div className="overflow-hidden rounded-[14px] border border-[#2A333E] bg-[#171C24]">
-        <div className="flex items-center justify-between border-b border-[#2A333E] bg-[#10151C] px-5 py-3">
-          <span className="font-mono-code text-xs font-semibold text-[#64D98B]">
+      <div className="overflow-hidden rounded-[14px] border border-line bg-surface">
+        <div className="flex items-center justify-between border-b border-line bg-deep px-5 py-3">
+          <span className="font-mono-code text-xs font-semibold text-accent">
             $ ./connect-with-nandita
           </span>
-          <span className="font-pixel text-[10px] text-[#929B9A]">STATUS</span>
+          <span className="font-pixel text-[10px] text-muted">STATUS</span>
         </div>
 
         <div className="grid grid-cols-2 gap-3.5 p-5 sm:p-6">
           {CONTACT_KPIS.map((kpi) => (
             <div
               key={kpi.label}
-              className="rounded-[10px] border border-[#2A333E] bg-[#0D1015] p-4"
+              className="rounded-[10px] border border-line bg-charcoal p-4"
             >
-              <p className="font-mono-code text-xl font-bold text-[#F1E8CF] xl:text-2xl">
+              <p className="font-mono-code text-xl font-bold text-heading xl:text-2xl">
                 {kpi.value}
               </p>
-              <p className="font-mono-code mt-1 text-xs text-[#929B9A]">{kpi.label}</p>
+              <p className="font-mono-code mt-1 text-xs text-muted">{kpi.label}</p>
             </div>
           ))}
         </div>
 
-        <div className="font-mono-code border-t border-[#2A333E] bg-[#10151C] px-5 py-3 text-xs text-[#929B9A]">
+        <div className="font-mono-code border-t border-line bg-deep px-5 py-3 text-xs text-muted">
           &gt; {profile.name} · {profile.institution} ({profile.studyPeriod})
         </div>
       </div>
@@ -160,7 +160,7 @@ export function ContactSection() {
       <div
         role="status"
         aria-live="polite"
-        className={`font-mono-code fixed right-6 z-50 rounded-[8px] border border-[#64D98B] bg-[#171C24] px-5 py-3 text-xs font-medium text-[#64D98B] shadow-2xl transition-all duration-200 ${
+        className={`font-mono-code fixed right-6 z-50 rounded-[8px] border border-accent bg-surface px-5 py-3 text-xs font-medium text-accent shadow-2xl transition-all duration-200 ${
           copied
             ? 'translate-y-0 opacity-100'
             : 'pointer-events-none translate-y-3 opacity-0'

@@ -52,15 +52,15 @@ export function TiltCard({
 
   const variantClasses = compact
     ? variant === 'blueprint'
-      ? 'rounded-[14px] border border-dashed bg-[#12171E] p-2.5 xl:p-3.5'
-      : 'rounded-[14px] border bg-[#171C24] p-2.5 xl:p-3.5'
+      ? 'rounded-[14px] border border-dashed bg-blueprint p-2.5 xl:p-3.5'
+      : 'rounded-[14px] border bg-surface p-2.5 xl:p-3.5'
     : variant === 'featured'
-      ? 'rounded-[16px] border bg-gradient-to-br from-[#171C24] via-[#131820] to-[#0D1015] p-6 sm:p-9'
+      ? 'rounded-[16px] border bg-gradient-to-br from-surface via-deep to-charcoal p-6 sm:p-9'
       : variant === 'open'
-        ? 'rounded-[14px] border border-[#2A333E]/60 bg-[#0D1015]/55 p-4 sm:p-6 hover:bg-[#171C24]/55'
+        ? 'rounded-[14px] border border-line/60 bg-charcoal/55 p-4 sm:p-6 hover:bg-surface/65'
         : variant === 'blueprint'
-          ? 'rounded-[16px] border border-dashed bg-[#12171E] p-6 sm:p-8'
-          : 'rounded-[14px] border bg-[#171C24] p-6 sm:p-7';
+          ? 'rounded-[16px] border border-dashed bg-blueprint p-6 sm:p-8'
+          : 'rounded-[14px] border bg-surface p-6 sm:p-7';
 
   return (
     <motion.button
@@ -89,10 +89,10 @@ export function TiltCard({
         isDashed && variant !== 'blueprint' ? 'border-dashed' : ''
       } ${
         highlighted
-          ? 'border-[#64D98B]'
+          ? 'border-accent'
           : variant === 'open'
-            ? 'hover:border-[#369C68]/70'
-            : 'border-[#2A333E] hover:border-[#64D98B]/75'
+            ? 'hover:border-accent-dim/70'
+            : 'border-line hover:border-accent/75'
       }`}
     >
       {canTilt && (
@@ -101,7 +101,7 @@ export function TiltCard({
           className="pointer-events-none absolute inset-0 transition-opacity duration-200"
           style={{
             opacity: tilt.active ? 1 : 0,
-            background: `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, rgba(100, 217, 139, 0.08), transparent 65%)`,
+            background: `radial-gradient(360px circle at ${tilt.gx}% ${tilt.gy}%, var(--spotlight-core), transparent 65%)`,
           }}
         />
       )}

@@ -6,6 +6,7 @@ import { CustomCursor } from './components/CustomCursor';
 import { Hero } from './components/Hero';
 import { JourneySection } from './components/JourneySection';
 import { Navbar } from './components/Navbar';
+import { PixelSkyScene } from './components/PixelSkyScene';
 import { ResearchSection } from './components/ResearchSection';
 import { RollingBallTrack } from './components/RollingBallTrack';
 import { StackMapSection } from './components/StackMapSection';
@@ -14,6 +15,7 @@ import { PointerProvider, usePointer } from './context/PointerContext';
 import type { PortfolioItem, ProjectCategory } from './data/types';
 import { PORTFOLIO_SECTION_IDS, useActiveSection } from './hooks/useActiveSection';
 import { useScreenMode } from './hooks/useScreenMode';
+import { useTheme } from './hooks/useTheme';
 
 const ProjectDetailModal = lazy(() =>
   import('./components/ProjectDetailModal').then((m) => ({
@@ -28,6 +30,7 @@ function PortfolioShell() {
   const { prefersReducedMotion } = usePointer();
   const isScreenMode = useScreenMode();
   const { activeId, activeIndex, setActiveId } = useActiveSection();
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     if (!highlightedProjectId) return;
@@ -138,23 +141,33 @@ function PortfolioShell() {
   };
 
   return (
-    <div className="relative min-h-[100svh] bg-[#0D1015] text-[#E7E9E8]">
+    <div className="relative min-h-[100svh] bg-charcoal text-ink">
       <a
         href="#main-content"
-        className="font-mono-code sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-[8px] focus:bg-[#64D98B] focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-[#0D1015]"
+        className="font-mono-code sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-[8px] focus:bg-accent-fill focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-accent-fg"
       >
         Skip to main content
       </a>
 
-      {/* Cursor spotlight & terminal grid texture */}
+      {/* Cursor spotlight, pixel sky backdrop & terminal grid texture */}
+      <PixelSkyScene
+        theme={theme}
+        variant="backdrop"
+        prefersReducedMotion={prefersReducedMotion}
+      />
       <div className="spotlight-backdrop" aria-hidden="true" />
       <div className="spotlight-grid" aria-hidden="true" />
 
       <CustomCursor />
-      <Navbar activeId={activeId} onSelectSection={setActiveId} />
+      <Navbar
+        activeId={activeId}
+        onSelectSection={setActiveId}
+        theme={theme}
+        onThemeChange={setTheme}
+      />
 
       <main id="main-content" tabIndex={-1} className="outline-none">
-        <Hero onSelectProject={handleHeroNodeSelect} />
+        <Hero theme={theme} onSelectProject={handleHeroNodeSelect} />
 
         <AboutSection />
 

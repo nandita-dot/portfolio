@@ -48,30 +48,30 @@ export function AboutSection() {
 
   const visualColumn = (
     <div className="space-y-4">
-      <div className="flex items-center justify-between rounded-[14px] border border-[#2A333E] bg-[#171C24] p-4 sm:p-5">
+      <div className="flex items-center justify-between rounded-[14px] border border-line bg-surface p-4 sm:p-5">
         <div>
-          <span className="font-mono-code block text-xs text-[#64D98B]">
+          <span className="font-mono-code block text-xs text-accent">
             ACADEMIC PROFILE
           </span>
-          <p className="mt-1 text-base font-bold text-[#F1E8CF] xl:text-lg">
+          <p className="mt-1 text-base font-bold text-heading xl:text-lg">
             {profile.degree}
           </p>
-          <p className="text-sm text-[#929B9A] xl:text-base">{profile.institution}</p>
+          <p className="text-sm text-muted xl:text-base">{profile.institution}</p>
         </div>
 
         <svg
           viewBox="0 0 96 96"
           shapeRendering="crispEdges"
-          className="h-16 w-16 shrink-0 rounded-[10px] border border-[#369C68]/60 bg-[#0D1015] p-1.5 sm:h-20 sm:w-20"
+          className="h-16 w-16 shrink-0 rounded-[10px] border border-accent-dim/60 bg-charcoal p-1.5 sm:h-20 sm:w-20"
           aria-hidden="true"
         >
-          <rect x="8" y="8" width="80" height="80" fill="#0D1015" />
-          <rect x="20" y="22" width="16" height="16" fill="#64D98B" />
-          <rect x="60" y="22" width="16" height="16" fill="#64D98B" />
-          <rect x="36" y="38" width="24" height="16" fill="#64D98B" />
-          <rect x="26" y="48" width="10" height="24" fill="#64D98B" />
-          <rect x="60" y="48" width="10" height="24" fill="#64D98B" />
-          <rect x="36" y="54" width="24" height="10" fill="#64D98B" />
+          <rect x="8" y="8" width="80" height="80" fill="var(--bg-charcoal)" />
+          <rect x="20" y="22" width="16" height="16" fill="var(--green-terminal)" />
+          <rect x="60" y="22" width="16" height="16" fill="var(--green-terminal)" />
+          <rect x="36" y="38" width="24" height="16" fill="var(--green-terminal)" />
+          <rect x="26" y="48" width="10" height="24" fill="var(--green-terminal)" />
+          <rect x="60" y="48" width="10" height="24" fill="var(--green-terminal)" />
+          <rect x="36" y="54" width="24" height="10" fill="var(--green-terminal)" />
         </svg>
       </div>
 
@@ -80,12 +80,12 @@ export function AboutSection() {
         {ABOUT_KPIS.map((kpi) => (
           <div
             key={kpi.label}
-            className="rounded-[12px] border border-[#2A333E] bg-[#171C24] p-4"
+            className="rounded-[12px] border border-line bg-surface p-4"
           >
-            <p className="font-mono-code text-2xl font-bold tracking-tight text-[#64D98B] xl:text-3xl">
+            <p className="font-mono-code text-2xl font-bold tracking-tight text-accent xl:text-3xl">
               {kpi.value}
             </p>
-            <p className="font-mono-code mt-1 text-xs text-[#929B9A]">
+            <p className="font-mono-code mt-1 text-xs text-muted">
               {kpi.label}
             </p>
           </div>
@@ -97,28 +97,28 @@ export function AboutSection() {
   const textColumn = (
     <div>
       <div className="mb-2 flex items-center gap-3">
-        <span className="font-pixel text-sm text-[#64D98B] sm:text-base">
+        <span className="font-pixel text-sm text-accent sm:text-base">
           &gt; ABOUT
         </span>
-        <span className="font-mono-code text-xs text-[#929B9A]">
+        <span className="font-mono-code text-xs text-muted">
           // developer_profile
         </span>
       </div>
 
-      <h2 id="about-heading" className="text-section-title font-bold text-[#F1E8CF]">
+      <h2 id="about-heading" className="text-section-title font-bold text-heading">
         Engineering at the edges
       </h2>
 
-      <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-[#E7E9E8]/90 xl:text-base">
+      <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-ink/90 xl:text-base">
         CS undergraduate focused on backend consistency, explainable ML, and physical prototyping under real-world constraints.
       </p>
 
-      <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-[#929B9A] xl:text-base">
+      <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-muted xl:text-base">
         {ABOUT_PILLARS.map((line) => (
           <li key={line} className="flex items-start gap-2.5">
             <span
               aria-hidden="true"
-              className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#64D98B]"
+              className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-accent"
             />
             <span>{line}</span>
           </li>
@@ -131,7 +131,7 @@ export function AboutSection() {
           type="button"
           onClick={() => setExpanded(true)}
           aria-expanded={expanded}
-          className="font-mono-code inline-flex min-h-[44px] items-center rounded-[8px] border border-[#64D98B]/60 bg-[#171C24] px-4 py-2 text-sm font-semibold text-[#64D98B] transition-colors hover:bg-[#64D98B] hover:text-[#0D1015]"
+          className="font-mono-code inline-flex min-h-[44px] items-center rounded-[8px] border border-accent/60 bg-surface px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent-fill hover:text-accent-fg"
         >
           &gt; Read more
         </button>
@@ -140,10 +140,10 @@ export function AboutSection() {
           href={githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono-code inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-[#2A333E] bg-[#171C24] px-4 py-2 text-sm font-medium text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B]"
+          className="font-mono-code inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
         >
           <span>GitHub Profile</span>
-          <ExternalLink className="h-3.5 w-3.5 text-[#929B9A]" aria-hidden="true" />
+          <ExternalLink className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
         </a>
       </div>
 
@@ -157,67 +157,67 @@ export function AboutSection() {
         >
           <div
             onClick={() => setExpanded(false)}
-            className="fixed inset-0 bg-[#0D1015]/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-charcoal/80 backdrop-blur-sm"
             aria-hidden="true"
           />
-          <div className="relative z-10 max-h-[85svh] w-full max-w-2xl overflow-y-auto rounded-[16px] border border-[#2A333E] bg-[#171C24] p-6 shadow-2xl sm:p-8">
+          <div className="relative z-10 max-h-[85svh] w-full max-w-2xl overflow-y-auto rounded-[16px] border border-line bg-surface p-6 shadow-2xl sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="font-pixel text-xs text-[#64D98B]">
+                <span className="font-pixel text-xs text-accent">
                   &gt; ABOUT // FULL_PROFILE
                 </span>
-                <h3 className="mt-1 text-2xl font-bold text-[#F1E8CF]">{profile.name}</h3>
-                <p className="font-mono-code text-sm text-[#64D98B]">{profile.roleLine}</p>
+                <h3 className="mt-1 text-2xl font-bold text-heading">{profile.name}</h3>
+                <p className="font-mono-code text-sm text-accent">{profile.roleLine}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setExpanded(false)}
                 aria-label="Close full profile"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-[#2A333E] bg-[#0D1015] text-[#E7E9E8] hover:border-[#64D98B] hover:text-[#64D98B]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-line bg-charcoal text-ink hover:border-accent hover:text-accent"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-5 grid gap-3 border-t border-[#2A333E] pt-4 text-sm sm:grid-cols-3">
+            <div className="mt-5 grid gap-3 border-t border-line pt-4 text-sm sm:grid-cols-3">
               <div>
-                <span className="font-mono-code block text-xs text-[#929B9A]">EDUCATION</span>
-                <span className="mt-0.5 block font-medium text-[#E7E9E8]">{profile.degree}</span>
-                <span className="text-xs text-[#929B9A]">{profile.institution}</span>
+                <span className="font-mono-code block text-xs text-muted">EDUCATION</span>
+                <span className="mt-0.5 block font-medium text-ink">{profile.degree}</span>
+                <span className="text-xs text-muted">{profile.institution}</span>
               </div>
               <div>
-                <span className="font-mono-code block text-xs text-[#929B9A]">PERIOD</span>
-                <span className="mt-0.5 block font-medium text-[#E7E9E8]">{profile.studyPeriod}</span>
-                <span className="text-xs text-[#929B9A]">{profile.location}</span>
+                <span className="font-mono-code block text-xs text-muted">PERIOD</span>
+                <span className="mt-0.5 block font-medium text-ink">{profile.studyPeriod}</span>
+                <span className="text-xs text-muted">{profile.location}</span>
               </div>
               <div>
-                <span className="font-mono-code block text-xs text-[#929B9A]">CGPA</span>
-                <span className="font-mono-code mt-0.5 block text-lg font-bold text-[#64D98B]">
+                <span className="font-mono-code block text-xs text-muted">CGPA</span>
+                <span className="font-mono-code mt-0.5 block text-lg font-bold text-accent">
                   {profile.cgpa}
                 </span>
               </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2.5 border-t border-[#2A333E] pt-4">
+            <div className="mt-5 flex flex-wrap gap-2.5 border-t border-line pt-4">
               <a
                 href={linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-code inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-3 py-2 text-xs text-[#E7E9E8] hover:border-[#64D98B]"
+                className="font-mono-code inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-line bg-charcoal px-3 py-2 text-xs text-ink hover:border-accent"
               >
-                <span className="text-[#64D98B]">LINKEDIN</span> CONNECT
-                <ExternalLink className="h-3 w-3 text-[#929B9A]" aria-hidden="true" />
+                <span className="text-accent">LINKEDIN</span> CONNECT
+                <ExternalLink className="h-3 w-3 text-muted" aria-hidden="true" />
               </a>
               <a
                 href={leetcodeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-code inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-3 py-2 text-xs text-[#F1E8CF] hover:border-[#64D98B]"
+                className="font-mono-code inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-line bg-charcoal px-3 py-2 text-xs text-heading hover:border-accent"
               >
-                <span className="text-[#64D98B]">LEETCODE</span> 350+ SOLVED
-                <ExternalLink className="h-3 w-3 text-[#929B9A]" aria-hidden="true" />
+                <span className="text-accent">LEETCODE</span> 350+ SOLVED
+                <ExternalLink className="h-3 w-3 text-muted" aria-hidden="true" />
               </a>
-              <span className="font-mono-code inline-flex min-h-[44px] items-center rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-3 py-2 text-xs text-[#929B9A]">
+              <span className="font-mono-code inline-flex min-h-[44px] items-center rounded-[6px] border border-line bg-charcoal px-3 py-2 text-xs text-muted">
                 COCUBES 615 (6TH RANK IN COLLEGE)
               </span>
             </div>

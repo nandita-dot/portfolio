@@ -95,7 +95,7 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
             return (
               <span
                 key={step}
-                className="absolute top-[4px] h-[5px] w-[5px] rounded-[1px] bg-[#64D98B]"
+                className="absolute top-[4px] h-[5px] w-[5px] rounded-[1px] bg-accent"
                 style={{
                   transform: `translate3d(${trailX}px, 0, 0) scale(${trailScale})`,
                   opacity: isMoving ? 0.55 - step * 0.12 : 0,
@@ -118,7 +118,7 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
           }}
         >
           <div
-            className="flex h-full w-full items-center justify-center rounded-[4px] border border-[#F1E8CF]/75 bg-[#64D98B] shadow-[0_0_8px_rgba(100,217,139,0.55)]"
+            className="flex h-full w-full items-center justify-center rounded-[4px] border border-heading/75 bg-accent shadow-[0_0_8px_var(--spotlight-core)]"
             style={{
               transform: `rotate(${rotationDeg}deg) scale(${
                 isSquashing ? '1.22, 0.78' : '1, 1'
@@ -128,7 +128,7 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
                 : `transform ${isSquashing ? '120ms ease-out' : `${ROLL_DURATION_MS}ms cubic-bezier(0.42, 0, 0.22, 1)`}`,
             }}
           >
-            <span className="h-[4px] w-[4px] -translate-x-[2px] -translate-y-[2px] rounded-[1px] bg-[#F1E8CF]" />
+            <span className="h-[4px] w-[4px] -translate-x-[2px] -translate-y-[2px] rounded-[1px] bg-heading" />
           </div>
         </div>
       </div>

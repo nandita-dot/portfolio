@@ -109,6 +109,74 @@ function rectIntersectsCircle(rect: Rect, cx: number, cy: number, r: number): bo
   return dx * dx + dy * dy < r * r;
 }
 
+interface CanvasPalette {
+  accentHex: string;
+  accentRgb: string;
+  secondaryRgb: string;
+  headingHex: string;
+  headingRgb: string;
+  inkRgb: string;
+  mutedRgb: string;
+  charcoalHex: string;
+  charcoalRgb: string;
+  surfaceRgb: string;
+}
+
+function hexToRgbTriplet(hex: string, fallback: string): string {
+  const clean = hex.trim().replace(/^#/, '');
+  if (clean.length === 3) {
+    const r = parseInt(clean[0] + clean[0], 16);
+    const g = parseInt(clean[1] + clean[1], 16);
+    const b = parseInt(clean[2] + clean[2], 16);
+    return Number.isNaN(r) ? fallback : `${r}, ${g}, ${b}`;
+  }
+  if (clean.length === 6) {
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    return Number.isNaN(r) ? fallback : `${r}, ${g}, ${b}`;
+  }
+  return fallback;
+}
+
+function readCanvasPalette(): CanvasPalette {
+  if (typeof document === 'undefined') {
+    return {
+      accentHex: '#64D98B',
+      accentRgb: '100, 217, 139',
+      secondaryRgb: '54, 156, 104',
+      headingHex: '#F1E8CF',
+      headingRgb: '241, 232, 207',
+      inkRgb: '231, 233, 232',
+      mutedRgb: '146, 155, 154',
+      charcoalHex: '#0D1015',
+      charcoalRgb: '13, 16, 21',
+      surfaceRgb: '23, 28, 36',
+    };
+  }
+  const styles = getComputedStyle(document.documentElement);
+  const accentHex = styles.getPropertyValue('--green-terminal').trim() || '#64D98B';
+  const secondaryHex = styles.getPropertyValue('--green-secondary').trim() || '#369C68';
+  const headingHex = styles.getPropertyValue('--cream-contrast').trim() || '#F1E8CF';
+  const inkHex = styles.getPropertyValue('--text-main').trim() || '#E7E9E8';
+  const mutedHex = styles.getPropertyValue('--text-muted').trim() || '#929B9A';
+  const charcoalHex = styles.getPropertyValue('--bg-charcoal').trim() || '#0D1015';
+  const surfaceHex = styles.getPropertyValue('--bg-surface').trim() || '#171C24';
+
+  return {
+    accentHex,
+    accentRgb: hexToRgbTriplet(accentHex, '100, 217, 139'),
+    secondaryRgb: hexToRgbTriplet(secondaryHex, '54, 156, 104'),
+    headingHex,
+    headingRgb: hexToRgbTriplet(headingHex, '241, 232, 207'),
+    inkRgb: hexToRgbTriplet(inkHex, '231, 233, 232'),
+    mutedRgb: hexToRgbTriplet(mutedHex, '146, 155, 154'),
+    charcoalHex,
+    charcoalRgb: hexToRgbTriplet(charcoalHex, '13, 16, 21'),
+    surfaceRgb: hexToRgbTriplet(surfaceHex, '23, 28, 36'),
+  };
+}
+
 export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -117,6 +185,7 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
   const isVisibleRef = useRef(true);
   const touchPointerRef = useRef({ x: 0, y: 0, active: false });
   const hoveredIdRef = useRef<string | null>(null);
+  const paletteRef = useRef<CanvasPalette>(readCanvasPalette());
 
   const [hoveredInfo, setHoveredInfo] = useState<HoveredNodeInfo | null>(null);
   const [containerSize, setContainerSize] = useState({ width: 520, height: 390 });
@@ -306,6 +375,8 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
       }
     }
 
+    const p = paletteRef.current;
+
     // Links between nearby nodes
     ctx.lineWidth = 1;
     for (let i = 0; i < nodes.length; i++) {
@@ -319,8 +390,8 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
           const alpha = (1 - dist / linkRadius) * 0.25;
           const involvesHover = a.id === hoveredIdRef.current || b.id === hoveredIdRef.current;
           ctx.strokeStyle = involvesHover
-            ? `rgba(241, 232, 207, ${(alpha * 1.9).toFixed(3)})`
-            : `rgba(54, 156, 104, ${(alpha * 1.65).toFixed(3)})`;
+            ? `rgba(${p.headingRgb}, ${(alpha * 1.9).toFixed(3)})`
+            : `rgba(${p.secondaryRgb}, ${(alpha * 1.65).toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
@@ -338,8 +409,8 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
           const alpha = (1 - dist / pointerLinkRadius) * 0.42;
           ctx.strokeStyle =
             n.id === hoveredIdRef.current
-              ? `rgba(241, 232, 207, ${alpha.toFixed(3)})`
-              : `rgba(100, 217, 139, ${alpha.toFixed(3)})`;
+              ? `rgba(${p.headingRgb}, ${alpha.toFixed(3)})`
+              : `rgba(${p.accentRgb}, ${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(pointerLocalX, pointerLocalY);
           ctx.lineTo(n.x, n.y);
@@ -359,11 +430,11 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
         if (n.isHollowOrDashed) {
-          ctx.strokeStyle = 'rgba(241, 232, 207, 0.36)';
+          ctx.strokeStyle = `rgba(${p.headingRgb}, 0.4)`;
           ctx.lineWidth = 1;
           ctx.stroke();
         } else {
-          ctx.fillStyle = 'rgba(100, 217, 139, 0.34)';
+          ctx.fillStyle = `rgba(${p.accentRgb}, 0.36)`;
           ctx.fill();
         }
         continue;
@@ -375,9 +446,9 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
       const grad = ctx.createRadialGradient(n.x, n.y, 1, n.x, n.y, ringRadius * 2.2);
       grad.addColorStop(
         0,
-        isHovered ? 'rgba(241, 232, 207, 0.32)' : 'rgba(100, 217, 139, 0.24)',
+        isHovered ? `rgba(${p.headingRgb}, 0.32)` : `rgba(${p.accentRgb}, 0.24)`,
       );
-      grad.addColorStop(1, 'rgba(13, 16, 21, 0)');
+      grad.addColorStop(1, `rgba(${p.charcoalRgb}, 0)`);
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(n.x, n.y, ringRadius * 2.2, 0, Math.PI * 2);
@@ -388,23 +459,23 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
         ctx.beginPath();
         ctx.setLineDash([3, 3]);
         ctx.lineWidth = 1.6;
-        ctx.strokeStyle = isHovered ? '#F1E8CF' : '#64D98B';
+        ctx.strokeStyle = isHovered ? p.headingHex : p.accentHex;
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
         ctx.stroke();
 
         ctx.beginPath();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#0D1015';
+        ctx.fillStyle = p.charcoalHex;
         ctx.arc(n.x, n.y, Math.max(2, n.radius - 2.2), 0, Math.PI * 2);
         ctx.fill();
       } else {
         ctx.beginPath();
-        ctx.fillStyle = isHovered ? '#F1E8CF' : '#64D98B';
+        ctx.fillStyle = isHovered ? p.headingHex : p.accentHex;
         ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.beginPath();
-        ctx.fillStyle = '#0D1015';
+        ctx.fillStyle = p.charcoalHex;
         ctx.arc(n.x, n.y, Math.max(1.8, n.radius * 0.35), 0, Math.PI * 2);
         ctx.fill();
       }
@@ -524,7 +595,7 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
         );
         if (overlapsPlaced || overlapsNode) return;
 
-        ctx.fillStyle = 'rgba(146, 155, 154, 0.22)';
+        ctx.fillStyle = `rgba(${p.mutedRgb}, 0.28)`;
         ctx.fillText(cluster, lx, ly);
       });
     }
@@ -532,13 +603,13 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
     // Draw collision-free project label pills on top of links
     for (const item of labelsToDraw) {
       const { node, rect, fontSize, isHovered } = item;
-      ctx.fillStyle = isHovered ? 'rgba(23, 28, 36, 0.82)' : 'rgba(13, 16, 21, 0.66)';
+      ctx.fillStyle = isHovered ? `rgba(${p.surfaceRgb}, 0.92)` : `rgba(${p.charcoalRgb}, 0.84)`;
       ctx.beginPath();
       ctx.roundRect(rect.x, rect.y, rect.w, rect.h, 4);
       ctx.fill();
 
       if (isHovered) {
-        ctx.strokeStyle = 'rgba(100, 217, 139, 0.65)';
+        ctx.strokeStyle = `rgba(${p.accentRgb}, 0.72)`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -546,12 +617,26 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
       ctx.font = `${isHovered ? 600 : 500} ${fontSize}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = isHovered ? '#F1E8CF' : 'rgba(231, 233, 232, 0.88)';
+      ctx.fillStyle = isHovered ? p.headingHex : `rgba(${p.inkRgb}, 0.92)`;
       ctx.fillText(node.label, rect.x + rect.w / 2, rect.y + rect.h / 2 + 0.5);
     }
 
     ctx.restore();
   };
+
+  useEffect(() => {
+    const syncPalette = () => {
+      paletteRef.current = readCanvasPalette();
+      drawFrame(performance.now(), 0, 0, false, prefersReducedMotion);
+    };
+    syncPalette();
+    const observer = new MutationObserver(syncPalette);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    return () => observer.disconnect();
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -582,6 +667,20 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
 
     return () => ro.disconnect();
   }, [prefersReducedMotion, publicProjects]);
+
+  useEffect(() => {
+    const syncPalette = () => {
+      paletteRef.current = readCanvasPalette();
+      drawFrame(performance.now(), 0, 0, false, prefersReducedMotion);
+    };
+    syncPalette();
+    const observer = new MutationObserver(syncPalette);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    return () => observer.disconnect();
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -715,17 +814,17 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
           role="status"
           aria-live="polite"
           style={tooltipStyle}
-          className="pointer-events-none absolute z-20 rounded-[10px] border border-[#64D98B] bg-[#171C24]/85 p-3 shadow-xl backdrop-blur-xs"
+          className="pointer-events-none absolute z-20 rounded-[10px] border border-accent bg-surface/95 p-3 shadow-xl backdrop-blur-xs"
         >
           <div className="mb-1 flex items-center justify-between gap-2">
-            <span className="font-mono-code text-xs font-semibold text-[#64D98B]">
+            <span className="font-mono-code text-xs font-semibold text-accent">
               {hoveredInfo.project.shortTitle}
             </span>
           </div>
           <div className="mb-1.5">
             <StatusBadge status={hoveredInfo.project.status} />
           </div>
-          <p className="line-clamp-2 text-[11px] leading-relaxed text-[#E7E9E8]/90">
+          <p className="line-clamp-2 text-[11px] leading-relaxed text-ink/90">
             {hoveredInfo.project.summary}
           </p>
         </div>

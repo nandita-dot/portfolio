@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { usePointer } from '../context/PointerContext';
+import type { PortfolioTheme } from '../hooks/useTheme';
+import { PixelSkyScene } from './PixelSkyScene';
 
 const TERMINAL_COMMITS = [
   'vaayana: local-first classroom SQLite sync',
@@ -9,7 +11,7 @@ const TERMINAL_COMMITS = [
   'ledgerflow: SHA-256 ledger [target 2027-02]',
 ];
 
-export function WorkstationIllustration() {
+export function WorkstationIllustration({ theme = 'night' }: { theme?: PortfolioTheme }) {
   const { prefersReducedMotion } = usePointer();
   const [activeLineIdx, setActiveLineIdx] = useState(0);
 
@@ -21,59 +23,63 @@ export function WorkstationIllustration() {
     return () => window.clearInterval(id);
   }, [prefersReducedMotion]);
 
+  const skyLabel =
+    theme === 'day'
+      ? 'daytime sun and clouds'
+      : theme === 'sunset'
+        ? 'warm sunset horizon'
+        : 'night sky moon and stars';
+
   return (
-    <div className="overflow-hidden rounded-[14px] border border-[#2A333E] bg-[#10151C] shadow-2xl">
+    <div className="overflow-hidden rounded-[14px] border border-line bg-deep shadow-2xl">
       {/* Retro Window Chrome */}
-      <div className="flex items-center justify-between gap-2 border-b border-[#2A333E] bg-[#171C24] px-3 py-2.5 sm:px-4">
+      <div className="flex items-center justify-between gap-2 border-b border-line bg-surface px-3 py-2.5 sm:px-4">
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2" aria-hidden="true">
-          <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-[#64D98B]" />
-          <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-[#369C68]" />
-          <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-[#F1E8CF]" />
-          <span className="font-pixel ml-1 truncate text-[9px] text-[#E7E9E8] sm:ml-2 sm:text-[10px]">
+          <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-accent" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-accent-dim" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-heading" />
+          <span className="font-pixel ml-1 truncate text-[9px] text-ink sm:ml-2 sm:text-[10px]">
             WORKSTATION // NANDITA-NAIR
           </span>
         </div>
-        <span className="font-mono-code shrink-0 whitespace-nowrap text-[10px] text-[#64D98B] sm:text-[11px]">
+        <span className="font-mono-code shrink-0 whitespace-nowrap text-[10px] text-accent sm:text-[11px]">
           status: building
         </span>
       </div>
 
       {/* Custom Pixel-Art Developer Workstation Scene */}
-      <div className="relative bg-[#0D1015] p-3 sm:p-4">
+      <div className="relative bg-charcoal p-3 sm:p-4">
         <svg
           viewBox="0 0 640 370"
           shapeRendering="crispEdges"
           className="h-auto w-full"
           role="img"
-          aria-label="Pixel-art developer workstation showing a night window, bookshelf, clock, potted plant, hackathon trophy, sleeping cat, and glowing green terminal monitor"
+          aria-label={`Pixel-art developer workstation showing a window with ${skyLabel}, bookshelf, clock, potted plant, hackathon trophy, sleeping cat, and glowing green terminal monitor`}
         >
-          {/* Room Wall & Subtle Pixel Brick Texture */}
-          <rect x="0" y="0" width="640" height="270" fill="#141923" />
-          <rect x="0" y="270" width="640" height="100" fill="#10141B" />
-          <rect x="0" y="268" width="640" height="4" fill="#2A333E" />
+          {/* Room Wall & Subtle Pixel Floor */}
+          <rect x="0" y="0" width="640" height="270" fill="var(--bg-blueprint)" />
+          <rect x="0" y="270" width="640" height="100" fill="var(--bg-deep)" />
+          <rect x="0" y="268" width="640" height="4" fill="var(--border-line)" />
 
-          {/* Night Sky Window (left) */}
-          <rect x="28" y="34" width="128" height="148" fill="#202832" />
-          <rect x="34" y="40" width="116" height="136" fill="#0B0F17" />
+          {/* Sky Window (left) */}
+          <rect x="28" y="34" width="128" height="148" fill="var(--bg-elevated)" />
+          <PixelSkyScene
+            theme={theme}
+            variant="window"
+            prefersReducedMotion={prefersReducedMotion}
+          />
           {/* Window mullions */}
-          <rect x="90" y="40" width="4" height="136" fill="#202832" />
-          <rect x="34" y="106" width="116" height="4" fill="#202832" />
-          {/* Crescent pixel moon & stars */}
-          <rect x="52" y="58" width="12" height="12" fill="#F1E8CF" />
-          <rect x="58" y="58" width="8" height="8" fill="#0B0F17" />
-          <rect x="116" y="54" width="4" height="4" fill="#F1E8CF" />
-          <rect x="134" y="76" width="4" height="4" fill="#64D98B" />
-          <rect x="48" y="132" width="4" height="4" fill="#F1E8CF" />
-          <rect x="122" y="144" width="4" height="4" fill="#F1E8CF" />
+          <rect x="90" y="40" width="4" height="136" fill="var(--bg-elevated)" />
+          <rect x="34" y="106" width="116" height="4" fill="var(--bg-elevated)" />
 
           {/* Wall Clock */}
-          <rect x="556" y="34" width="44" height="44" fill="#2A333E" />
+          <rect x="556" y="34" width="44" height="44" fill="var(--border-line)" />
           <rect x="560" y="38" width="36" height="36" fill="#F1E8CF" />
           <rect x="576" y="46" width="4" height="12" fill="#0D1015" />
           <rect x="576" y="54" width="10" height="4" fill="#369C68" />
 
           {/* Bookshelf & Language Books (top right) */}
-          <rect x="444" y="112" width="166" height="8" fill="#2A333E" />
+          <rect x="444" y="112" width="166" height="8" fill="var(--border-line)" />
           {/* Coloured pixel book spines */}
           <rect x="454" y="68" width="14" height="44" fill="#64D98B" />
           <rect x="470" y="74" width="12" height="38" fill="#F1E8CF" />
@@ -93,17 +99,17 @@ export function WorkstationIllustration() {
           <rect x="556" y="54" width="12" height="8" fill="#64D98B" />
 
           {/* Desk Surface */}
-          <rect x="130" y="252" width="484" height="18" fill="#2A333E" />
-          <rect x="130" y="252" width="484" height="4" fill="#3A4654" />
-          <rect x="150" y="270" width="18" height="90" fill="#202832" />
-          <rect x="578" y="270" width="18" height="90" fill="#202832" />
+          <rect x="130" y="252" width="484" height="18" fill="var(--border-line)" />
+          <rect x="130" y="252" width="484" height="4" fill="var(--bg-elevated)" />
+          <rect x="150" y="270" width="18" height="90" fill="var(--bg-elevated)" />
+          <rect x="578" y="270" width="18" height="90" fill="var(--bg-elevated)" />
 
           {/* Desk Lamp (left of monitor) */}
-          <rect x="148" y="238" width="28" height="14" fill="#202832" />
-          <rect x="158" y="182" width="8" height="56" fill="#3A4654" />
-          <rect x="158" y="176" width="26" height="8" fill="#3A4654" />
+          <rect x="148" y="238" width="28" height="14" fill="var(--bg-elevated)" />
+          <rect x="158" y="182" width="8" height="56" fill="var(--border-line)" />
+          <rect x="158" y="176" width="26" height="8" fill="var(--border-line)" />
           <rect x="178" y="172" width="24" height="16" fill="#F1E8CF" />
-          <polygon points="178,188 202,188 214,252 164,252" fill="#F1E8CF" fillOpacity="0.06" />
+          <polygon points="178,188 202,188 214,252 164,252" fill="#F1E8CF" fillOpacity="0.1" />
 
           {/* Main CRT / Retro Developer Monitor */}
           <rect x="210" y="54" width="224" height="168" fill="#202832" />
@@ -190,7 +196,7 @@ export function WorkstationIllustration() {
           <rect x="538" y="216" width="4" height="8" fill="#929B9A" fillOpacity="0.45" />
 
           {/* Sleeping Pixel Cat on Floor Mat (bottom right) */}
-          <rect x="500" y="328" width="104" height="26" fill="#171C24" stroke="#2A333E" strokeWidth="2" />
+          <rect x="500" y="328" width="104" height="26" fill="var(--bg-surface)" stroke="var(--border-line)" strokeWidth="2" />
           <rect x="526" y="314" width="48" height="22" fill="#202832" />
           <rect x="520" y="302" width="22" height="20" fill="#2A333E" />
           <rect x="520" y="296" width="6" height="6" fill="#2A333E" />
@@ -199,7 +205,7 @@ export function WorkstationIllustration() {
           <text
             x="556"
             y="296"
-            fill="#64D98B"
+            fill="var(--green-terminal)"
             fontFamily="Silkscreen, monospace"
             fontSize="11"
           >
@@ -208,7 +214,7 @@ export function WorkstationIllustration() {
         </svg>
 
         {/* Caption echoing her GitHub profile note (truthfully grounded) */}
-        <p className="font-mono-code mt-2.5 border-t border-[#2A333E]/80 pt-2.5 text-[11px] leading-relaxed text-[#929B9A]">
+        <p className="font-mono-code mt-2.5 border-t border-line/80 pt-2.5 text-[11px] leading-relaxed text-muted">
           The monitor cycles real builds, the shelf holds books for the languages I write, and the trophy marks Top 10 at IBM National Hackathon 2026.
         </p>
       </div>

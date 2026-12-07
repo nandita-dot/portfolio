@@ -173,33 +173,33 @@ export function StackMapSection() {
     <div className="space-y-4">
       <div>
         <div className="mb-1.5 flex items-center gap-3">
-          <span className="font-pixel text-sm text-[#64D98B] sm:text-base">
+          <span className="font-pixel text-sm text-accent sm:text-base">
             &gt; SKILL_TREE
           </span>
-          <span className="font-mono-code text-xs text-[#929B9A]">// toolkit_constellation</span>
+          <span className="font-mono-code text-xs text-muted">// toolkit_constellation</span>
         </div>
-        <h2 id="stack-map-heading" className="text-section-title font-bold text-[#F1E8CF]">
+        <h2 id="stack-map-heading" className="text-section-title font-bold text-heading">
           Developer toolkit
         </h2>
-        <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-[#929B9A] xl:text-base">
+        <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-muted xl:text-base">
           Select a quest or technology node to trace implemented tools and planned LedgerFlow services across clusters.
         </p>
       </div>
 
       {/* Compact legend (2 bullets) */}
-      <ul className="space-y-2 text-sm text-[#929B9A] xl:text-base">
+      <ul className="space-y-2 text-sm text-muted xl:text-base">
         <li className="flex items-center gap-2.5">
-          <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-[#64D98B]" aria-hidden="true" />
+          <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-accent" aria-hidden="true" />
           <span>Solid lines mark deployed or implemented stacks</span>
         </li>
         <li className="flex items-center gap-2.5">
-          <Clock className="h-3.5 w-3.5 shrink-0 text-[#F1E8CF]" aria-hidden="true" />
+          <Clock className="h-3.5 w-3.5 shrink-0 text-heading" aria-hidden="true" />
           <span>Dashed badges are planned in LedgerFlow (in progress)</span>
         </li>
       </ul>
 
       {/* Live status trace */}
-      <p aria-live="polite" className="font-mono-code text-xs font-medium text-[#64D98B]">
+      <p aria-live="polite" className="font-mono-code text-xs font-medium text-accent">
         {hoveredProjectId && activeProject
           ? `> ${activeProject.shortTitle}: ${activeProject.stack.length} linked technologies`
           : hoveredSkillName
@@ -209,7 +209,7 @@ export function StackMapSection() {
 
       {/* Two actions max: Cluster switcher + Core CS toggle */}
       <div className="flex flex-wrap items-center gap-3">
-        <div className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#2A333E] bg-[#171C24] p-1">
+        <div className="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface p-1">
           <button
             type="button"
             onClick={() => {
@@ -217,11 +217,11 @@ export function StackMapSection() {
               setClusterIdx((i) => (i - 1 + CLUSTER_VIEWS.length) % CLUSTER_VIEWS.length);
             }}
             aria-label="Previous toolkit cluster"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] text-[#E7E9E8] hover:bg-[#202832] hover:text-[#64D98B] lg:min-h-[36px] lg:min-w-[36px]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] text-ink hover:bg-elevated hover:text-accent lg:min-h-[36px] lg:min-w-[36px]"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
-          <span className="font-mono-code px-2 text-xs text-[#F1E8CF] tabular-nums">
+          <span className="font-mono-code px-2 text-xs text-heading tabular-nums">
             {showCoreCs ? 'Core CS' : `${clusterIdx + 1}/${CLUSTER_VIEWS.length} ${currentView.label}`}
           </span>
           <button
@@ -231,7 +231,7 @@ export function StackMapSection() {
               setClusterIdx((i) => (i + 1) % CLUSTER_VIEWS.length);
             }}
             aria-label="Next toolkit cluster"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] text-[#E7E9E8] hover:bg-[#202832] hover:text-[#64D98B] lg:min-h-[36px] lg:min-w-[36px]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] text-ink hover:bg-elevated hover:text-accent lg:min-h-[36px] lg:min-w-[36px]"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -243,8 +243,8 @@ export function StackMapSection() {
           aria-pressed={showCoreCs}
           className={`font-mono-code min-h-[44px] rounded-[8px] border px-3.5 py-2 text-xs font-medium transition-colors lg:min-h-[36px] ${
             showCoreCs
-              ? 'border-[#64D98B] bg-[#64D98B] text-[#0D1015]'
-              : 'border-[#2A333E] bg-[#171C24] text-[#E7E9E8] hover:border-[#64D98B]'
+              ? 'border-accent bg-accent-fill text-accent-fg'
+              : 'border-line bg-surface text-ink hover:border-accent'
           }`}
         >
           {showCoreCs ? 'Show Stack Map' : 'Core CS'}
@@ -254,17 +254,17 @@ export function StackMapSection() {
   );
 
   const visualColumn = showCoreCs ? (
-    <div className="rounded-[14px] border border-[#2A333E] bg-[#10151C] p-6">
-      <p className="font-mono-code text-xs font-semibold text-[#64D98B]">
+    <div className="rounded-[14px] border border-line bg-deep p-6">
+      <p className="font-mono-code text-xs font-semibold text-accent">
         // CORE CS FOUNDATIONS
       </p>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {coreFoundations.map((topic) => (
           <li
             key={topic}
-            className="font-mono-code flex items-center gap-2.5 rounded-[8px] border border-[#2A333E] bg-[#171C24] px-3.5 py-3 text-xs text-[#E7E9E8]"
+            className="font-mono-code flex items-center gap-2.5 rounded-[8px] border border-line bg-surface px-3.5 py-3 text-xs text-ink"
           >
-            <span className="h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#64D98B]" aria-hidden="true" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-[1px] bg-accent" aria-hidden="true" />
             <span>{topic}</span>
           </li>
         ))}
@@ -273,7 +273,7 @@ export function StackMapSection() {
   ) : (
     <div
       ref={containerRef}
-      className="relative rounded-[14px] border border-[#2A333E] bg-[#10151C] p-4 sm:p-5"
+      className="relative rounded-[14px] border border-line bg-deep p-4 sm:p-5"
     >
       {/* Active SVG Constellation Connections on md+ */}
       <svg
@@ -288,7 +288,7 @@ export function StackMapSection() {
               <path
                 d={d}
                 fill="none"
-                stroke={line.inProgress ? '#F1E8CF' : '#64D98B'}
+                stroke={line.inProgress ? 'var(--cream-contrast)' : 'var(--green-terminal)'}
                 strokeOpacity={0.75}
                 strokeWidth={1.7}
                 strokeDasharray={line.inProgress ? '5 4' : undefined}
@@ -298,7 +298,7 @@ export function StackMapSection() {
                 y={line.y2 - 2.5}
                 width="5"
                 height="5"
-                fill={line.inProgress ? '#F1E8CF' : '#64D98B'}
+                fill={line.inProgress ? 'var(--cream-contrast)' : 'var(--green-terminal)'}
               />
             </g>
           );
@@ -329,8 +329,8 @@ export function StackMapSection() {
                   isScreenMode ? 'min-h-[30px] py-1' : 'min-h-[44px] py-2'
                 } ${isInProgress ? 'border-dashed' : ''} ${
                   isActive
-                    ? 'border-[#64D98B] bg-[#64D98B]/14 text-[#64D98B] opacity-100'
-                    : 'border-[#2A333E] bg-[#171C24] text-[#E7E9E8] opacity-75 hover:border-[#369C68] hover:opacity-100'
+                    ? 'border-accent bg-canvas text-accent opacity-100'
+                    : 'border-line bg-surface text-ink opacity-85 hover:border-accent-dim hover:opacity-100'
                 }`}
               >
                 <span className="truncate">{proj.shortTitle}</span>
@@ -340,8 +340,8 @@ export function StackMapSection() {
                     isInProgress
                       ? 'border border-dashed border-current'
                       : isActive
-                        ? 'bg-[#64D98B]'
-                        : 'bg-[#369C68]'
+                        ? 'bg-accent'
+                        : 'bg-accent-dim'
                   }`}
                 />
               </button>
@@ -351,7 +351,7 @@ export function StackMapSection() {
 
         {/* Focused cluster skill chips */}
         <div className="flex flex-col justify-center">
-          <p className="font-mono-code mb-3 text-xs font-bold text-[#F1E8CF]">
+          <p className="font-mono-code mb-3 text-xs font-bold text-heading">
             {currentView.label}
           </p>
           <div className="flex flex-wrap gap-2">
@@ -375,17 +375,17 @@ export function StackMapSection() {
                   } ${isPlanned ? 'border border-dashed' : 'border'} ${
                     isActive
                       ? isPlanned
-                        ? 'border-[#F1E8CF] bg-[#F1E8CF]/14 text-[#F1E8CF] opacity-100'
-                        : 'border-[#64D98B] bg-[#64D98B]/18 text-[#64D98B] opacity-100'
+                        ? 'border-heading bg-canvas text-heading opacity-100'
+                        : 'border-accent bg-canvas text-accent opacity-100'
                       : isPlanned
-                        ? 'border-[#F1E8CF]/45 bg-[#171C24] text-[#929B9A] opacity-65 hover:border-[#F1E8CF] hover:opacity-100'
-                        : 'border-[#2A333E] bg-[#171C24] text-[#929B9A] opacity-65 hover:border-[#369C68] hover:text-[#E7E9E8] hover:opacity-100'
+                        ? 'border-heading/55 bg-surface text-muted opacity-80 hover:border-heading hover:text-heading hover:opacity-100'
+                        : 'border-line bg-surface text-muted opacity-80 hover:border-accent-dim hover:text-ink hover:opacity-100'
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     className={`h-1.5 w-1.5 rounded-[1px] ${
-                      isActive ? (isPlanned ? 'bg-[#F1E8CF]' : 'bg-[#64D98B]') : 'bg-[#2A333E]'
+                      isActive ? (isPlanned ? 'bg-heading' : 'bg-accent') : 'bg-line'
                     }`}
                   />
                   <span>{skill.name}</span>

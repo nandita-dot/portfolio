@@ -97,8 +97,8 @@ export function CustomCursor() {
           isView
             ? 'h-0 w-0 opacity-0'
             : isLink
-              ? 'h-1.5 w-1.5 bg-[#64D98B]'
-              : 'h-1.5 w-1.5 bg-[#E7E9E8]'
+              ? 'h-1.5 w-1.5 bg-accent'
+              : 'h-1.5 w-1.5 bg-ink'
         }`}
       />
 
@@ -107,10 +107,10 @@ export function CustomCursor() {
         ref={ringRef}
         className={`fixed left-0 top-0 flex items-center justify-center rounded-full border transition-[width,height,border-color,background-color,opacity] duration-150 ${
           isView
-            ? 'font-pixel h-9 w-16 rounded-[6px] border-[#64D98B] bg-[#171C24] text-[10px] text-[#64D98B] shadow-md'
+            ? 'font-pixel h-9 w-16 rounded-[6px] border-accent bg-surface text-[10px] text-accent shadow-md'
             : isLink
-              ? 'h-9 w-9 border-[#64D98B]/85 bg-[#64D98B]/10'
-              : 'h-5 w-5 border-[#369C68]/45 opacity-65'
+              ? 'h-9 w-9 border-accent/85 bg-accent/10'
+              : 'h-5 w-5 border-accent-dim/45 opacity-65'
         }`}
       >
         {isView ? <span>VIEW</span> : null}
