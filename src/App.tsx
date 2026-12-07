@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
@@ -6,6 +6,7 @@ import { CustomCursor } from './components/CustomCursor';
 import { Hero } from './components/Hero';
 import { JourneySection } from './components/JourneySection';
 import { Navbar } from './components/Navbar';
+import { PageTurnOverlay } from './components/PageTurnOverlay';
 import { PixelSkyScene } from './components/PixelSkyScene';
 import { ResearchSection } from './components/ResearchSection';
 import { RollingBallTrack } from './components/RollingBallTrack';
@@ -13,7 +14,11 @@ import { StackMapSection } from './components/StackMapSection';
 import { WorkSection } from './components/WorkSection';
 import { PointerProvider, usePointer } from './context/PointerContext';
 import type { PortfolioItem, ProjectCategory } from './data/types';
-import { PORTFOLIO_SECTION_IDS, useActiveSection } from './hooks/useActiveSection';
+import {
+  PORTFOLIO_SECTION_IDS,
+  useActiveSection,
+  type PortfolioSectionId,
+} from './hooks/useActiveSection';
 import { useScreenMode } from './hooks/useScreenMode';
 import { useTheme } from './hooks/useTheme';
 
@@ -31,6 +36,32 @@ function PortfolioShell() {
   const isScreenMode = useScreenMode();
   const { activeId, activeIndex, setActiveId } = useActiveSection();
   const { theme, setTheme } = useTheme();
+  const [pageTurn, setPageTurn] = useState<{
+    key: number;
+    direction: 'forward' | 'backward';
+  }>({ key: 0, direction: 'forward' });
+  const lastTurnAtRef = useRef(0);
+
+  const triggerPageTurn = (targetId: PortfolioSectionId) => {
+    const now = Date.now();
+    if (now - lastTurnAtRef.current < 250) return;
+    lastTurnAtRef.current = now;
+    const nextIdx = PORTFOLIO_SECTION_IDS.indexOf(targetId);
+    const direction = nextIdx !== -1 && nextIdx < activeIndex ? 'backward' : 'forward';
+    setPageTurn((prev) => ({ key: prev.key + 1, direction }));
+  };
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = window.location.hash.replace('#', '') as PortfolioSectionId;
+      if (PORTFOLIO_SECTION_IDS.includes(hash)) {
+        setActiveId(hash);
+        triggerPageTurn(hash);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [activeIndex, setActiveId]);
 
   useEffect(() => {
     if (!highlightedProjectId) return;
@@ -113,7 +144,9 @@ function PortfolioShell() {
             : Math.max(0, Math.min(sections.length - 1, currentIdx + step));
 
       e.preventDefault();
-      setActiveId(PORTFOLIO_SECTION_IDS[nextIdx]);
+      const targetId = PORTFOLIO_SECTION_IDS[nextIdx];
+      setActiveId(targetId);
+      triggerPageTurn(targetId);
       sections[nextIdx].scrollIntoView({
         behavior: prefersReducedMotion ? 'auto' : 'smooth',
         block: 'start',
@@ -122,12 +155,13 @@ function PortfolioShell() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isScreenMode, prefersReducedMotion, selectedProject, setActiveId]);
+  }, [activeIndex, isScreenMode, prefersReducedMotion, selectedProject, setActiveId]);
 
   const handleHeroNodeSelect = (item: PortfolioItem) => {
     setActiveCategory(item.category);
     setHighlightedProjectId(item.id);
     setActiveId('work');
+    triggerPageTurn('work');
 
     requestAnimationFrame(() => {
       const target = isScreenMode
@@ -159,9 +193,13 @@ function PortfolioShell() {
       <div className="spotlight-grid" aria-hidden="true" />
 
       <CustomCursor />
+      <PageTurnOverlay triggerKey={pageTurn.key} direction={pageTurn.direction} />
       <Navbar
         activeId={activeId}
-        onSelectSection={setActiveId}
+        onSelectSection={(id) => {
+          setActiveId(id);
+          triggerPageTurn(id);
+        }}
         theme={theme}
         onThemeChange={setTheme}
       />
