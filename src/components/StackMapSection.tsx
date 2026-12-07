@@ -182,7 +182,7 @@ export function StackMapSection() {
           Developer toolkit
         </h2>
         <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-muted xl:text-base">
-          Select a quest or technology node to trace implemented tools and planned LedgerFlow services across clusters.
+          Trace shipped tools and in-progress LedgerFlow services across each cluster.
         </p>
       </div>
 

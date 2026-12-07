@@ -59,7 +59,7 @@ export function ContactSection() {
           Let&apos;s connect.
         </h2>
         <p className="mt-3 max-w-[46ch] text-sm leading-relaxed text-muted xl:text-base">
-          Working on AI/ML, backend engineering, or distributed systems? Reach out directly by email or social channels.
+          Ready for backend, AI/ML, and edge-reliability problems. Reach out directly.
         </p>
       </div>
 

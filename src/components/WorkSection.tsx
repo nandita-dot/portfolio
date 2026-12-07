@@ -77,7 +77,7 @@ export function WorkSection({
           Projects &amp; prototypes
         </h2>
         <p className={`max-w-[44ch] text-sm leading-relaxed text-muted xl:text-base ${isShortHeight ? 'mt-1.5' : 'mt-3'}`}>
-          Inspect one quest at a time. Full notes open inside each detail sheet.
+          Offline classrooms, locked seats, and simulated faults tested across six builds.
         </p>
       </div>
 

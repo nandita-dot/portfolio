@@ -259,8 +259,8 @@ export function JourneySection() {
         </h2>
         <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-muted xl:text-base">
           {page === 0
-            ? 'Stages 01–06 cover university foundations, national hackathons, classroom deployment, and analytics.'
-            : 'Stages 07–12 cover submitted research, LedgerFlow build progress, coding benchmarks, leadership, and cloud prep.'}
+            ? 'Early edges: campus foundations, Top 10 hackathon teams, and classroom deployment.'
+            : 'Next edges: submitted manuscripts, LedgerFlow in progress, coding ranks, and cloud prep.'}
         </p>
       </div>
 

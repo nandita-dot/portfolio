@@ -203,12 +203,15 @@ export function ResearchSection({ onSelectProject }: ResearchSectionProps) {
         <h2 id="research-heading" className="text-section-title font-bold text-heading">
           Research &amp; experiments
         </h2>
+        <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-muted xl:text-base">
+          Where noise meets signal: testing temporal escalation and IoT sensor drift.
+        </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge status={item.status} />
         <span className="font-mono-code text-xs text-muted">
-          Notebook 0{safeIdx + 1} / 0{visibleResearch.length}
+          0{safeIdx + 1} / 0{visibleResearch.length}
         </span>
       </div>
 
@@ -220,12 +223,6 @@ export function ResearchSection({ onSelectProject }: ResearchSectionProps) {
         {isEscalation
           ? 'IEEE-style conference paper · Acharya Institute of Technology'
           : 'Book chapter · Advances in Sensors & IoT Vol. 6S3 (2026)'}
-      </p>
-
-      <p className={`max-w-[54ch] text-sm leading-relaxed text-ink/90 xl:text-base ${isShortHeight ? 'line-clamp-2' : ''}`}>
-        {isEscalation
-          ? 'Temporal volume, trend, and sentiment signals evaluated with chronological leakage controls and TreeSHAP.'
-          : item.summary}
       </p>
 
       <div className={`rounded-[12px] border border-line bg-surface/85 ${isShortHeight ? 'p-3' : 'p-4'}`}>

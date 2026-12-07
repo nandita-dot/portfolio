@@ -110,7 +110,7 @@ export function AboutSection() {
       </h2>
 
       <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-ink/90 xl:text-base">
-        CS undergraduate focused on backend consistency, explainable ML, and physical prototyping under real-world constraints.
+        BE CSE builder focused on reliable APIs, explainable ML, and edge hardware.
       </p>
 
       <ul className="mt-5 space-y-2.5 text-sm leading-relaxed text-muted xl:text-base">
