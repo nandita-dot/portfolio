@@ -6,7 +6,7 @@ import { CustomCursor } from './components/CustomCursor';
 import { Hero } from './components/Hero';
 import { JourneySection } from './components/JourneySection';
 import { Navbar } from './components/Navbar';
-import { PageTurnOverlay } from './components/PageTurnOverlay';
+import { PageTurnOverlay, type PageTurnState } from './components/PageTurnOverlay';
 import { PixelSkyScene } from './components/PixelSkyScene';
 import { ResearchSection } from './components/ResearchSection';
 import { RollingBallTrack } from './components/RollingBallTrack';
@@ -46,33 +46,81 @@ function PortfolioShell() {
   const { activeId, activeIndex, setActiveId } = useActiveSection();
   const { theme, setTheme } = useTheme();
   const { soundEnabled, toggleSound, playJumpTone } = useSoundToggle(prefersReducedMotion);
-  const [pageTurn, setPageTurn] = useState<{
-    key: number;
-    direction: 'forward' | 'backward';
-  }>({ key: 0, direction: 'forward' });
-  const lastTurnAtRef = useRef(0);
+  const [pageTurn, setPageTurn] = useState<PageTurnState | null>(null);
+  const turnKeyRef = useRef(0);
+  const pendingScrollTargetRef = useRef<HTMLElement | null>(null);
+  const activeIndexRef = useRef(activeIndex);
+  activeIndexRef.current = activeIndex;
 
-  const triggerPageTurn = (targetId: PortfolioSectionId) => {
-    const now = Date.now();
-    if (now - lastTurnAtRef.current < 250) return;
-    lastTurnAtRef.current = now;
+  const performSectionJump = (
+    targetId: PortfolioSectionId,
+    options?: { updateHash?: boolean; scrollEl?: HTMLElement | null },
+  ) => {
+    const { updateHash = true, scrollEl = null } = options ?? {};
+    const targetEl = scrollEl ?? document.getElementById(targetId);
+
+    setActiveId(targetId);
+    if (updateHash && window.location.hash !== `#${targetId}`) {
+      window.history.pushState(null, '', `#${targetId}`);
+    }
+
+    if (prefersReducedMotion) {
+      setPageTurn(null);
+      targetEl?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      return;
+    }
+
     const nextIdx = PORTFOLIO_SECTION_IDS.indexOf(targetId);
-    const direction = nextIdx !== -1 && nextIdx < activeIndex ? 'backward' : 'forward';
-    setPageTurn((prev) => ({ key: prev.key + 1, direction }));
+    const direction = nextIdx !== -1 && nextIdx < activeIndexRef.current ? 'backward' : 'forward';
+    turnKeyRef.current += 1;
+    pendingScrollTargetRef.current = targetEl;
+
+    if (import.meta.env.DEV) {
+      console.info('[PageFlip]', {
+        targetId,
+        direction,
+        flipKey: turnKeyRef.current,
+      });
+    }
+
+    setPageTurn({
+      key: turnKeyRef.current,
+      direction,
+      label: targetId.toUpperCase(),
+    });
     playJumpTone();
   };
+
+  useEffect(() => {
+    if (!pageTurn || prefersReducedMotion) return;
+
+    const alignTimer = window.setTimeout(() => {
+      pendingScrollTargetRef.current?.scrollIntoView({
+        behavior: 'instant',
+        block: 'start',
+      });
+    }, 150);
+
+    const endTimer = window.setTimeout(() => {
+      setPageTurn(null);
+    }, 710);
+
+    return () => {
+      window.clearTimeout(alignTimer);
+      window.clearTimeout(endTimer);
+    };
+  }, [pageTurn?.key, prefersReducedMotion]);
 
   useEffect(() => {
     const onHashChange = () => {
       const hash = window.location.hash.replace('#', '') as PortfolioSectionId;
       if (PORTFOLIO_SECTION_IDS.includes(hash)) {
-        setActiveId(hash);
-        triggerPageTurn(hash);
+        performSectionJump(hash, { updateHash: false });
       }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, [activeIndex, setActiveId]);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     if (!highlightedProjectId) return;
@@ -181,42 +229,25 @@ function PortfolioShell() {
 
       e.preventDefault();
       const targetId = PORTFOLIO_SECTION_IDS[nextIdx];
-      setActiveId(targetId);
-      triggerPageTurn(targetId);
-      sections[nextIdx].scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
+      performSectionJump(targetId, { scrollEl: sections[nextIdx] });
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeIndex, isScreenMode, paletteOpen, prefersReducedMotion, selectedProject, setActiveId]);
+  }, [isScreenMode, paletteOpen, prefersReducedMotion, selectedProject]);
 
   const jumpToSection = (id: PortfolioSectionId) => {
-    setActiveId(id);
-    triggerPageTurn(id);
-    window.history.replaceState(null, '', `#${id}`);
-    document.getElementById(id)?.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      block: 'start',
-    });
+    performSectionJump(id);
   };
 
   const handleHeroNodeSelect = (item: PortfolioItem) => {
     setActiveCategory(item.category);
     setHighlightedProjectId(item.id);
-    setActiveId('work');
-    triggerPageTurn('work');
-
     requestAnimationFrame(() => {
       const target = isScreenMode
         ? document.getElementById('work')
         : (document.getElementById(`project-card-${item.id}`) ?? document.getElementById('work'));
-      target?.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
+      performSectionJump('work', { scrollEl: target });
     });
   };
 
@@ -239,13 +270,10 @@ function PortfolioShell() {
       <div className="spotlight-grid" aria-hidden="true" />
 
       <CustomCursor />
-      <PageTurnOverlay triggerKey={pageTurn.key} direction={pageTurn.direction} />
+      <PageTurnOverlay turn={pageTurn} />
       <Navbar
         activeId={activeId}
-        onSelectSection={(id) => {
-          setActiveId(id);
-          triggerPageTurn(id);
-        }}
+        onSelectSection={(id) => performSectionJump(id)}
         theme={theme}
         onThemeChange={setTheme}
         soundEnabled={soundEnabled}

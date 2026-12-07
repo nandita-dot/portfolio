@@ -57,7 +57,10 @@ export function Navbar({
       <div className="mx-auto flex h-[calc(var(--nav-height)-1px)] max-w-6xl items-center justify-between gap-2 px-4 sm:px-8">
         <a
           href="#hero"
-          onClick={() => onSelectSection('hero')}
+          onClick={(e) => {
+            e.preventDefault();
+            onSelectSection('hero');
+          }}
           className="font-pixel inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-xs tracking-tight text-ink transition-colors hover:text-accent sm:gap-2 sm:text-sm"
         >
           <span className="text-accent" aria-hidden="true">
@@ -74,7 +77,10 @@ export function Navbar({
               <Magnetic key={item.id} strength={3.5} radius={60}>
                 <a
                   href={`#${item.id}`}
-                  onClick={() => onSelectSection(item.id)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectSection(item.id);
+                  }}
                   aria-current={isActive ? 'location' : undefined}
                   className={`font-mono-code inline-flex min-h-[44px] items-center rounded-[8px] px-3 text-xs font-medium transition-colors ${
                     isActive
@@ -172,7 +178,8 @@ export function Navbar({
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    onClick={() => {
+                    onClick={(e) => {
+                      e.preventDefault();
                       onSelectSection(item.id);
                       setMobileOpen(false);
                     }}
