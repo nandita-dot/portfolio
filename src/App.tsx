@@ -6,7 +6,6 @@ import { CustomCursor } from './components/CustomCursor';
 import { Hero } from './components/Hero';
 import { JourneySection } from './components/JourneySection';
 import { Navbar } from './components/Navbar';
-import { PageTurnOverlay, type PageTurnState } from './components/PageTurnOverlay';
 import { PixelSkyScene } from './components/PixelSkyScene';
 import { ResearchSection } from './components/ResearchSection';
 import { RollingBallTrack } from './components/RollingBallTrack';
@@ -46,12 +45,12 @@ function PortfolioShell() {
   const { activeId, activeIndex, setActiveId } = useActiveSection();
   const { theme, setTheme } = useTheme();
   const { soundEnabled, toggleSound, playJumpTone } = useSoundToggle(prefersReducedMotion);
-  const [pageTurn, setPageTurn] = useState<PageTurnState | null>(null);
   const [arrivalReplaySignal, setArrivalReplaySignal] = useState(0);
-  const turnKeyRef = useRef(0);
-  const pendingScrollTargetRef = useRef<HTMLElement | null>(null);
-  const activeIndexRef = useRef(activeIndex);
-  activeIndexRef.current = activeIndex;
+  const activeIdRef = useRef(activeId);
+  activeIdRef.current = activeId;
+
+  // Placeholder extension hook for an upcoming section transition (no visual behavior attached yet)
+  const onSectionJump = (_from: PortfolioSectionId, _to: PortfolioSectionId) => {};
 
   const performSectionJump = (
     targetId: PortfolioSectionId,
@@ -59,58 +58,22 @@ function PortfolioShell() {
   ) => {
     const { updateHash = true, scrollEl = null } = options ?? {};
     const targetEl = scrollEl ?? document.getElementById(targetId);
+    const fromId = activeIdRef.current;
 
+    onSectionJump(fromId, targetId);
     setActiveId(targetId);
     if (updateHash && window.location.hash !== `#${targetId}`) {
       window.history.pushState(null, '', `#${targetId}`);
     }
 
-    if (prefersReducedMotion) {
-      setPageTurn(null);
-      targetEl?.scrollIntoView({ behavior: 'auto', block: 'start' });
-      return;
-    }
-
-    const nextIdx = PORTFOLIO_SECTION_IDS.indexOf(targetId);
-    const direction = nextIdx !== -1 && nextIdx < activeIndexRef.current ? 'backward' : 'forward';
-    turnKeyRef.current += 1;
-    pendingScrollTargetRef.current = targetEl;
-
-    if (import.meta.env.DEV) {
-      console.info('[PageFlip]', {
-        targetId,
-        direction,
-        flipKey: turnKeyRef.current,
-      });
-    }
-
-    setPageTurn({
-      key: turnKeyRef.current,
-      direction,
-      label: targetId.toUpperCase(),
+    targetEl?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'instant',
+      block: 'start',
     });
-    playJumpTone();
+    if (!prefersReducedMotion) {
+      playJumpTone();
+    }
   };
-
-  useEffect(() => {
-    if (!pageTurn || prefersReducedMotion) return;
-
-    const alignTimer = window.setTimeout(() => {
-      pendingScrollTargetRef.current?.scrollIntoView({
-        behavior: 'instant',
-        block: 'start',
-      });
-    }, 150);
-
-    const endTimer = window.setTimeout(() => {
-      setPageTurn(null);
-    }, 710);
-
-    return () => {
-      window.clearTimeout(alignTimer);
-      window.clearTimeout(endTimer);
-    };
-  }, [pageTurn?.key, prefersReducedMotion]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -278,7 +241,6 @@ function PortfolioShell() {
       <div className="spotlight-grid" aria-hidden="true" />
 
       <CustomCursor />
-      <PageTurnOverlay turn={pageTurn} />
       <Navbar
         activeId={activeId}
         onSelectSection={(id) => performSectionJump(id)}
