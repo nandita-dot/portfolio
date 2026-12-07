@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, Sunset, X } from 'lucide-react';
+import { Menu, Moon, Sun, Sunset, Volume2, VolumeX, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { profile } from '../data/profile';
 import type { PortfolioSectionId } from '../hooks/useActiveSection';
@@ -29,9 +29,18 @@ interface NavbarProps {
   onSelectSection: (id: PortfolioSectionId) => void;
   theme: PortfolioTheme;
   onThemeChange: (theme: PortfolioTheme) => void;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
 }
 
-export function Navbar({ activeId, onSelectSection, theme, onThemeChange }: NavbarProps) {
+export function Navbar({
+  activeId,
+  onSelectSection,
+  theme,
+  onThemeChange,
+  soundEnabled,
+  onToggleSound,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -110,6 +119,27 @@ export function Navbar({ activeId, onSelectSection, theme, onThemeChange }: Navb
             })}
           </div>
 
+          {/* Optional SOUND toggle (OFF default, sm+ bar + inside mobile drawer) */}
+          <button
+            type="button"
+            onClick={onToggleSound}
+            aria-pressed={soundEnabled}
+            aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
+            title={soundEnabled ? 'Sound ON' : 'Sound OFF'}
+            className={`font-mono-code hidden min-h-[44px] items-center gap-1.5 rounded-[8px] border px-2.5 text-[11px] font-medium transition-colors sm:inline-flex lg:min-h-[34px] ${
+              soundEnabled
+                ? 'border-accent/65 bg-surface text-accent'
+                : 'border-line bg-surface text-muted hover:text-ink'
+            }`}
+          >
+            {soundEnabled ? (
+              <Volume2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            )}
+            <span className="hidden xl:inline">{soundEnabled ? 'SOUND ON' : 'SOUND'}</span>
+          </button>
+
           {/* Mobile menu toggle */}
           <button
             type="button"
@@ -158,6 +188,21 @@ export function Navbar({ activeId, onSelectSection, theme, onThemeChange }: Navb
                 </li>
               );
             })}
+            <li className="mt-1 border-t border-line pt-2 sm:hidden">
+              <button
+                type="button"
+                onClick={onToggleSound}
+                aria-pressed={soundEnabled}
+                className={`font-mono-code flex min-h-[44px] w-full items-center justify-between rounded-[8px] border px-3 text-sm font-medium transition-colors ${
+                  soundEnabled
+                    ? 'border-accent/60 bg-surface text-accent'
+                    : 'border-line bg-surface text-muted'
+                }`}
+              >
+                <span>&gt; SOUND</span>
+                <span>{soundEnabled ? 'ON' : 'OFF'}</span>
+              </button>
+            </li>
           </ul>
         </nav>
       )}

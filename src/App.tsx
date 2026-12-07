@@ -20,6 +20,7 @@ import {
   type PortfolioSectionId,
 } from './hooks/useActiveSection';
 import { useScreenMode } from './hooks/useScreenMode';
+import { useSoundToggle } from './hooks/useSoundToggle';
 import { useTheme } from './hooks/useTheme';
 
 const ProjectDetailModal = lazy(() =>
@@ -44,6 +45,7 @@ function PortfolioShell() {
   const isScreenMode = useScreenMode();
   const { activeId, activeIndex, setActiveId } = useActiveSection();
   const { theme, setTheme } = useTheme();
+  const { soundEnabled, toggleSound, playJumpTone } = useSoundToggle(prefersReducedMotion);
   const [pageTurn, setPageTurn] = useState<{
     key: number;
     direction: 'forward' | 'backward';
@@ -57,6 +59,7 @@ function PortfolioShell() {
     const nextIdx = PORTFOLIO_SECTION_IDS.indexOf(targetId);
     const direction = nextIdx !== -1 && nextIdx < activeIndex ? 'backward' : 'forward';
     setPageTurn((prev) => ({ key: prev.key + 1, direction }));
+    playJumpTone();
   };
 
   useEffect(() => {
@@ -245,6 +248,8 @@ function PortfolioShell() {
         }}
         theme={theme}
         onThemeChange={setTheme}
+        soundEnabled={soundEnabled}
+        onToggleSound={toggleSound}
       />
 
       <main id="main-content" tabIndex={-1} className="outline-none">
