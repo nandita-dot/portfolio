@@ -6,8 +6,96 @@ interface RollingBallTrackProps {
   activeIndex: number;
 }
 
-const BALL_SIZE = 14;
+const SPRITE_SIZE = 24;
 const ROLL_DURATION_MS = 620;
+
+const POSES = [
+  'typing',
+  'trophy',
+  'blocks',
+  'paper',
+  'wires',
+  'walking',
+  'waving',
+] as const;
+
+type CompanionPose = (typeof POSES)[number];
+
+function PixelCompanionSprite({ pose }: { pose: CompanionPose }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      shapeRendering="crispEdges"
+      className="h-6 w-6 drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)]"
+      aria-hidden="true"
+    >
+      {/* Hair + green pixel pin */}
+      <rect x="7" y="2" width="10" height="8" fill="#181D24" />
+      <rect x="6" y="5" width="3" height="6" fill="#181D24" />
+      <rect x="9" y="3" width="2" height="2" fill="var(--green-terminal)" />
+      {/* Face */}
+      <rect x="9" y="5" width="7" height="5" fill="#E6B89C" />
+      <rect x="14" y="6" width="1.5" height="1.5" fill="#10151C" />
+      {/* Hoodie */}
+      <rect x="8" y="10" width="8" height="8" fill="var(--green-secondary)" />
+      <rect x="13" y="10" width="2" height="8" fill="var(--green-terminal)" />
+      {/* Legs */}
+      <rect x="8" y="18" width="3" height="4" fill="#202832" />
+      <rect x="13" y="18" width="3" height="4" fill="#202832" />
+      <rect x="8" y="22" width="4" height="2" fill="var(--cream-contrast)" />
+      <rect x="13" y="22" width="4" height="2" fill="var(--cream-contrast)" />
+
+      {/* Section-specific handheld/prop pose */}
+      {pose === 'typing' && (
+        <>
+          <rect x="16" y="13" width="6" height="4" fill="#202832" />
+          <rect x="17" y="14" width="4" height="2" fill="var(--green-terminal)" />
+        </>
+      )}
+      {pose === 'trophy' && (
+        <>
+          <rect x="17" y="9" width="5" height="4" fill="#F1C453" />
+          <rect x="19" y="13" width="1.5" height="2" fill="#D9A441" />
+          <rect x="18" y="15" width="3" height="1.5" fill="var(--cream-contrast)" />
+        </>
+      )}
+      {pose === 'blocks' && (
+        <>
+          <rect x="17" y="12" width="3" height="3" fill="var(--green-terminal)" />
+          <rect x="20" y="13" width="3" height="3" fill="var(--cream-contrast)" />
+          <rect x="18" y="9" width="3" height="3" fill="var(--green-secondary)" />
+        </>
+      )}
+      {pose === 'paper' && (
+        <>
+          <rect x="16" y="10" width="6" height="7" fill="var(--cream-contrast)" />
+          <rect x="17" y="12" width="4" height="1" fill="var(--bg-charcoal)" />
+          <rect x="17" y="14" width="3" height="1" fill="var(--green-secondary)" />
+        </>
+      )}
+      {pose === 'wires' && (
+        <>
+          <rect x="16" y="13" width="4" height="1.5" fill="var(--green-terminal)" />
+          <rect x="20" y="11" width="3" height="2" fill="var(--cream-contrast)" />
+          <rect x="18" y="15" width="5" height="1.5" fill="var(--green-secondary)" />
+        </>
+      )}
+      {pose === 'walking' && (
+        <>
+          {/* Backpack satchel + lifted stride */}
+          <rect x="5" y="11" width="3" height="6" fill="var(--cream-contrast)" />
+          <rect x="16" y="12" width="3" height="2" fill="#E6B89C" />
+        </>
+      )}
+      {pose === 'waving' && (
+        <>
+          <rect x="16" y="6" width="3" height="5" fill="var(--green-secondary)" />
+          <rect x="17" y="4" width="3" height="3" fill="#E6B89C" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
   const isScreenMode = useScreenMode();
@@ -16,9 +104,8 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const prevIdxRef = useRef(activeIndex);
   const [trackWidth, setTrackWidth] = useState(0);
-  const [cumulativeTurns, setCumulativeTurns] = useState(0);
+  const [facingRight, setFacingRight] = useState(true);
   const [isMoving, setIsMoving] = useState(false);
-  const [isSquashing, setIsSquashing] = useState(false);
 
   // Measure horizontal track length on mount/resize without layout work during motion
   useLayoutEffect(() => {
@@ -36,8 +123,10 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
   }, [isScreenMode]);
 
   const isRightEnd = activeIndex % 2 === 1;
-  const maxTravel = Math.max(0, trackWidth - BALL_SIZE);
+  const maxTravel = Math.max(0, trackWidth - SPRITE_SIZE);
   const targetX = isRightEnd ? maxTravel : 0;
+  const poseIdx = Math.max(0, Math.min(POSES.length - 1, activeIndex));
+  const pose = POSES[poseIdx] ?? 'typing';
 
   useEffect(() => {
     if (prevIdxRef.current === activeIndex) return;
@@ -47,33 +136,23 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
 
     if (prefersReducedMotion || wasRight === nowRight) return;
 
-    const circumference = Math.PI * BALL_SIZE;
-    const rotations = Math.max(2, Math.round(maxTravel / circumference));
-    setCumulativeTurns((prev) => prev + (nowRight ? rotations : -rotations));
+    setFacingRight(nowRight);
     setIsMoving(true);
-    setIsSquashing(false);
 
     const settleTimer = window.setTimeout(() => {
       setIsMoving(false);
-      setIsSquashing(true);
     }, ROLL_DURATION_MS);
-
-    const unsquashTimer = window.setTimeout(() => {
-      setIsSquashing(false);
-    }, ROLL_DURATION_MS + 140);
 
     return () => {
       window.clearTimeout(settleTimer);
-      window.clearTimeout(unsquashTimer);
     };
-  }, [activeIndex, maxTravel, prefersReducedMotion]);
+  }, [activeIndex, prefersReducedMotion]);
 
   if (!isScreenMode) {
     return null;
   }
 
-  const rotationDeg = prefersReducedMotion ? 0 : cumulativeTurns * 360;
-  const rollTransition = prefersReducedMotion
+  const moveTransition = prefersReducedMotion
     ? 'none'
     : `transform ${ROLL_DURATION_MS}ms cubic-bezier(0.42, 0, 0.22, 1)`;
 
@@ -81,21 +160,21 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-x-0 z-30 flex justify-center px-5 sm:px-8"
-      style={{ bottom: 'calc(max(0.85rem, env(safe-area-inset-bottom)) - 5px)' }}
+      style={{ bottom: 'calc(max(0.85rem, env(safe-area-inset-bottom)) - 2px)' }}
     >
-      <div ref={trackRef} className="relative h-[14px] w-full max-w-6xl">
-        {/* Subtle pixel trail squares lagging behind the rolling ball */}
+      <div ref={trackRef} className="relative h-[24px] w-full max-w-6xl">
+        {/* Subtle pixel trail dots lagging during travel */}
         {!prefersReducedMotion &&
           [0, 1, 2, 3].map((step) => {
             const lagMs = 70 * (step + 1);
             const trailScale = 1 - step * 0.16;
             const trailX = isRightEnd
               ? Math.max(0, targetX - (step + 1) * 14)
-              : Math.min(maxTravel, targetX + BALL_SIZE + step * 14);
+              : Math.min(maxTravel, targetX + SPRITE_SIZE + step * 14);
             return (
               <span
                 key={step}
-                className="absolute top-[4px] h-[5px] w-[5px] rounded-[1px] bg-accent"
+                className="absolute bottom-[3px] h-[5px] w-[5px] rounded-[1px] bg-accent"
                 style={{
                   transform: `translate3d(${trailX}px, 0, 0) scale(${trailScale})`,
                   opacity: isMoving ? 0.55 - step * 0.12 : 0,
@@ -105,30 +184,26 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
             );
           })}
 
-        {/* Main pixel-style rolling ball centered on the bottom divider line */}
+        {/* Scroll-following pixel Nandita companion */}
         <div
           data-rolling-ball
+          data-companion-pose={pose}
           data-end={isRightEnd ? 'right' : 'left'}
           className="absolute top-0"
           style={{
-            width: `${BALL_SIZE}px`,
-            height: `${BALL_SIZE}px`,
+            width: `${SPRITE_SIZE}px`,
+            height: `${SPRITE_SIZE}px`,
             transform: `translate3d(${targetX}px, 0, 0)`,
-            transition: rollTransition,
+            transition: moveTransition,
           }}
         >
           <div
-            className="flex h-full w-full items-center justify-center rounded-[4px] border border-heading/75 bg-accent shadow-[0_0_8px_var(--spotlight-core)]"
+            className={isMoving && !prefersReducedMotion ? 'animate-sprite-bob' : undefined}
             style={{
-              transform: `rotate(${rotationDeg}deg) scale(${
-                isSquashing ? '1.22, 0.78' : '1, 1'
-              })`,
-              transition: prefersReducedMotion
-                ? 'none'
-                : `transform ${isSquashing ? '120ms ease-out' : `${ROLL_DURATION_MS}ms cubic-bezier(0.42, 0, 0.22, 1)`}`,
+              transform: `scaleX(${isRightEnd && !isMoving ? -1 : facingRight ? 1 : -1})`,
             }}
           >
-            <span className="h-[4px] w-[4px] -translate-x-[2px] -translate-y-[2px] rounded-[1px] bg-heading" />
+            <PixelCompanionSprite pose={pose} />
           </div>
         </div>
       </div>
