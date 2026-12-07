@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { usePointer } from '../context/PointerContext';
+import { profile } from '../data/profile';
 import type { PortfolioTheme } from '../hooks/useTheme';
 import { PixelSkyScene } from './PixelSkyScene';
+
+const ARRIVAL_STORAGE_KEY = 'nn-arrival-played';
 
 const TERMINAL_COMMITS = [
   'vaayana: local-first classroom SQLite sync',
@@ -11,9 +14,67 @@ const TERMINAL_COMMITS = [
   'ledgerflow: SHA-256 ledger [target 2027-02]',
 ];
 
-export function WorkstationIllustration({ theme = 'night' }: { theme?: PortfolioTheme }) {
+function hasPlayedArrival(): boolean {
+  try {
+    return window.sessionStorage.getItem(ARRIVAL_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markArrivalPlayed() {
+  try {
+    window.sessionStorage.setItem(ARRIVAL_STORAGE_KEY, '1');
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
+export function WorkstationIllustration({
+  theme = 'night',
+  isScreenMode = false,
+}: {
+  theme?: PortfolioTheme;
+  isScreenMode?: boolean;
+}) {
   const { prefersReducedMotion } = usePointer();
   const [activeLineIdx, setActiveLineIdx] = useState(0);
+  const [arrivalStage, setArrivalStage] = useState<number>(() => {
+    if (typeof window === 'undefined') return 4;
+    if (!isScreenMode || prefersReducedMotion || hasPlayedArrival()) return 4;
+    return 0;
+  });
+
+  useEffect(() => {
+    if (prefersReducedMotion || !isScreenMode) {
+      setArrivalStage(4);
+      return;
+    }
+    if (hasPlayedArrival()) {
+      setArrivalStage(4);
+      return;
+    }
+
+    const t1 = window.setTimeout(() => setArrivalStage((s) => Math.max(s, 1)), 400);
+    const t2 = window.setTimeout(() => setArrivalStage((s) => Math.max(s, 2)), 1000);
+    const t3 = window.setTimeout(() => setArrivalStage((s) => Math.max(s, 3)), 1900);
+    const t4 = window.setTimeout(() => {
+      setArrivalStage(4);
+      markArrivalPlayed();
+    }, 2500);
+
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+      window.clearTimeout(t4);
+    };
+  }, [isScreenMode, prefersReducedMotion]);
+
+  const handleSkipArrival = () => {
+    setArrivalStage(4);
+    markArrivalPlayed();
+  };
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -30,6 +91,12 @@ export function WorkstationIllustration({ theme = 'night' }: { theme?: Portfolio
         ? 'warm sunset horizon'
         : 'night sky moon and stars';
 
+  const deskVisible = arrivalStage >= 1;
+  const spriteVisible = arrivalStage >= 2;
+  const spriteWalking = arrivalStage === 2 && !prefersReducedMotion;
+  const annotationVisible = arrivalStage >= 3;
+  const isBooting = arrivalStage < 4;
+
   return (
     <div className="overflow-hidden rounded-[14px] border border-line bg-deep shadow-2xl">
       {/* Retro Window Chrome */}
@@ -39,22 +106,34 @@ export function WorkstationIllustration({ theme = 'night' }: { theme?: Portfolio
           <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-accent-dim" />
           <span className="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-heading" />
           <span className="font-pixel ml-1 truncate text-[9px] text-ink sm:ml-2 sm:text-[10px]">
-            WORKSTATION // NANDITA-NAIR
+            {isBooting ? '> NANDITA-NAIR // booting...' : 'WORKSTATION // NANDITA-NAIR'}
           </span>
         </div>
-        <span className="font-mono-code shrink-0 whitespace-nowrap text-[10px] text-accent sm:text-[11px]">
-          status: building
-        </span>
+        <div className="flex items-center gap-2">
+          {isBooting && (
+            <button
+              type="button"
+              onClick={handleSkipArrival}
+              className="font-mono-code rounded-[4px] border border-accent/60 bg-canvas px-2 py-0.5 text-[10px] font-semibold text-accent transition-colors hover:bg-accent-fill hover:text-accent-fg"
+            >
+              Skip intro
+            </button>
+          )}
+          <span className="font-mono-code shrink-0 whitespace-nowrap text-[10px] text-accent sm:text-[11px]">
+            {isBooting ? 'status: booting' : 'status: building'}
+          </span>
+        </div>
       </div>
 
       {/* Custom Pixel-Art Developer Workstation Scene */}
       <div className="relative bg-charcoal p-3 sm:p-4">
         <svg
+          data-workstation-svg
           viewBox="0 0 640 370"
           shapeRendering="crispEdges"
           className="h-auto w-full"
           role="img"
-          aria-label={`Pixel-art developer workstation showing a window with ${skyLabel}, bookshelf, clock, potted plant, hackathon trophy, sleeping cat, and glowing green terminal monitor`}
+          aria-label={`Pixel-art developer workstation showing a window with ${skyLabel}, bookshelf, clock, potted plant, hackathon trophy, sleeping cat, seated developer sprite, and glowing green terminal monitor`}
         >
           {/* Room Wall & Subtle Pixel Floor */}
           <rect x="0" y="0" width="640" height="270" fill="var(--bg-blueprint)" />
@@ -71,6 +150,15 @@ export function WorkstationIllustration({ theme = 'night' }: { theme?: Portfolio
           {/* Window mullions */}
           <rect x="90" y="40" width="4" height="136" fill="var(--bg-elevated)" />
           <rect x="34" y="106" width="116" height="4" fill="var(--bg-elevated)" />
+
+          {/* Desk, monitor, shelf, trophy & cat piece-by-piece group */}
+          <g
+            style={{
+              opacity: deskVisible ? 1 : 0,
+              transform: deskVisible ? 'translateY(0)' : 'translateY(6px)',
+              transition: prefersReducedMotion ? 'none' : 'opacity 280ms ease, transform 280ms ease',
+            }}
+          >
 
           {/* Wall Clock */}
           <rect x="556" y="34" width="44" height="44" fill="var(--border-line)" />
@@ -211,12 +299,95 @@ export function WorkstationIllustration({ theme = 'night' }: { theme?: Portfolio
           >
             z z
           </text>
+          </g>
+
+          {/* Desk Chair on Left of Workstation */}
+          <g
+            style={{
+              opacity: deskVisible ? 1 : 0,
+              transition: prefersReducedMotion ? 'none' : 'opacity 280ms ease',
+            }}
+          >
+            <rect x="66" y="232" width="10" height="58" fill="#202832" />
+            <rect x="76" y="280" width="48" height="10" fill="#2A333E" />
+            <rect x="94" y="290" width="8" height="42" fill="#202832" />
+            <rect x="74" y="332" width="48" height="6" fill="#2A333E" />
+            <rect x="74" y="338" width="8" height="8" fill="#10151C" />
+            <rect x="114" y="338" width="8" height="8" fill="#10151C" />
+          </g>
+
+          {/* Pixel Nandita Sprite walking in & sitting at desk */}
+          <g
+            style={{
+              opacity: spriteVisible ? 1 : 0,
+              transform: spriteVisible ? 'translateX(0px)' : 'translateX(-58px)',
+              transition: prefersReducedMotion
+                ? 'none'
+                : 'transform 820ms steps(8, end), opacity 220ms ease',
+            }}
+          >
+            <g className={spriteWalking ? 'animate-sprite-bob' : undefined}>
+              {/* Hair & clip */}
+              <rect x="80" y="196" width="32" height="32" fill="#181D24" />
+              <rect x="78" y="212" width="10" height="22" fill="#181D24" />
+              <rect x="84" y="200" width="6" height="4" fill="#64D98B" />
+              {/* Face */}
+              <rect x="92" y="204" width="22" height="20" fill="#E6B89C" />
+              <rect x="108" y="210" width="4" height="4" fill="#10151C" />
+              {/* Green hoodie torso */}
+              <rect x="84" y="226" width="32" height="44" fill="#369C68" />
+              <rect x="106" y="226" width="6" height="44" fill="#64D98B" />
+              {/* Arm reaching toward keyboard on desk */}
+              <rect x="112" y="242" width="26" height="10" fill="#369C68" />
+              <rect x="136" y="244" width="8" height="8" fill="#E6B89C" />
+              {/* Seated legs & shoes */}
+              <rect x="88" y="270" width="36" height="14" fill="#202832" />
+              <rect x="114" y="284" width="12" height="42" fill="#202832" />
+              <rect x="114" y="326" width="18" height="8" fill="#F1E8CF" />
+            </g>
+          </g>
         </svg>
 
-        {/* Caption echoing her GitHub profile note (truthfully grounded) */}
-        <p className="font-mono-code mt-2.5 border-t border-line/80 pt-2.5 text-[11px] leading-relaxed text-muted">
-          The monitor cycles real builds, the shelf holds books for the languages I write, and the trophy marks Top 10 at IBM National Hackathon 2026.
-        </p>
+        {/* Handwritten-style callout pointing at pixel Nandita sprite + caption */}
+        <div
+          className="mt-2.5 flex flex-col gap-1.5 border-t border-line/80 pt-2.5 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div
+            className="flex items-center gap-2 text-heading"
+            style={{
+              opacity: annotationVisible ? 1 : 0,
+              transition: prefersReducedMotion ? 'none' : 'opacity 320ms ease',
+            }}
+          >
+            <svg
+              viewBox="0 0 28 18"
+              className="h-4 w-7 shrink-0 text-accent"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M26 14 C16 14, 9 10, 6 3"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+              <path
+                d="M2 7 L6 2 L11 6"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span className="font-mono-code text-xs italic text-heading">
+              {profile.annotation}
+            </span>
+          </div>
+
+          <p className="font-mono-code text-[11px] leading-relaxed text-muted sm:text-right">
+            Monitor cycles real builds; trophy marks IBM National Hackathon Top 10.
+          </p>
+        </div>
       </div>
     </div>
   );

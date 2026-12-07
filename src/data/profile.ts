@@ -11,6 +11,7 @@ export const profile = {
   heroHeadline:
     'Building scalable systems and exploring how software works in real-world environments.',
   heroSubline: 'Currently building LedgerFlow, a payments and reconciliation platform.',
+  annotation: "That's me, building software at the edges.",
   email: 'nanditanair1805@gmail.com',
   resumeFileName: 'Nandita-Nair-Resume.pdf',
   links: [

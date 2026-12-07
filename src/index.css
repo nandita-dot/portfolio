@@ -311,9 +311,23 @@ html {
     display: none;
   }
   .animate-terminal-blink,
-  .animate-cloud-drift {
+  .animate-cloud-drift,
+  .animate-sprite-bob {
     animation: none;
   }
+}
+
+@keyframes spriteWalkBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-sprite-bob {
+  animation: spriteWalkBob 0.28s steps(2, end) infinite;
 }
 
 /* Theme-aware scrollbar */

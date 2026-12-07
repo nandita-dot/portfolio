@@ -23,7 +23,7 @@ export function Hero({ theme, onSelectProject }: HeroProps) {
   const currentAxesRef = useRef({ wght: 700 });
   const { isFinePointer, prefersReducedMotion, subscribeFrame } = usePointer();
   const isScreenMode = useScreenMode();
-  const [heroMode, setHeroMode] = useState<'workstation' | 'graph'>('graph');
+  const [heroMode, setHeroMode] = useState<'workstation' | 'graph'>('workstation');
 
   useEffect(() => {
     if (!isFinePointer || prefersReducedMotion) return;
@@ -250,11 +250,11 @@ export function Hero({ theme, onSelectProject }: HeroProps) {
         <div
           className={
             isScreenMode
-              ? '[&_svg]:mx-auto [&_svg]:max-h-[clamp(200px,40dvh,350px)] [&_svg]:w-auto'
+              ? '[&_[data-workstation-svg]]:mx-auto [&_[data-workstation-svg]]:max-h-[clamp(185px,36dvh,335px)] [&_[data-workstation-svg]]:w-auto'
               : undefined
           }
         >
-          <WorkstationIllustration theme={theme} />
+          <WorkstationIllustration theme={theme} isScreenMode={isScreenMode} />
         </div>
       )}
     </motion.div>
