@@ -23,33 +23,33 @@ const statusConfig: Record<
 > = {
   'Deployed in a classroom': {
     Icon: GraduationCap,
-    toneClass: 'border-[#64D98B]/60 bg-[#64D98B]/12 text-[#64D98B]',
-    iconColor: 'text-[#64D98B]',
+    toneClass: 'border-accent/65 bg-canvas text-accent',
+    iconColor: 'text-accent',
   },
   'Completed prototype': {
     Icon: Wrench,
-    toneClass: 'border-[#369C68]/60 bg-[#202832] text-[#E7E9E8]',
-    iconColor: 'text-[#64D98B]',
+    toneClass: 'border-accent-dim/65 bg-elevated text-ink',
+    iconColor: 'text-accent',
   },
   Implemented: {
     Icon: CheckCircle2,
-    toneClass: 'border-[#2A333E] bg-[#202832] text-[#E7E9E8]',
-    iconColor: 'text-[#64D98B]',
+    toneClass: 'border-line bg-elevated text-ink',
+    iconColor: 'text-accent',
   },
   'Submitted, awaiting decision': {
     Icon: Clock,
-    toneClass: 'border-dashed border-[#F1E8CF]/55 bg-[#171C24] text-[#F1E8CF]',
-    iconColor: 'text-[#F1E8CF]',
+    toneClass: 'border-dashed border-heading/55 bg-surface text-heading',
+    iconColor: 'text-heading',
   },
   'In progress': {
     Icon: Compass,
-    toneClass: 'border-dashed border-[#F1E8CF]/65 bg-[#F1E8CF]/10 text-[#F1E8CF]',
-    iconColor: 'text-[#F1E8CF]',
+    toneClass: 'border-dashed border-heading/65 bg-canvas text-heading',
+    iconColor: 'text-heading',
   },
   'Hackathon project': {
     Icon: Award,
-    toneClass: 'border-[#F1E8CF]/50 bg-[#202832] text-[#F1E8CF]',
-    iconColor: 'text-[#F1E8CF]',
+    toneClass: 'border-heading/50 bg-elevated text-heading',
+    iconColor: 'text-heading',
   },
 };
 

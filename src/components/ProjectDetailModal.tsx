@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { usePointer } from '../context/PointerContext';
 import type { PortfolioItem } from '../data/types';
 import { ArchitectureStrip } from './ArchitectureStrip';
+import { ProjectInteractiveWalkthrough } from './ProjectInteractiveWalkthrough';
 import { StatusBadge } from './StatusBadge';
 
 interface ProjectDetailModalProps {
@@ -81,7 +82,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
         >
           <div
             onClick={onClose}
-            className="fixed inset-0 bg-[#0D1015]/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-charcoal/80 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -94,18 +95,18 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 ? { opacity: 0 }
                 : { opacity: 0, scale: 0.98, transition: { duration: 0.14 } }
             }
-            className="relative z-10 max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-[16px] border border-[#2A333E] bg-[#171C24] p-5 shadow-2xl sm:p-8"
+            className="relative z-10 max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-[16px] border border-line bg-surface p-5 shadow-2xl sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-wrap items-center gap-2.5">
                 <StatusBadge status={project.status} />
                 {project.timeframe && (
-                  <span className="font-mono-code text-xs text-[#929B9A]">
+                  <span className="font-mono-code text-xs text-muted">
                     {project.timeframe}
                   </span>
                 )}
                 {project.targetRelease && (
-                  <span className="font-mono-code text-xs font-medium text-[#F1E8CF]">
+                  <span className="font-mono-code text-xs font-medium text-heading">
                     {project.targetRelease}
                   </span>
                 )}
@@ -116,7 +117,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 type="button"
                 onClick={onClose}
                 aria-label="Close project detail"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-[#2A333E] bg-[#0D1015] text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-line bg-charcoal text-ink transition-colors hover:border-accent hover:text-accent"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -124,27 +125,27 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
             <h3
               id="detail-modal-title"
-              className="mt-4 text-2xl font-bold leading-tight text-[#F1E8CF] sm:text-3xl"
+              className="mt-4 text-2xl font-bold leading-tight text-heading sm:text-3xl"
             >
               {project.title}
             </h3>
 
-            <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[#E7E9E8]/90">
+            <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-ink/90">
               {project.summary}
             </p>
 
             <div className="mt-6 space-y-6">
               <div>
-                <h4 className="font-mono-code text-xs font-semibold text-[#64D98B]">
+                <h4 className="font-mono-code text-xs font-semibold text-accent">
                   // PROBLEM
                 </h4>
-                <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-[#E7E9E8]/90 sm:text-base">
+                <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-ink/90 sm:text-base">
                   {project.problem}
                 </p>
               </div>
 
               <div>
-                <h4 className="font-mono-code text-xs font-semibold text-[#64D98B]">
+                <h4 className="font-mono-code text-xs font-semibold text-accent">
                   {project.status === 'In progress'
                     ? '// DESIGNED_TO_DO'
                     : '// WHAT_I_BUILT'}
@@ -153,11 +154,11 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                   {project.built.map((point, idx) => (
                     <li
                       key={idx}
-                      className="flex max-w-[65ch] items-start gap-2.5 text-sm leading-relaxed text-[#E7E9E8]/90 sm:text-base"
+                      className="flex max-w-[65ch] items-start gap-2.5 text-sm leading-relaxed text-ink/90 sm:text-base"
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-[#64D98B]"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-accent"
                       />
                       <span>{point}</span>
                     </li>
@@ -167,15 +168,17 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
               {project.architecture && <ArchitectureStrip diagram={project.architecture} />}
 
+              <ProjectInteractiveWalkthrough projectId={project.id} />
+
               <div>
-                <h4 className="font-mono-code text-xs font-semibold text-[#64D98B]">
+                <h4 className="font-mono-code text-xs font-semibold text-accent">
                   {project.status === 'In progress' ? '// PLANNED_STACK' : '// STACK'}
                 </h4>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono-code rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-2.5 py-1 text-xs font-medium text-[#E7E9E8]"
+                      className="font-mono-code rounded-[6px] border border-line bg-charcoal px-2.5 py-1 text-xs font-medium text-ink"
                     >
                       {tech}
                     </span>
@@ -184,23 +187,23 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               </div>
 
               <div>
-                <h4 className="font-mono-code text-xs font-semibold text-[#64D98B]">
+                <h4 className="font-mono-code text-xs font-semibold text-accent">
                   // OUTCOME
                 </h4>
-                <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-[#E7E9E8]/90 sm:text-base">
+                <p className="mt-1.5 max-w-[65ch] text-sm leading-relaxed text-ink/90 sm:text-base">
                   {project.outcome}
                 </p>
               </div>
 
               {project.links.length > 0 && (
-                <div className="flex flex-wrap gap-3 border-t border-[#2A333E] pt-5">
+                <div className="flex flex-wrap gap-3 border-t border-line pt-5">
                   {project.links.map((link) => (
                     <a
                       key={link.url}
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono-code inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-[#64D98B]/60 bg-[#0D1015] px-5 py-2.5 text-xs font-medium text-[#64D98B] transition-colors hover:bg-[#64D98B] hover:text-[#0D1015]"
+                      className="font-mono-code inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-accent/60 bg-charcoal px-5 py-2.5 text-xs font-medium text-accent transition-colors hover:bg-accent-fill hover:text-accent-fg"
                     >
                       <span>{link.label}</span>
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />

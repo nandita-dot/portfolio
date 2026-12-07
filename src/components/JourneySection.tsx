@@ -12,10 +12,10 @@ function PixelStationSprite({ icon }: { icon: JourneyIconKey }) {
     case 'education':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="4" y="8" width="16" height="3" fill="#64D98B" />
-          <rect x="8" y="5" width="8" height="3" fill="#64D98B" />
-          <rect x="6" y="11" width="12" height="7" fill="#369C68" />
-          <rect x="18" y="11" width="2" height="7" fill="#F1E8CF" />
+          <rect x="4" y="8" width="16" height="3" fill="var(--green-terminal)" />
+          <rect x="8" y="5" width="8" height="3" fill="var(--green-terminal)" />
+          <rect x="6" y="11" width="12" height="7" fill="var(--green-secondary)" />
+          <rect x="18" y="11" width="2" height="7" fill="var(--cream-contrast)" />
         </svg>
       );
     case 'hackathon':
@@ -25,83 +25,83 @@ function PixelStationSprite({ icon }: { icon: JourneyIconKey }) {
           <rect x="3" y="5" width="3" height="5" fill="#D9A441" />
           <rect x="18" y="5" width="3" height="5" fill="#D9A441" />
           <rect x="10" y="13" width="4" height="4" fill="#D9A441" />
-          <rect x="7" y="17" width="10" height="3" fill="#64D98B" />
+          <rect x="7" y="17" width="10" height="3" fill="var(--green-terminal)" />
         </svg>
       );
     case 'shortlist':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="5" y="12" width="3" height="3" fill="#64D98B" />
-          <rect x="8" y="15" width="3" height="3" fill="#64D98B" />
-          <rect x="11" y="12" width="3" height="3" fill="#64D98B" />
-          <rect x="14" y="9" width="3" height="3" fill="#F1E8CF" />
-          <rect x="17" y="6" width="3" height="3" fill="#F1E8CF" />
+          <rect x="5" y="12" width="3" height="3" fill="var(--green-terminal)" />
+          <rect x="8" y="15" width="3" height="3" fill="var(--green-terminal)" />
+          <rect x="11" y="12" width="3" height="3" fill="var(--green-terminal)" />
+          <rect x="14" y="9" width="3" height="3" fill="var(--cream-contrast)" />
+          <rect x="17" y="6" width="3" height="3" fill="var(--cream-contrast)" />
         </svg>
       );
     case 'classroom':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="12" fill="#64D98B" />
-          <rect x="5" y="6" width="14" height="8" fill="#0D1015" />
-          <rect x="7" y="8" width="6" height="2" fill="#F1E8CF" />
-          <rect x="10" y="16" width="4" height="2" fill="#369C68" />
-          <rect x="7" y="18" width="10" height="2" fill="#64D98B" />
+          <rect x="3" y="4" width="18" height="12" fill="var(--green-terminal)" />
+          <rect x="5" y="6" width="14" height="8" fill="var(--bg-charcoal)" />
+          <rect x="7" y="8" width="6" height="2" fill="var(--cream-contrast)" />
+          <rect x="10" y="16" width="4" height="2" fill="var(--green-secondary)" />
+          <rect x="7" y="18" width="10" height="2" fill="var(--green-terminal)" />
         </svg>
       );
     case 'analytics':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="4" y="4" width="2" height="16" fill="#929B9A" />
-          <rect x="4" y="18" width="16" height="2" fill="#929B9A" />
-          <rect x="8" y="13" width="3" height="5" fill="#369C68" />
-          <rect x="12" y="9" width="3" height="9" fill="#64D98B" />
-          <rect x="16" y="6" width="3" height="12" fill="#F1E8CF" />
+          <rect x="4" y="4" width="2" height="16" fill="var(--text-muted)" />
+          <rect x="4" y="18" width="16" height="2" fill="var(--text-muted)" />
+          <rect x="8" y="13" width="3" height="5" fill="var(--green-secondary)" />
+          <rect x="12" y="9" width="3" height="9" fill="var(--green-terminal)" />
+          <rect x="16" y="6" width="3" height="12" fill="var(--cream-contrast)" />
         </svg>
       );
     case 'research':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="5" y="3" width="14" height="18" fill="#171C24" stroke="#F1E8CF" strokeWidth="1.5" />
-          <rect x="8" y="7" width="8" height="2" fill="#64D98B" />
-          <rect x="8" y="11" width="8" height="2" fill="#929B9A" />
-          <rect x="8" y="15" width="5" height="2" fill="#64D98B" />
+          <rect x="5" y="3" width="14" height="18" fill="var(--bg-surface)" stroke="var(--cream-contrast)" strokeWidth="1.5" />
+          <rect x="8" y="7" width="8" height="2" fill="var(--green-terminal)" />
+          <rect x="8" y="11" width="8" height="2" fill="var(--text-muted)" />
+          <rect x="8" y="15" width="5" height="2" fill="var(--green-terminal)" />
         </svg>
       );
     case 'ledger':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="4" y="5" width="7" height="6" fill="#64D98B" />
-          <rect x="13" y="13" width="7" height="6" fill="#F1E8CF" />
-          <rect x="11" y="7" width="4" height="2" fill="#369C68" />
-          <rect x="15" y="7" width="2" height="6" fill="#369C68" />
+          <rect x="4" y="5" width="7" height="6" fill="var(--green-terminal)" />
+          <rect x="13" y="13" width="7" height="6" fill="var(--cream-contrast)" />
+          <rect x="11" y="7" width="4" height="2" fill="var(--green-secondary)" />
+          <rect x="15" y="7" width="2" height="6" fill="var(--green-secondary)" />
         </svg>
       );
     case 'benchmark':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="4" y="10" width="3" height="4" fill="#64D98B" />
-          <rect x="7" y="7" width="3" height="3" fill="#64D98B" />
-          <rect x="7" y="14" width="3" height="3" fill="#64D98B" />
-          <rect x="17" y="10" width="3" height="4" fill="#F1E8CF" />
-          <rect x="14" y="7" width="3" height="3" fill="#F1E8CF" />
-          <rect x="14" y="14" width="3" height="3" fill="#F1E8CF" />
+          <rect x="4" y="10" width="3" height="4" fill="var(--green-terminal)" />
+          <rect x="7" y="7" width="3" height="3" fill="var(--green-terminal)" />
+          <rect x="7" y="14" width="3" height="3" fill="var(--green-terminal)" />
+          <rect x="17" y="10" width="3" height="4" fill="var(--cream-contrast)" />
+          <rect x="14" y="7" width="3" height="3" fill="var(--cream-contrast)" />
+          <rect x="14" y="14" width="3" height="3" fill="var(--cream-contrast)" />
         </svg>
       );
     case 'leadership':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="10" y="4" width="4" height="4" fill="#64D98B" />
-          <rect x="8" y="9" width="8" height="4" fill="#369C68" />
-          <rect x="4" y="15" width="4" height="4" fill="#F1E8CF" />
-          <rect x="16" y="15" width="4" height="4" fill="#F1E8CF" />
+          <rect x="10" y="4" width="4" height="4" fill="var(--green-terminal)" />
+          <rect x="8" y="9" width="8" height="4" fill="var(--green-secondary)" />
+          <rect x="4" y="15" width="4" height="4" fill="var(--cream-contrast)" />
+          <rect x="16" y="15" width="4" height="4" fill="var(--cream-contrast)" />
         </svg>
       );
     case 'cloud':
     default:
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="7" y="8" width="8" height="4" fill="#F1E8CF" />
-          <rect x="4" y="11" width="16" height="6" fill="#64D98B" />
+          <rect x="7" y="8" width="8" height="4" fill="var(--cream-contrast)" />
+          <rect x="4" y="11" width="16" height="6" fill="var(--green-terminal)" />
         </svg>
       );
   }
@@ -162,7 +162,7 @@ export function JourneySection() {
                   <path
                     d="M 0 16 H 130 L 155 8 H 300 L 325 24 H 470 L 495 16 H 600"
                     fill="none"
-                    stroke="#2A333E"
+                    stroke="var(--border-line)"
                     strokeWidth="2.5"
                     strokeDasharray="5 5"
                   />
@@ -173,7 +173,7 @@ export function JourneySection() {
                         : 'M 600 16 H 495 L 470 8 H 325 L 300 24 H 155 L 130 16 H 0'
                     }
                     fill="none"
-                    stroke="#64D98B"
+                    stroke="var(--green-terminal)"
                     strokeWidth="2.5"
                     pathLength={100}
                     strokeDasharray="100"
@@ -194,7 +194,7 @@ export function JourneySection() {
                   <path
                     d="M 0 0 H 24 V 100 H 0"
                     fill="none"
-                    stroke="#64D98B"
+                    stroke="var(--green-terminal)"
                     strokeOpacity="0.75"
                     strokeWidth="2.4"
                     vectorEffect="non-scaling-stroke"
@@ -215,23 +215,23 @@ export function JourneySection() {
                         isScreenMode ? 'min-h-[92px]' : 'min-h-[44px]'
                       } ${item.isDashed ? 'border-dashed' : ''} ${
                         isSelected
-                          ? 'border-[#64D98B] bg-[#171C24]'
-                          : 'border-[#2A333E] bg-[#12171E] hover:border-[#369C68]'
+                          ? 'border-accent bg-surface'
+                          : 'border-line bg-blueprint hover:border-accent-dim'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] border border-[#2A333E] bg-[#0D1015]">
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] border border-line bg-charcoal">
                           <PixelStationSprite icon={item.icon} />
                         </span>
-                        <span className="font-pixel text-[10px] text-[#64D98B]">
+                        <span className="font-pixel text-[10px] text-accent">
                           LV.{item.number}
                         </span>
                       </div>
-                      <span className="mt-2 block line-clamp-2 text-sm font-bold leading-snug text-[#F1E8CF]">
+                      <span className="mt-2 block line-clamp-2 text-sm font-bold leading-snug text-heading">
                         {item.title}
                       </span>
                       {item.period && (
-                        <span className="font-mono-code mt-1 block text-[11px] text-[#929B9A]">
+                        <span className="font-mono-code mt-1 block text-[11px] text-muted">
                           {item.period}
                         </span>
                       )}
@@ -249,38 +249,38 @@ export function JourneySection() {
     <div className="space-y-4">
       <div>
         <div className="mb-1.5 flex items-center gap-3">
-          <span className="font-pixel text-sm text-[#64D98B] sm:text-base">
+          <span className="font-pixel text-sm text-accent sm:text-base">
             &gt; PROGRESSION_MAP
           </span>
-          <span className="font-mono-code text-xs text-[#929B9A]">// milestones_route</span>
+          <span className="font-mono-code text-xs text-muted">// milestones_route</span>
         </div>
-        <h2 id="journey-heading" className="text-section-title font-bold text-[#F1E8CF]">
+        <h2 id="journey-heading" className="text-section-title font-bold text-heading">
           Developer progression
         </h2>
-        <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-[#929B9A] xl:text-base">
+        <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-muted xl:text-base">
           {page === 0
-            ? 'Stages 01–06 cover university foundations, national hackathons, classroom deployment, and analytics.'
-            : 'Stages 07–12 cover submitted research, LedgerFlow build progress, coding benchmarks, leadership, and cloud prep.'}
+            ? 'Early edges: campus foundations, Top 10 hackathon teams, and classroom deployment.'
+            : 'Next edges: submitted manuscripts, LedgerFlow in progress, coding ranks, and cloud prep.'}
         </p>
       </div>
 
       {/* Selected Station Detail Box */}
       {activeMilestone && (
-        <div className="rounded-[12px] border border-[#2A333E] bg-[#171C24] p-4 sm:p-5">
+        <div className="rounded-[12px] border border-line bg-surface p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-pixel text-[10px] text-[#64D98B]">
+            <span className="font-pixel text-[10px] text-accent">
               LV.{activeMilestone.number} · {activeMilestone.stage.toUpperCase()}
             </span>
             {activeMilestone.period && (
-              <span className="font-mono-code text-xs text-[#F1E8CF]">
+              <span className="font-mono-code text-xs text-heading">
                 {activeMilestone.period}
               </span>
             )}
           </div>
-          <h3 className="mt-2 text-lg font-bold text-[#F1E8CF]">
+          <h3 className="mt-2 text-lg font-bold text-heading">
             {activeMilestone.title}
           </h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-[#E7E9E8]/90 xl:text-base">
+          <p className="mt-1.5 text-sm leading-relaxed text-ink/90 xl:text-base">
             {activeMilestone.detail}
           </p>
         </div>
@@ -293,11 +293,11 @@ export function JourneySection() {
           onClick={() => handlePageChange(page - 1)}
           disabled={page === 0}
           aria-label="Previous milestones page"
-          className="font-mono-code inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] border border-[#2A333E] bg-[#171C24] px-3 text-xs font-medium text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B] disabled:opacity-35"
+          className="font-mono-code inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35"
         >
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
         </button>
-        <span className="font-mono-code px-2 text-xs text-[#929B9A] tabular-nums">
+        <span className="font-mono-code px-2 text-xs text-muted tabular-nums">
           {page + 1}/{totalPages} (LV.{page * 6 + 1}–{Math.min(visibleJourney.length, (page + 1) * 6)})
         </span>
         <button
@@ -305,7 +305,7 @@ export function JourneySection() {
           onClick={() => handlePageChange(page + 1)}
           disabled={page >= totalPages - 1}
           aria-label="Next milestones page"
-          className="font-mono-code inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] border border-[#2A333E] bg-[#171C24] px-3 text-xs font-medium text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B] disabled:opacity-35"
+          className="font-mono-code inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35"
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>

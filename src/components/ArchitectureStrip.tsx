@@ -15,11 +15,11 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
   const externalLayers = diagram.layers.filter((l) => l.group === 'external');
 
   return (
-    <div className="rounded-[12px] border border-[#2A333E] bg-[#0D1015] p-4 sm:p-5">
+    <div className="rounded-[12px] border border-line bg-charcoal p-4 sm:p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono-code text-xs font-semibold text-[#E7E9E8]">{diagram.label}</p>
+        <p className="font-mono-code text-xs font-semibold text-ink">{diagram.label}</p>
         {diagram.isPlanned && (
-          <span className="font-mono-code rounded-[6px] border border-dashed border-[#F1E8CF]/60 bg-[#F1E8CF]/10 px-2.5 py-1 text-[11px] font-medium text-[#F1E8CF]">
+          <span className="font-mono-code rounded-[6px] border border-dashed border-heading/60 bg-canvas px-2.5 py-1 text-[11px] font-medium text-heading">
             Planned design
           </span>
         )}
@@ -27,8 +27,8 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
 
       {isMonolithDiagram ? (
         <div className="grid gap-3 md:grid-cols-[1fr_auto_minmax(170px,220px)] md:items-center">
-          <div className="rounded-[10px] border border-dashed border-[#369C68]/60 bg-[#171C24] p-3">
-            <p className="font-mono-code mb-2.5 text-[11px] font-medium text-[#929B9A]">
+          <div className="rounded-[10px] border border-dashed border-accent-dim/60 bg-surface p-3">
+            <p className="font-mono-code mb-2.5 text-[11px] font-medium text-muted">
               Modular monolith (Spring Modulith + ArchUnit)
             </p>
             <div className="flex flex-wrap gap-2">
@@ -44,8 +44,8 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
                     aria-pressed={isSelected}
                     className={`font-mono-code min-h-[38px] rounded-[6px] border px-3 py-1.5 text-xs font-medium transition-colors ${
                       isSelected
-                        ? 'border-[#64D98B] bg-[#64D98B]/15 text-[#64D98B]'
-                        : 'border-[#2A333E] bg-[#0D1015] text-[#E7E9E8] hover:border-[#369C68]'
+                        ? 'border-accent bg-canvas text-accent'
+                        : 'border-line bg-charcoal text-ink hover:border-accent-dim'
                     }`}
                   >
                     {layer.label}
@@ -60,7 +60,7 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
               width="36"
               height="24"
               viewBox="0 0 36 24"
-              className="rotate-90 text-[#64D98B] md:rotate-0"
+              className="rotate-90 text-accent md:rotate-0"
             >
               <line
                 x1="2"
@@ -95,8 +95,8 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
                   aria-pressed={isSelected}
                   className={`font-mono-code min-h-[44px] rounded-[8px] border border-dashed px-3.5 py-2.5 text-left text-xs font-medium transition-colors ${
                     isSelected
-                      ? 'border-[#F1E8CF] bg-[#F1E8CF]/12 text-[#F1E8CF]'
-                      : 'border-[#64D98B]/50 bg-[#171C24] text-[#E7E9E8] hover:border-[#64D98B]'
+                      ? 'border-heading bg-canvas text-heading'
+                      : 'border-accent/55 bg-surface text-ink hover:border-accent'
                   }`}
                 >
                   {layer.label}
@@ -119,8 +119,8 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
                   aria-pressed={isSelected}
                   className={`font-mono-code min-h-[38px] rounded-[6px] border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                     isSelected
-                      ? 'border-[#64D98B] bg-[#64D98B]/15 text-[#64D98B]'
-                      : 'border-[#2A333E] bg-[#171C24] text-[#E7E9E8] hover:border-[#369C68]'
+                      ? 'border-accent bg-canvas text-accent'
+                      : 'border-line bg-surface text-ink hover:border-accent-dim'
                   }`}
                 >
                   {layer.label}
@@ -131,7 +131,7 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
                     height="12"
                     viewBox="0 0 18 14"
                     aria-hidden="true"
-                    className="shrink-0 text-[#929B9A]"
+                    className="shrink-0 text-muted"
                   >
                     <path
                       d="M1 7h14m-4-4l4 4-4 4"
@@ -151,17 +151,17 @@ export function ArchitectureStrip({ diagram }: ArchitectureStripProps) {
 
       <div
         aria-live="polite"
-        className="mt-3 rounded-[8px] border border-[#2A333E] bg-[#171C24] px-3.5 py-2.5 text-xs leading-relaxed text-[#E7E9E8]"
+        className="mt-3 rounded-[8px] border border-line bg-surface px-3.5 py-2.5 text-xs leading-relaxed text-ink"
       >
         {activeLayer ? (
           <>
-            <span className="font-mono-code font-semibold text-[#64D98B]">
+            <span className="font-mono-code font-semibold text-accent">
               {activeLayer.label}:{' '}
             </span>
-            <span className="text-[#E7E9E8]/90">{activeLayer.role}</span>
+            <span className="text-ink/90">{activeLayer.role}</span>
           </>
         ) : (
-          <span className="text-[#929B9A]">{diagram.caption}</span>
+          <span className="text-muted">{diagram.caption}</span>
         )}
       </div>
     </div>

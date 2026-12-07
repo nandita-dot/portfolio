@@ -70,14 +70,14 @@ export function WorkSection({
     <div className={isScreenMode ? 'space-y-[clamp(0.55rem,1.4dvh,1.25rem)]' : 'space-y-4 sm:space-y-5'}>
       <div>
         <div className="mb-1.5 flex items-center gap-3">
-          <span className="font-pixel text-sm text-[#64D98B] sm:text-base">&gt; QUESTS</span>
-          <span className="font-mono-code text-xs text-[#929B9A]">// engineering_builds</span>
+          <span className="font-pixel text-sm text-accent sm:text-base">&gt; QUESTS</span>
+          <span className="font-mono-code text-xs text-muted">// engineering_builds</span>
         </div>
-        <h2 id="work-heading" className="text-section-title font-bold text-[#F1E8CF]">
+        <h2 id="work-heading" className="text-section-title font-bold text-heading">
           Projects &amp; prototypes
         </h2>
-        <p className={`max-w-[44ch] text-sm leading-relaxed text-[#929B9A] xl:text-base ${isShortHeight ? 'mt-1.5' : 'mt-3'}`}>
-          Inspect one quest at a time. Full notes open inside each detail sheet.
+        <p className={`max-w-[44ch] text-sm leading-relaxed text-muted xl:text-base ${isShortHeight ? 'mt-1.5' : 'mt-3'}`}>
+          Offline classrooms, locked seats, and simulated faults tested across six builds.
         </p>
       </div>
 
@@ -85,7 +85,7 @@ export function WorkSection({
       <div
         role="tablist"
         aria-label="Filter quests by category"
-        className="inline-flex w-fit flex-wrap items-center gap-1 rounded-[10px] border border-[#2A333E] bg-[#171C24] p-1"
+        className="inline-flex w-fit flex-wrap items-center gap-1 rounded-[10px] border border-line bg-surface p-1"
       >
         {CATEGORIES.map((category, idx) => {
           const isSelected = activeCategory === category;
@@ -105,8 +105,8 @@ export function WorkSection({
               onKeyDown={(e) => handleTabKeyDown(e, idx)}
               className={`font-mono-code min-h-[44px] rounded-[6px] px-3.5 py-2 text-xs font-semibold transition-colors lg:min-h-[36px] ${
                 isSelected
-                  ? 'bg-[#64D98B] text-[#0D1015]'
-                  : 'text-[#929B9A] hover:text-[#E7E9E8]'
+                  ? 'bg-accent-fill text-accent-fg'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               {category}
@@ -135,8 +135,8 @@ export function WorkSection({
                     : 'min-h-[44px] py-2'
               } ${
                 isSelected
-                  ? 'border-[#64D98B] bg-[#171C24] text-[#F1E8CF]'
-                  : 'border-[#2A333E]/70 bg-[#10151C] text-[#929B9A] hover:border-[#369C68] hover:text-[#E7E9E8]'
+                  ? 'border-accent bg-surface text-heading'
+                  : 'border-line/70 bg-deep text-muted hover:border-accent-dim hover:text-ink'
               }`}
             >
               <span className="flex min-w-0 items-center gap-2.5">
@@ -144,15 +144,15 @@ export function WorkSection({
                   aria-hidden="true"
                   className={`h-2 w-2 shrink-0 rounded-[2px] ${
                     isPlanned
-                      ? 'border border-dashed border-[#F1E8CF]'
+                      ? 'border border-dashed border-heading'
                       : isSelected
-                        ? 'bg-[#64D98B]'
-                        : 'bg-[#369C68]'
+                        ? 'bg-accent'
+                        : 'bg-accent-dim'
                   }`}
                 />
                 <span className="truncate font-semibold">{item.shortTitle}</span>
               </span>
-              <span className="shrink-0 text-[11px] text-[#929B9A]">{item.status}</span>
+              <span className="shrink-0 text-[11px] text-muted">{item.status}</span>
             </button>
           );
         })}
@@ -166,13 +166,13 @@ export function WorkSection({
             onClick={() => setActiveIdx((p) => Math.max(0, p - 1))}
             disabled={safeIdx === 0}
             aria-label="Previous projects page"
-            className="font-mono-code inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] border border-[#2A333E] bg-[#171C24] px-3 text-xs font-medium text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B] disabled:opacity-35"
+            className="font-mono-code inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
           <span
             aria-live="polite"
-            className="font-mono-code px-2 text-xs font-medium text-[#929B9A] tabular-nums"
+            className="font-mono-code px-2 text-xs font-medium text-muted tabular-nums"
           >
             {safeIdx + 1}/{visibleItems.length}
           </span>
@@ -181,7 +181,7 @@ export function WorkSection({
             onClick={() => setActiveIdx((p) => Math.min(visibleItems.length - 1, p + 1))}
             disabled={safeIdx >= visibleItems.length - 1}
             aria-label="Next projects page"
-            className="font-mono-code inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] border border-[#2A333E] bg-[#171C24] px-3 text-xs font-medium text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B] disabled:opacity-35"
+            className="font-mono-code inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[8px] border border-line bg-surface px-3 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent disabled:opacity-35"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -214,17 +214,17 @@ export function WorkSection({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <StatusBadge status={currentItem.status} />
                 {(currentItem.targetRelease || currentItem.timeframe) && (
-                  <span className="font-mono-code text-xs text-[#F1E8CF]">
+                  <span className="font-mono-code text-xs text-heading">
                     {currentItem.targetRelease ?? currentItem.timeframe}
                   </span>
                 )}
               </div>
 
-              <h3 className="mt-3 text-xl font-bold leading-snug text-[#F1E8CF] transition-colors group-hover:text-[#64D98B] xl:text-2xl">
+              <h3 className="mt-3 text-xl font-bold leading-snug text-heading transition-colors group-hover:text-accent xl:text-2xl">
                 {currentItem.title}
               </h3>
 
-              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#E7E9E8]/85 xl:text-base">
+              <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink/85 xl:text-base">
                 {currentItem.summary}
               </p>
             </div>
@@ -244,18 +244,18 @@ export function WorkSection({
                 {currentItem.stack.slice(0, 3).map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono-code rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-2.5 py-1 text-xs text-[#E7E9E8]"
+                    className="font-mono-code rounded-[6px] border border-line bg-charcoal px-2.5 py-1 text-xs text-ink"
                   >
                     {tech}
                   </span>
                 ))}
                 {currentItem.stack.length > 3 && (
-                  <span className="font-mono-code rounded-[6px] border border-[#2A333E] bg-[#0D1015] px-2.5 py-1 text-xs text-[#929B9A]">
+                  <span className="font-mono-code rounded-[6px] border border-line bg-charcoal px-2.5 py-1 text-xs text-muted">
                     +{currentItem.stack.length - 3}
                   </span>
                 )}
               </div>
-              <span className="font-mono-code text-xs font-semibold text-[#64D98B]">
+              <span className="font-mono-code text-xs font-semibold text-accent">
                 &gt; Open details
               </span>
             </div>

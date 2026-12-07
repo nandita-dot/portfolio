@@ -10,17 +10,48 @@
 @import "@fontsource/jetbrains-mono/600.css";
 @import "@fontsource/jetbrains-mono/700.css";
 
-:root {
+@theme inline {
+  --color-charcoal: var(--bg-charcoal);
+  --color-canvas: var(--bg-canvas);
+  --color-deep: var(--bg-deep);
+  --color-blueprint: var(--bg-blueprint);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-line: var(--border-line);
+  --color-ink: var(--text-main);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--green-terminal);
+  --color-accent-dim: var(--green-secondary);
+  --color-heading: var(--cream-contrast);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-fg: var(--accent-fg);
+}
+
+:root,
+:root[data-theme="night"] {
   --bg-charcoal: #0D1015;
+  --bg-canvas: #0B0E13;
+  --bg-deep: #10151C;
+  --bg-blueprint: #12171E;
   --bg-surface: #171C24;
   --bg-elevated: #202832;
   --border-line: #2A333E;
   --text-main: #E7E9E8;
-  --text-muted: #929B9A;
+  --text-muted: #A2ABA9;
   --green-terminal: #64D98B;
   --green-secondary: #369C68;
   --cream-contrast: #F1E8CF;
+  --accent-fill: #64D98B;
+  --accent-fg: #0D1015;
+  --divider-dot: rgba(100, 217, 139, 0.55);
+  --spotlight-core: rgba(100, 217, 139, 0.055);
+  --spotlight-mid: rgba(54, 156, 104, 0.015);
+  --grid-line: rgba(42, 51, 62, 0.55);
+  --hero-grid-line: rgba(42, 51, 62, 0.35);
+  --hero-glow-center: rgba(13, 16, 21, 0.82);
+  --hero-glow-mid: rgba(13, 16, 21, 0.42);
   --nav-height: 4rem;
+  color-scheme: dark;
 
   --font-pixel: "Silkscreen", "JetBrains Mono", monospace;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -29,6 +60,56 @@
   --mx: 50vw;
   --my: 38vh;
   --spotlight-opacity: 0;
+}
+
+:root[data-theme="sunset"] {
+  --bg-charcoal: #191217;
+  --bg-canvas: #140E12;
+  --bg-deep: #1E161C;
+  --bg-blueprint: #20181E;
+  --bg-surface: #251B22;
+  --bg-elevated: #31242D;
+  --border-line: #493743;
+  --text-main: #F3ECE7;
+  --text-muted: #C4B4AE;
+  --green-terminal: #6CE095;
+  --green-secondary: #3CA46F;
+  --cream-contrast: #F9DFBE;
+  --accent-fill: #6CE095;
+  --accent-fg: #140E12;
+  --divider-dot: rgba(108, 224, 149, 0.55);
+  --spotlight-core: rgba(244, 178, 125, 0.065);
+  --spotlight-mid: rgba(108, 224, 149, 0.02);
+  --grid-line: rgba(73, 55, 67, 0.55);
+  --hero-grid-line: rgba(73, 55, 67, 0.35);
+  --hero-glow-center: rgba(25, 18, 23, 0.84);
+  --hero-glow-mid: rgba(25, 18, 23, 0.44);
+  color-scheme: dark;
+}
+
+:root[data-theme="day"] {
+  --bg-charcoal: #F6EED9;
+  --bg-canvas: #FBF6E9;
+  --bg-deep: #E7D9B8;
+  --bg-blueprint: #EAE0C5;
+  --bg-surface: #EDE2C6;
+  --bg-elevated: #DFD1AE;
+  --border-line: #B8A985;
+  --text-main: #12171D;
+  --text-muted: #2B3438;
+  --green-terminal: #0B552F;
+  --green-secondary: #157042;
+  --cream-contrast: #10151C;
+  --accent-fill: #0D5C34;
+  --accent-fg: #FBF6E9;
+  --divider-dot: rgba(11, 85, 47, 0.52);
+  --spotlight-core: rgba(11, 85, 47, 0.055);
+  --spotlight-mid: rgba(21, 112, 66, 0.018);
+  --grid-line: rgba(184, 169, 133, 0.48);
+  --hero-grid-line: rgba(184, 169, 133, 0.34);
+  --hero-glow-center: rgba(246, 238, 217, 0.85);
+  --hero-glow-mid: rgba(246, 238, 217, 0.42);
+  color-scheme: light;
 }
 
 @layer base {
@@ -90,7 +171,7 @@
 .dotted-green-divider {
   width: 100%;
   height: 4px;
-  background-image: radial-gradient(circle, rgba(100, 217, 139, 0.55) 1.5px, transparent 1.6px);
+  background-image: radial-gradient(circle, var(--divider-dot) 1.5px, transparent 1.6px);
   background-size: 12px 4px;
   background-repeat: repeat-x;
 }
@@ -152,8 +233,8 @@ html {
   background:
     radial-gradient(
       460px circle at var(--mx) var(--my),
-      rgba(100, 217, 139, 0.055),
-      rgba(54, 156, 104, 0.015) 45%,
+      var(--spotlight-core),
+      var(--spotlight-mid) 45%,
       transparent 72%
     );
 }
@@ -165,8 +246,8 @@ html {
   z-index: 1;
   opacity: calc(var(--spotlight-opacity) * 0.35);
   background-image:
-    linear-gradient(to right, rgba(42, 51, 62, 0.55) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(42, 51, 62, 0.55) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 32px 32px;
   -webkit-mask-image: radial-gradient(
     300px circle at var(--mx) var(--my),
@@ -182,7 +263,7 @@ html {
   );
 }
 
-/* Terminal cursor blink */
+/* Terminal cursor & pixel sky animations */
 @keyframes terminalBlink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
@@ -190,6 +271,15 @@ html {
 
 .animate-terminal-blink {
   animation: terminalBlink 1.1s steps(1, end) infinite;
+}
+
+@keyframes cloudDrift {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(8px); }
+}
+
+.animate-cloud-drift {
+  animation: cloudDrift 10s steps(8, end) infinite;
 }
 
 /* Hide native cursor only when custom cursor is active on fine pointer */
@@ -220,22 +310,96 @@ html {
   .spotlight-grid {
     display: none;
   }
-  .animate-terminal-blink {
+  .animate-terminal-blink,
+  .animate-cloud-drift,
+  .animate-sprite-bob,
+  .animate-typing-hands,
+  .animate-desk-piece-drop,
+  .animate-desk-wobble {
     animation: none;
   }
 }
 
-/* Custom dark charcoal scrollbar */
+@keyframes spriteWalkBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-sprite-bob {
+  animation: spriteWalkBob 0.28s steps(2, end) infinite;
+}
+
+@keyframes typingHands {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-typing-hands {
+  animation: typingHands 0.36s steps(2, end) infinite;
+}
+
+@keyframes deskPieceDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-desk-piece-drop {
+  animation: deskPieceDrop 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes deskWobble {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: rotate(-1.2deg) translateY(-1px);
+  }
+  75% {
+    transform: rotate(1.2deg) translateY(0);
+  }
+}
+
+.animate-desk-wobble {
+  transform-origin: bottom center;
+  animation: deskWobble 0.32s steps(2, end) infinite;
+}
+
+/* Self-hosted/system handwritten accent (zero external font requests) */
+.font-handwriting {
+  font-family: "Segoe Print", "Bradley Hand", "Apple Chancery", Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+/* Theme-aware scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0D1015;
+  background: var(--bg-charcoal);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2A333E;
+  background: var(--border-line);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #369C68;
+  background: var(--green-secondary);
 }

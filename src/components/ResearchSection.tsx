@@ -12,13 +12,13 @@ interface ResearchSectionProps {
 
 function EscalationPipelineGraphic() {
   return (
-    <div className="rounded-[12px] border border-[#2A333E] bg-[#0B0E13] p-4">
-      <p className="font-mono-code mb-2.5 text-xs font-semibold text-[#64D98B]">
+    <div className="rounded-[12px] border border-line bg-canvas p-4">
+      <p className="font-mono-code mb-2.5 text-xs font-semibold text-accent">
         // chronological_validation.pipeline
       </p>
       <svg viewBox="0 0 540 210" shapeRendering="crispEdges" className="h-auto w-full" aria-hidden="true">
-        <rect x="8" y="10" width="144" height="190" rx="6" fill="#171C24" stroke="#2A333E" />
-        <text x="20" y="34" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700">
+        <rect x="8" y="10" width="144" height="190" rx="6" fill="var(--bg-surface)" stroke="var(--border-line)" />
+        <text x="20" y="34" fill="var(--cream-contrast)" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700">
           Temporal signals
         </text>
         {[
@@ -30,20 +30,20 @@ function EscalationPipelineGraphic() {
           '2011 – 2020',
         ].map((sig, i) => (
           <g key={sig}>
-            <rect x="20" y={52 + i * 23} width="5" height="5" fill="#64D98B" />
-            <text x="32" y={58 + i * 23} fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="9">
+            <rect x="20" y={52 + i * 23} width="5" height="5" fill="var(--green-terminal)" />
+            <text x="32" y={58 + i * 23} fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace" fontSize="9">
               {sig}
             </text>
           </g>
         ))}
 
-        <path d="M 156 105 H 184" stroke="#64D98B" strokeWidth="1.8" strokeDasharray="4 3" />
+        <path d="M 156 105 H 184" stroke="var(--green-terminal)" strokeWidth="1.8" strokeDasharray="4 3" />
 
-        <rect x="188" y="10" width="212" height="190" rx="6" fill="#171C24" stroke="#369C68" />
-        <text x="202" y="34" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700">
+        <rect x="188" y="10" width="212" height="190" rx="6" fill="var(--bg-surface)" stroke="var(--green-secondary)" />
+        <text x="202" y="34" fill="var(--cream-contrast)" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700">
           Chronological CV
         </text>
-        <text x="202" y="50" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8.8">
+        <text x="202" y="50" fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace" fontSize="8.8">
           535,320 reviews · leakage controls
         </text>
 
@@ -52,27 +52,27 @@ function EscalationPipelineGraphic() {
           const tw = 52 + fold * 18;
           return (
             <g key={fold}>
-              <rect x="202" y={y} width={tw} height="12" fill="#369C68" />
-              <rect x={202 + tw + 4} y={y} width="12" height="12" fill="none" stroke="#F1E8CF" strokeDasharray="2 2" />
-              <rect x={202 + tw + 20} y={y} width="26" height="12" fill="#64D98B" />
+              <rect x="202" y={y} width={tw} height="12" fill="var(--green-secondary)" />
+              <rect x={202 + tw + 4} y={y} width="12" height="12" fill="none" stroke="var(--cream-contrast)" strokeDasharray="2 2" />
+              <rect x={202 + tw + 20} y={y} width="26" height="12" fill="var(--green-terminal)" />
             </g>
           );
         })}
 
-        <path d="M 404 105 H 426" stroke="#64D98B" strokeWidth="1.8" strokeDasharray="4 3" />
+        <path d="M 404 105 H 426" stroke="var(--green-terminal)" strokeWidth="1.8" strokeDasharray="4 3" />
 
-        <rect x="428" y="28" width="104" height="154" rx="6" fill="#171C24" stroke="#F1E8CF" strokeDasharray="4 3" />
-        <text x="454" y="64" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
+        <rect x="428" y="28" width="104" height="154" rx="6" fill="var(--bg-surface)" stroke="var(--cream-contrast)" strokeDasharray="4 3" />
+        <text x="454" y="64" fill="var(--green-terminal)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
           PR-AUC
         </text>
-        <text x="448" y="80" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
+        <text x="448" y="80" fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
           imbalanced
         </text>
-        <line x1="444" y1="100" x2="516" y2="100" stroke="#2A333E" />
-        <text x="448" y="124" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
+        <line x1="444" y1="100" x2="516" y2="100" stroke="var(--border-line)" />
+        <text x="448" y="124" fill="var(--cream-contrast)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
           TreeSHAP
         </text>
-        <text x="440" y="140" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">
+        <text x="440" y="140" fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace" fontSize="8">
           associations only
         </text>
       </svg>
@@ -82,22 +82,22 @@ function EscalationPipelineGraphic() {
 
 function SensorDriftVisual() {
   return (
-    <div className="rounded-[12px] border border-[#2A333E] bg-[#0B0E13] p-4">
-      <p className="font-mono-code mb-2.5 text-xs font-semibold text-[#64D98B]">
+    <div className="rounded-[12px] border border-line bg-canvas p-4">
+      <p className="font-mono-code mb-2.5 text-xs font-semibold text-accent">
         // iot_sensor_drift_synthesis.lab
       </p>
       <svg viewBox="0 0 540 190" className="h-auto w-full" aria-hidden="true">
-        <rect x="8" y="14" width="150" height="162" rx="8" fill="#171C24" stroke="#2A333E" />
-        <text x="20" y="36" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
+        <rect x="8" y="14" width="150" height="162" rx="8" fill="var(--bg-surface)" stroke="var(--border-line)" />
+        <text x="20" y="36" fill="var(--cream-contrast)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
           Sensor drift curve
         </text>
-        <path d="M 22 142 C 62 138, 102 96, 144 64" fill="none" stroke="#F1E8CF" strokeWidth="2" />
-        <path d="M 22 142 C 68 140, 108 134, 144 128" fill="none" stroke="#64D98B" strokeWidth="2" strokeDasharray="4 3" />
+        <path d="M 22 142 C 62 138, 102 96, 144 64" fill="none" stroke="var(--cream-contrast)" strokeWidth="2" />
+        <path d="M 22 142 C 68 140, 108 134, 144 128" fill="none" stroke="var(--green-terminal)" strokeWidth="2" strokeDasharray="4 3" />
 
-        <path d="M 162 95 H 186" stroke="#64D98B" strokeWidth="1.8" strokeDasharray="4 3" />
+        <path d="M 162 95 H 186" stroke="var(--green-terminal)" strokeWidth="1.8" strokeDasharray="4 3" />
 
-        <rect x="190" y="14" width="160" height="162" rx="8" fill="#171C24" stroke="#369C68" />
-        <text x="206" y="36" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
+        <rect x="190" y="14" width="160" height="162" rx="8" fill="var(--bg-surface)" stroke="var(--green-secondary)" />
+        <text x="206" y="36" fill="var(--green-terminal)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
           Edge constraints
         </text>
         {[
@@ -107,21 +107,21 @@ function SensorDriftVisual() {
           ['Latency', 274, 98],
         ].map(([lbl, bx, by]) => (
           <g key={String(lbl)}>
-            <rect x={Number(bx)} y={Number(by)} width="62" height="32" rx="5" fill="#0D1015" stroke="#2A333E" />
-            <text x={Number(bx) + 31} y={Number(by) + 20} textAnchor="middle" fill="#E7E9E8" fontFamily="JetBrains Mono, monospace" fontSize="9">
+            <rect x={Number(bx)} y={Number(by)} width="62" height="32" rx="5" fill="var(--bg-charcoal)" stroke="var(--border-line)" />
+            <text x={Number(bx) + 31} y={Number(by) + 20} textAnchor="middle" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace" fontSize="9">
               {lbl}
             </text>
           </g>
         ))}
 
-        <path d="M 354 95 H 378" stroke="#F1E8CF" strokeWidth="1.8" strokeDasharray="4 3" />
+        <path d="M 354 95 H 378" stroke="var(--cream-contrast)" strokeWidth="1.8" strokeDasharray="4 3" />
 
-        <rect x="382" y="14" width="150" height="162" rx="8" fill="#171C24" stroke="#F1E8CF" strokeDasharray="4 3" />
-        <text x="394" y="36" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
+        <rect x="382" y="14" width="150" height="162" rx="8" fill="var(--bg-surface)" stroke="var(--cream-contrast)" strokeDasharray="4 3" />
+        <text x="394" y="36" fill="var(--cream-contrast)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
           Edge directions
         </text>
         {['Lightweight ML', 'Continual learn', 'Self-calibration', 'Explainable drift', 'Federated IoT'].map((d, i) => (
-          <text key={d} x="394" y={60 + i * 22} fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
+          <text key={d} x="394" y={60 + i * 22} fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
             {d}
           </text>
         ))}
@@ -177,14 +177,14 @@ export function ResearchSection({ onSelectProject }: ResearchSectionProps) {
         {kpis.map((kpi) => (
           <div
             key={kpi.label}
-            className={`rounded-[12px] border border-[#2A333E] bg-[#171C24]/60 ${
+            className={`rounded-[12px] border border-line bg-surface/85 ${
               isShortHeight ? 'p-2.5' : 'p-3.5'
             }`}
           >
-            <p className="font-mono-code text-lg font-bold text-[#64D98B] xl:text-xl">
+            <p className="font-mono-code text-lg font-bold text-accent xl:text-xl">
               {kpi.value}
             </p>
-            <p className="font-mono-code mt-0.5 text-xs text-[#929B9A]">{kpi.label}</p>
+            <p className="font-mono-code mt-0.5 text-xs text-muted">{kpi.label}</p>
           </div>
         ))}
       </div>
@@ -195,44 +195,41 @@ export function ResearchSection({ onSelectProject }: ResearchSectionProps) {
     <div className={isScreenMode ? 'space-y-[clamp(0.45rem,1.25dvh,1rem)]' : 'space-y-4'}>
       <div>
         <div className="mb-1 flex items-center gap-3">
-          <span className="font-pixel text-sm text-[#64D98B] sm:text-base">
+          <span className="font-pixel text-sm text-accent sm:text-base">
             &gt; LAB_NOTES
           </span>
-          <span className="font-mono-code text-xs text-[#929B9A]">// submitted_manuscripts</span>
+          <span className="font-mono-code text-xs text-muted">// submitted_manuscripts</span>
         </div>
-        <h2 id="research-heading" className="text-section-title font-bold text-[#F1E8CF]">
+        <h2 id="research-heading" className="text-section-title font-bold text-heading">
           Research &amp; experiments
         </h2>
+        <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-muted xl:text-base">
+          Where noise meets signal: testing temporal escalation and IoT sensor drift.
+        </p>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge status={item.status} />
-        <span className="font-mono-code text-xs text-[#929B9A]">
-          Notebook 0{safeIdx + 1} / 0{visibleResearch.length}
+        <span className="font-mono-code text-xs text-muted">
+          0{safeIdx + 1} / 0{visibleResearch.length}
         </span>
       </div>
 
-      <h3 className={`font-bold leading-snug text-[#F1E8CF] ${isShortHeight ? 'line-clamp-2 text-lg xl:text-xl' : 'text-xl xl:text-2xl'}`}>
+      <h3 className={`font-bold leading-snug text-heading ${isShortHeight ? 'line-clamp-2 text-lg xl:text-xl' : 'text-xl xl:text-2xl'}`}>
         {item.title}
       </h3>
 
-      <p className={`font-mono-code text-xs text-[#929B9A] ${isShortHeight ? 'truncate' : ''}`}>
+      <p className={`font-mono-code text-xs text-muted ${isShortHeight ? 'truncate' : ''}`}>
         {isEscalation
           ? 'IEEE-style conference paper · Acharya Institute of Technology'
           : 'Book chapter · Advances in Sensors & IoT Vol. 6S3 (2026)'}
       </p>
 
-      <p className={`max-w-[54ch] text-sm leading-relaxed text-[#E7E9E8]/90 xl:text-base ${isShortHeight ? 'line-clamp-2' : ''}`}>
-        {isEscalation
-          ? 'Temporal volume, trend, and sentiment signals evaluated with chronological leakage controls and TreeSHAP.'
-          : item.summary}
-      </p>
-
-      <div className={`rounded-[12px] border border-[#2A333E] bg-[#171C24]/60 ${isShortHeight ? 'p-3' : 'p-4'}`}>
-        <p className="font-mono-code text-xs font-semibold text-[#64D98B]">
+      <div className={`rounded-[12px] border border-line bg-surface/85 ${isShortHeight ? 'p-3' : 'p-4'}`}>
+        <p className="font-mono-code text-xs font-semibold text-accent">
           {isEscalation ? 'HONEST FINDING' : 'SYNTHESIS TAKEAWAY'}
         </p>
-        <p className={`mt-1 text-sm leading-relaxed text-[#E7E9E8] xl:text-base ${isShortHeight ? 'line-clamp-2' : ''}`}>
+        <p className={`mt-1 text-sm leading-relaxed text-ink xl:text-base ${isShortHeight ? 'line-clamp-2' : ''}`}>
           {isEscalation
             ? 'No single model won every metric: Logistic Regression led PR-AUC; Random Forest led top-20% ranking (associations only).'
             : 'Compares ML drift methods under edge memory, compute, energy, and latency limits.'}
@@ -244,7 +241,7 @@ export function ResearchSection({ onSelectProject }: ResearchSectionProps) {
         <button
           type="button"
           onClick={() => openLinkedProject(item.projectId)}
-          className="font-mono-code inline-flex min-h-[44px] items-center rounded-[8px] border border-[#64D98B]/60 bg-[#171C24] px-4 py-2 text-sm font-semibold text-[#64D98B] transition-colors hover:bg-[#64D98B] hover:text-[#0D1015]"
+          className="font-mono-code inline-flex min-h-[44px] items-center rounded-[8px] border border-accent/60 bg-surface px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent-fill hover:text-accent-fg"
         >
           &gt; Open summary
         </button>
@@ -253,7 +250,7 @@ export function ResearchSection({ onSelectProject }: ResearchSectionProps) {
           <button
             type="button"
             onClick={() => setActiveIdx((prev) => (prev + 1) % visibleResearch.length)}
-            className="font-mono-code inline-flex min-h-[44px] items-center rounded-[8px] border border-[#2A333E] bg-[#171C24] px-4 py-2 text-sm font-medium text-[#E7E9E8] transition-colors hover:border-[#64D98B] hover:text-[#64D98B]"
+            className="font-mono-code inline-flex min-h-[44px] items-center rounded-[8px] border border-line bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent"
           >
             Next paper ({safeIdx === 0 ? '02 IoT Drift' : '01 Escalation'})
           </button>

@@ -1,19 +1,27 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { CustomCursor } from './components/CustomCursor';
+import { FullScreenArrivalStage } from './components/FullScreenArrivalStage';
 import { Hero } from './components/Hero';
 import { JourneySection } from './components/JourneySection';
 import { Navbar } from './components/Navbar';
+import { PixelSkyScene } from './components/PixelSkyScene';
 import { ResearchSection } from './components/ResearchSection';
 import { RollingBallTrack } from './components/RollingBallTrack';
 import { StackMapSection } from './components/StackMapSection';
 import { WorkSection } from './components/WorkSection';
 import { PointerProvider, usePointer } from './context/PointerContext';
 import type { PortfolioItem, ProjectCategory } from './data/types';
-import { PORTFOLIO_SECTION_IDS, useActiveSection } from './hooks/useActiveSection';
+import {
+  PORTFOLIO_SECTION_IDS,
+  useActiveSection,
+  type PortfolioSectionId,
+} from './hooks/useActiveSection';
 import { useScreenMode } from './hooks/useScreenMode';
+import { useSoundToggle } from './hooks/useSoundToggle';
+import { useTheme } from './hooks/useTheme';
 
 const ProjectDetailModal = lazy(() =>
   import('./components/ProjectDetailModal').then((m) => ({
@@ -21,13 +29,101 @@ const ProjectDetailModal = lazy(() =>
   })),
 );
 
+const CommandPalette = lazy(() =>
+  import('./components/CommandPalette').then((m) => ({
+    default: m.CommandPalette,
+  })),
+);
+
+const ARRIVAL_STORAGE_KEY = 'nn-arrival-played';
+
+function hasPlayedArrival(): boolean {
+  try {
+    return window.sessionStorage.getItem(ARRIVAL_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markArrivalPlayed() {
+  try {
+    window.sessionStorage.setItem(ARRIVAL_STORAGE_KEY, '1');
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
 function PortfolioShell() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Software');
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
   const [highlightedProjectId, setHighlightedProjectId] = useState<string | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteHasLoaded, setPaletteHasLoaded] = useState(false);
   const { prefersReducedMotion } = usePointer();
   const isScreenMode = useScreenMode();
   const { activeId, activeIndex, setActiveId } = useActiveSection();
+  const { theme, setTheme } = useTheme();
+  const { soundEnabled, toggleSound, playJumpTone } = useSoundToggle(prefersReducedMotion);
+  const [arrivalReplaySignal, setArrivalReplaySignal] = useState(0);
+  const [introState, setIntroState] = useState<'playing' | 'docking' | 'done'>(() => {
+    if (typeof window === 'undefined') return 'done';
+    if (prefersReducedMotion || hasPlayedArrival()) return 'done';
+    return 'playing';
+  });
+  const activeIdRef = useRef(activeId);
+  activeIdRef.current = activeId;
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setIntroState('done');
+    }
+  }, [prefersReducedMotion]);
+
+  const handleDockStart = useCallback(() => {
+    setIntroState((prev) => (prev === 'playing' ? 'docking' : prev));
+  }, []);
+
+  const handleArrivalComplete = useCallback(() => {
+    markArrivalPlayed();
+    setIntroState('done');
+  }, []);
+
+  // Placeholder extension hook for an upcoming section transition (no visual behavior attached yet)
+  const onSectionJump = (_from: PortfolioSectionId, _to: PortfolioSectionId) => {};
+
+  const performSectionJump = (
+    targetId: PortfolioSectionId,
+    options?: { updateHash?: boolean; scrollEl?: HTMLElement | null },
+  ) => {
+    const { updateHash = true, scrollEl = null } = options ?? {};
+    const targetEl = scrollEl ?? document.getElementById(targetId);
+    const fromId = activeIdRef.current;
+
+    onSectionJump(fromId, targetId);
+    setActiveId(targetId);
+    if (updateHash && window.location.hash !== `#${targetId}`) {
+      window.history.pushState(null, '', `#${targetId}`);
+    }
+
+    targetEl?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'instant',
+      block: 'start',
+    });
+    if (!prefersReducedMotion) {
+      playJumpTone();
+    }
+  };
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const hash = window.location.hash.replace('#', '') as PortfolioSectionId;
+      if (PORTFOLIO_SECTION_IDS.includes(hash)) {
+        performSectionJump(hash, { updateHash: false });
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     if (!highlightedProjectId) return;
@@ -62,9 +158,34 @@ function PortfolioShell() {
     };
   }, []);
 
+  // Terminal Command Palette global shortcut: Ctrl/Cmd+K or ?
+  useEffect(() => {
+    const onGlobalKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inForm = Boolean(
+        target?.closest('input, textarea, select, [contenteditable="true"]'),
+      );
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteHasLoaded(true);
+        setPaletteOpen((prev) => !prev);
+        return;
+      }
+
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?' && !inForm && !selectedProject) {
+        e.preventDefault();
+        setPaletteHasLoaded(true);
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, [selectedProject]);
+
   // Keyboard slide navigation (PageDown/PageUp/Space/ArrowUp/ArrowDown) in Screen Mode
   useEffect(() => {
-    if (!isScreenMode || selectedProject) return;
+    if (!isScreenMode || selectedProject || paletteOpen || introState !== 'done') return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -110,51 +231,84 @@ function PortfolioShell() {
             : Math.max(0, Math.min(sections.length - 1, currentIdx + step));
 
       e.preventDefault();
-      setActiveId(PORTFOLIO_SECTION_IDS[nextIdx]);
-      sections[nextIdx].scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
+      const targetId = PORTFOLIO_SECTION_IDS[nextIdx];
+      performSectionJump(targetId, { scrollEl: sections[nextIdx] });
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isScreenMode, prefersReducedMotion, selectedProject, setActiveId]);
+  }, [introState, isScreenMode, paletteOpen, prefersReducedMotion, selectedProject]);
+
+  const jumpToSection = (id: PortfolioSectionId) => {
+    performSectionJump(id);
+  };
+
+  const handleReplayIntro = () => {
+    if (prefersReducedMotion) return;
+    if (activeIdRef.current !== 'hero') {
+      performSectionJump('hero');
+    } else {
+      document.getElementById('hero')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+    setArrivalReplaySignal((n) => n + 1);
+    setIntroState('playing');
+  };
 
   const handleHeroNodeSelect = (item: PortfolioItem) => {
     setActiveCategory(item.category);
     setHighlightedProjectId(item.id);
-    setActiveId('work');
-
     requestAnimationFrame(() => {
       const target = isScreenMode
         ? document.getElementById('work')
         : (document.getElementById(`project-card-${item.id}`) ?? document.getElementById('work'));
-      target?.scrollIntoView({
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-        block: 'start',
-      });
+      performSectionJump('work', { scrollEl: target });
     });
   };
 
   return (
-    <div className="relative min-h-[100svh] bg-[#0D1015] text-[#E7E9E8]">
+    <div className="relative min-h-[100svh] bg-charcoal text-ink">
       <a
         href="#main-content"
-        className="font-mono-code sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-[8px] focus:bg-[#64D98B] focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-[#0D1015]"
+        className="font-mono-code sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-[8px] focus:bg-accent-fill focus:px-5 focus:py-2.5 focus:text-xs focus:font-semibold focus:text-accent-fg"
       >
         Skip to main content
       </a>
 
-      {/* Cursor spotlight & terminal grid texture */}
+      {/* Cursor spotlight, pixel sky backdrop & terminal grid texture */}
+      <PixelSkyScene
+        theme={theme}
+        variant="backdrop"
+        prefersReducedMotion={prefersReducedMotion}
+      />
       <div className="spotlight-backdrop" aria-hidden="true" />
       <div className="spotlight-grid" aria-hidden="true" />
 
       <CustomCursor />
-      <Navbar activeId={activeId} onSelectSection={setActiveId} />
+      <FullScreenArrivalStage
+        active={introState !== 'done'}
+        isScreenMode={isScreenMode}
+        theme={theme}
+        prefersReducedMotion={prefersReducedMotion}
+        onDockStart={handleDockStart}
+        onComplete={handleArrivalComplete}
+      />
+      <Navbar
+        activeId={activeId}
+        onSelectSection={(id) => performSectionJump(id)}
+        theme={theme}
+        onThemeChange={setTheme}
+        soundEnabled={soundEnabled}
+        onToggleSound={toggleSound}
+      />
 
       <main id="main-content" tabIndex={-1} className="outline-none">
-        <Hero onSelectProject={handleHeroNodeSelect} />
+        <Hero
+          theme={theme}
+          onSelectProject={handleHeroNodeSelect}
+          introState={introState}
+          replaySignal={arrivalReplaySignal}
+          onReplayIntro={handleReplayIntro}
+        />
 
         <AboutSection />
 
@@ -174,7 +328,7 @@ function PortfolioShell() {
         <ContactSection />
       </main>
 
-      <RollingBallTrack activeIndex={activeIndex} />
+      <RollingBallTrack activeIndex={activeIndex} hidden={introState !== 'done'} />
 
       <Suspense fallback={null}>
         <ProjectDetailModal
@@ -182,6 +336,18 @@ function PortfolioShell() {
           onClose={() => setSelectedProject(null)}
         />
       </Suspense>
+
+      {paletteHasLoaded && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+            onJumpSection={jumpToSection}
+            onSelectProject={setSelectedProject}
+            onReplayIntro={handleReplayIntro}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
