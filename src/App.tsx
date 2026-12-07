@@ -28,10 +28,18 @@ const ProjectDetailModal = lazy(() =>
   })),
 );
 
+const CommandPalette = lazy(() =>
+  import('./components/CommandPalette').then((m) => ({
+    default: m.CommandPalette,
+  })),
+);
+
 function PortfolioShell() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Software');
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
   const [highlightedProjectId, setHighlightedProjectId] = useState<string | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteHasLoaded, setPaletteHasLoaded] = useState(false);
   const { prefersReducedMotion } = usePointer();
   const isScreenMode = useScreenMode();
   const { activeId, activeIndex, setActiveId } = useActiveSection();
@@ -96,9 +104,34 @@ function PortfolioShell() {
     };
   }, []);
 
+  // Terminal Command Palette global shortcut: Ctrl/Cmd+K or ?
+  useEffect(() => {
+    const onGlobalKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inForm = Boolean(
+        target?.closest('input, textarea, select, [contenteditable="true"]'),
+      );
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteHasLoaded(true);
+        setPaletteOpen((prev) => !prev);
+        return;
+      }
+
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key === '?' && !inForm && !selectedProject) {
+        e.preventDefault();
+        setPaletteHasLoaded(true);
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, [selectedProject]);
+
   // Keyboard slide navigation (PageDown/PageUp/Space/ArrowUp/ArrowDown) in Screen Mode
   useEffect(() => {
-    if (!isScreenMode || selectedProject) return;
+    if (!isScreenMode || selectedProject || paletteOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -155,7 +188,17 @@ function PortfolioShell() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeIndex, isScreenMode, prefersReducedMotion, selectedProject, setActiveId]);
+  }, [activeIndex, isScreenMode, paletteOpen, prefersReducedMotion, selectedProject, setActiveId]);
+
+  const jumpToSection = (id: PortfolioSectionId) => {
+    setActiveId(id);
+    triggerPageTurn(id);
+    window.history.replaceState(null, '', `#${id}`);
+    document.getElementById(id)?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
 
   const handleHeroNodeSelect = (item: PortfolioItem) => {
     setActiveCategory(item.category);
@@ -233,6 +276,17 @@ function PortfolioShell() {
           onClose={() => setSelectedProject(null)}
         />
       </Suspense>
+
+      {paletteHasLoaded && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+            onJumpSection={jumpToSection}
+            onSelectProject={setSelectedProject}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

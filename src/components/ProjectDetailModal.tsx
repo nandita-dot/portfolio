@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { usePointer } from '../context/PointerContext';
 import type { PortfolioItem } from '../data/types';
 import { ArchitectureStrip } from './ArchitectureStrip';
+import { ProjectInteractiveWalkthrough } from './ProjectInteractiveWalkthrough';
 import { StatusBadge } from './StatusBadge';
 
 interface ProjectDetailModalProps {
@@ -166,6 +167,8 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
               </div>
 
               {project.architecture && <ArchitectureStrip diagram={project.architecture} />}
+
+              <ProjectInteractiveWalkthrough projectId={project.id} />
 
               <div>
                 <h4 className="font-mono-code text-xs font-semibold text-accent">
