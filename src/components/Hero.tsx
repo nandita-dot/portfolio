@@ -14,6 +14,7 @@ import { WorkstationIllustration } from './WorkstationIllustration';
 interface HeroProps {
   theme: PortfolioTheme;
   onSelectProject: (item: PortfolioItem) => void;
+  introState?: 'playing' | 'docking' | 'done';
   replaySignal?: number;
   onReplayIntro?: () => void;
 }
@@ -21,6 +22,7 @@ interface HeroProps {
 export function Hero({
   theme,
   onSelectProject,
+  introState = 'done',
   replaySignal = 0,
   onReplayIntro,
 }: HeroProps) {
@@ -79,6 +81,8 @@ export function Hero({
 
   const initialAnim = prefersReducedMotion ? false : { opacity: 0, y: 12 };
   const animateState = { opacity: 1, y: 0 };
+  const isStageCovering = introState === 'playing' && !prefersReducedMotion;
+  const isWorkstationDocked = introState === 'done' || prefersReducedMotion;
 
   const backdrop = (
     <>
@@ -104,7 +108,11 @@ export function Hero({
   );
 
   const textColumn = (
-    <div className="min-w-0">
+    <div
+      className={`min-w-0 transition-opacity duration-500 ${
+        isStageCovering ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'
+      }`}
+    >
       <motion.p
         initial={initialAnim}
         animate={animateState}
@@ -179,14 +187,18 @@ export function Hero({
       transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
       className="relative min-w-0"
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div
+        className={`mb-3 flex flex-wrap items-center justify-between gap-2 transition-opacity duration-500 ${
+          isStageCovering ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'
+        }`}
+      >
         <div className="flex items-center gap-3">
           <span className="font-mono-code text-xs text-muted">
             {heroMode === 'graph'
               ? 'interactive_node_field.canvas'
               : 'pixel_workstation.svg'}
           </span>
-          {onReplayIntro && isScreenMode && !prefersReducedMotion && (
+          {onReplayIntro && !prefersReducedMotion && (
             <button
               type="button"
               onClick={() => {
@@ -276,17 +288,13 @@ export function Hero({
         </div>
       ) : (
         <div
-          className={
+          className={`${
             isScreenMode
               ? '[&_[data-workstation-svg]]:mx-auto [&_[data-workstation-svg]]:max-h-[clamp(185px,36dvh,335px)] [&_[data-workstation-svg]]:w-auto'
-              : undefined
-          }
+              : ''
+          } ${isWorkstationDocked ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
         >
-          <WorkstationIllustration
-            theme={theme}
-            isScreenMode={isScreenMode}
-            replaySignal={replaySignal}
-          />
+          <WorkstationIllustration theme={theme} />
         </div>
       )}
     </motion.div>

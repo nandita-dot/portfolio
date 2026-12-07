@@ -4,6 +4,7 @@ import { useScreenMode } from '../hooks/useScreenMode';
 
 interface RollingBallTrackProps {
   activeIndex: number;
+  hidden?: boolean;
 }
 
 const SPRITE_SIZE = 44;
@@ -181,7 +182,7 @@ function PixelCompanionSprite({ pose }: { pose: CompanionPose }) {
   );
 }
 
-export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
+export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTrackProps) {
   const isScreenMode = useScreenMode();
   const { prefersReducedMotion } = usePointer();
 
@@ -291,7 +292,9 @@ export function RollingBallTrack({ activeIndex }: RollingBallTrackProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 z-30 flex justify-center px-5 sm:px-8"
+      className={`pointer-events-none fixed inset-x-0 z-30 flex justify-center px-5 transition-opacity duration-300 sm:px-8 ${
+        hidden ? 'opacity-0' : 'opacity-100'
+      }`}
       style={{ bottom: 'calc(max(0.75rem, env(safe-area-inset-bottom)) - 2px)' }}
     >
       <div

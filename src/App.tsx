@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { CustomCursor } from './components/CustomCursor';
+import { FullScreenArrivalStage } from './components/FullScreenArrivalStage';
 import { Hero } from './components/Hero';
 import { JourneySection } from './components/JourneySection';
 import { Navbar } from './components/Navbar';
@@ -34,6 +35,24 @@ const CommandPalette = lazy(() =>
   })),
 );
 
+const ARRIVAL_STORAGE_KEY = 'nn-arrival-played';
+
+function hasPlayedArrival(): boolean {
+  try {
+    return window.sessionStorage.getItem(ARRIVAL_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markArrivalPlayed() {
+  try {
+    window.sessionStorage.setItem(ARRIVAL_STORAGE_KEY, '1');
+  } catch {
+    // Ignore storage quota / privacy mode errors
+  }
+}
+
 function PortfolioShell() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Software');
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
@@ -46,8 +65,28 @@ function PortfolioShell() {
   const { theme, setTheme } = useTheme();
   const { soundEnabled, toggleSound, playJumpTone } = useSoundToggle(prefersReducedMotion);
   const [arrivalReplaySignal, setArrivalReplaySignal] = useState(0);
+  const [introState, setIntroState] = useState<'playing' | 'docking' | 'done'>(() => {
+    if (typeof window === 'undefined') return 'done';
+    if (prefersReducedMotion || hasPlayedArrival()) return 'done';
+    return 'playing';
+  });
   const activeIdRef = useRef(activeId);
   activeIdRef.current = activeId;
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setIntroState('done');
+    }
+  }, [prefersReducedMotion]);
+
+  const handleDockStart = useCallback(() => {
+    setIntroState((prev) => (prev === 'playing' ? 'docking' : prev));
+  }, []);
+
+  const handleArrivalComplete = useCallback(() => {
+    markArrivalPlayed();
+    setIntroState('done');
+  }, []);
 
   // Placeholder extension hook for an upcoming section transition (no visual behavior attached yet)
   const onSectionJump = (_from: PortfolioSectionId, _to: PortfolioSectionId) => {};
@@ -146,7 +185,7 @@ function PortfolioShell() {
 
   // Keyboard slide navigation (PageDown/PageUp/Space/ArrowUp/ArrowDown) in Screen Mode
   useEffect(() => {
-    if (!isScreenMode || selectedProject || paletteOpen) return;
+    if (!isScreenMode || selectedProject || paletteOpen || introState !== 'done') return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -198,17 +237,21 @@ function PortfolioShell() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isScreenMode, paletteOpen, prefersReducedMotion, selectedProject]);
+  }, [introState, isScreenMode, paletteOpen, prefersReducedMotion, selectedProject]);
 
   const jumpToSection = (id: PortfolioSectionId) => {
     performSectionJump(id);
   };
 
   const handleReplayIntro = () => {
-    setArrivalReplaySignal((n) => n + 1);
-    if (activeId !== 'hero') {
+    if (prefersReducedMotion) return;
+    if (activeIdRef.current !== 'hero') {
       performSectionJump('hero');
+    } else {
+      document.getElementById('hero')?.scrollIntoView({ behavior: 'instant', block: 'start' });
     }
+    setArrivalReplaySignal((n) => n + 1);
+    setIntroState('playing');
   };
 
   const handleHeroNodeSelect = (item: PortfolioItem) => {
@@ -241,6 +284,14 @@ function PortfolioShell() {
       <div className="spotlight-grid" aria-hidden="true" />
 
       <CustomCursor />
+      <FullScreenArrivalStage
+        active={introState !== 'done'}
+        isScreenMode={isScreenMode}
+        theme={theme}
+        prefersReducedMotion={prefersReducedMotion}
+        onDockStart={handleDockStart}
+        onComplete={handleArrivalComplete}
+      />
       <Navbar
         activeId={activeId}
         onSelectSection={(id) => performSectionJump(id)}
@@ -254,6 +305,7 @@ function PortfolioShell() {
         <Hero
           theme={theme}
           onSelectProject={handleHeroNodeSelect}
+          introState={introState}
           replaySignal={arrivalReplaySignal}
           onReplayIntro={handleReplayIntro}
         />
@@ -276,7 +328,7 @@ function PortfolioShell() {
         <ContactSection />
       </main>
 
-      <RollingBallTrack activeIndex={activeIndex} />
+      <RollingBallTrack activeIndex={activeIndex} hidden={introState !== 'done'} />
 
       <Suspense fallback={null}>
         <ProjectDetailModal
