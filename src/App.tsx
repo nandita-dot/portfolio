@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { AboutSection } from './components/AboutSection';
+import { CdTransitionOverlay, type CdCutState } from './components/CdTransitionOverlay';
 import { ContactSection } from './components/ContactSection';
 import { CustomCursor } from './components/CustomCursor';
 import { FullScreenArrivalStage } from './components/FullScreenArrivalStage';
@@ -66,19 +67,38 @@ function PortfolioShell() {
   const { theme, setTheme } = useTheme();
   const { soundEnabled, toggleSound, playJumpTone } = useSoundToggle(prefersReducedMotion);
   const [arrivalReplaySignal, setArrivalReplaySignal] = useState(0);
+  const [cdCut, setCdCut] = useState<CdCutState | null>(null);
+  const cdKeyRef = useRef(0);
+  const cdMidTimerRef = useRef<number | undefined>(undefined);
+  const cdEndTimerRef = useRef<number | undefined>(undefined);
   const [introState, setIntroState] = useState<'playing' | 'docking' | 'done'>(() => {
     if (typeof window === 'undefined') return 'done';
     if (prefersReducedMotion || hasPlayedArrival()) return 'done';
     return 'playing';
   });
   const activeIdRef = useRef(activeId);
-  activeIdRef.current = activeId;
+  const prevActiveIdRef = useRef(activeId);
+  const lastActiveChangeAtRef = useRef(0);
+  if (activeIdRef.current !== activeId) {
+    prevActiveIdRef.current = activeIdRef.current;
+    activeIdRef.current = activeId;
+    lastActiveChangeAtRef.current =
+      typeof performance !== 'undefined' ? performance.now() : 0;
+  }
 
   useEffect(() => {
     if (prefersReducedMotion) {
       setIntroState('done');
+      setCdCut(null);
     }
   }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    return () => {
+      if (cdMidTimerRef.current !== undefined) window.clearTimeout(cdMidTimerRef.current);
+      if (cdEndTimerRef.current !== undefined) window.clearTimeout(cdEndTimerRef.current);
+    };
+  }, []);
 
   const handleDockStart = useCallback(() => {
     setIntroState((prev) => (prev === 'playing' ? 'docking' : prev));
@@ -89,51 +109,91 @@ function PortfolioShell() {
     setIntroState('done');
   }, []);
 
-  // Placeholder extension hook for an upcoming section transition (no visual behavior attached yet)
-  const onSectionJump = (_from: PortfolioSectionId, _to: PortfolioSectionId) => {};
-
-  const performSectionJump = (
-    targetId: PortfolioSectionId,
-    options?: { updateHash?: boolean; scrollEl?: HTMLElement | null },
+  // Section-jump transition hook: far jumps (distance > 1) run a ~500ms terminal `cd` cut; ±1 moves scroll smoothly via Task 2
+  const onSectionJump = (
+    from: PortfolioSectionId,
+    to: PortfolioSectionId,
+    targetEl?: HTMLElement | null,
   ) => {
-    const { updateHash = true, scrollEl = null } = options ?? {};
-    const targetEl = scrollEl ?? document.getElementById(targetId);
-    const fromId = activeIdRef.current;
+    const resolveTarget = () => targetEl ?? document.getElementById(to);
 
-    const fromIdx = PORTFOLIO_SECTION_IDS.indexOf(fromId);
-    const toIdx = PORTFOLIO_SECTION_IDS.indexOf(targetId);
+    if (cdMidTimerRef.current !== undefined) window.clearTimeout(cdMidTimerRef.current);
+    if (cdEndTimerRef.current !== undefined) window.clearTimeout(cdEndTimerRef.current);
+
+    if (prefersReducedMotion) {
+      setCdCut(null);
+      resolveTarget()?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      return;
+    }
+
+    const fromIdx = PORTFOLIO_SECTION_IDS.indexOf(from);
+    const toIdx = PORTFOLIO_SECTION_IDS.indexOf(to);
     const jumpDistance =
       fromIdx !== -1 && toIdx !== -1 ? Math.abs(toIdx - fromIdx) : 0;
 
-    onSectionJump(fromId, targetId);
+    if (jumpDistance > 1) {
+      cdKeyRef.current += 1;
+      setCdCut({ key: cdKeyRef.current, targetId: to });
+
+      // Snap destination position + scroll-driven companion behind the midpoint veil (~240ms)
+      cdMidTimerRef.current = window.setTimeout(() => {
+        resolveTarget()?.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }, 240);
+
+      cdEndTimerRef.current = window.setTimeout(() => {
+        setCdCut(null);
+      }, 510);
+      return;
+    }
+
+    setCdCut(null);
+    resolveTarget()?.scrollIntoView({
+      behavior: jumpDistance === 1 ? 'smooth' : 'instant',
+      block: 'start',
+    });
+  };
+
+  const performSectionJump = (
+    targetId: PortfolioSectionId,
+    options?: {
+      updateHash?: boolean;
+      scrollEl?: HTMLElement | null;
+      fromOverride?: PortfolioSectionId;
+    },
+  ) => {
+    const { updateHash = true, scrollEl = null, fromOverride } = options ?? {};
+    const targetEl = scrollEl ?? document.getElementById(targetId);
+    const fromId = fromOverride ?? activeIdRef.current;
+
+    onSectionJump(fromId, targetId, targetEl);
     setActiveId(targetId);
     if (updateHash && window.location.hash !== `#${targetId}`) {
       window.history.pushState(null, '', `#${targetId}`);
     }
 
-    targetEl?.scrollIntoView({
-      behavior: prefersReducedMotion
-        ? 'auto'
-        : jumpDistance === 1
-          ? 'smooth'
-          : 'instant',
-      block: 'start',
-    });
     if (!prefersReducedMotion) {
       playJumpTone();
     }
   };
 
+  const performJumpRef = useRef(performSectionJump);
+  performJumpRef.current = performSectionJump;
+
   useEffect(() => {
     const onHashChange = () => {
       const hash = window.location.hash.replace('#', '') as PortfolioSectionId;
       if (PORTFOLIO_SECTION_IDS.includes(hash)) {
-        performSectionJump(hash, { updateHash: false });
+        const now = typeof performance !== 'undefined' ? performance.now() : 0;
+        const fromOverride =
+          activeIdRef.current === hash && now - lastActiveChangeAtRef.current < 400
+            ? prevActiveIdRef.current
+            : activeIdRef.current;
+        performJumpRef.current(hash, { updateHash: false, fromOverride });
       }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, [prefersReducedMotion]);
+  }, []);
 
   useEffect(() => {
     if (!highlightedProjectId) return;
@@ -255,10 +315,13 @@ function PortfolioShell() {
 
   const handleReplayIntro = () => {
     if (prefersReducedMotion) return;
-    if (activeIdRef.current !== 'hero') {
-      performSectionJump('hero');
-    } else {
-      document.getElementById('hero')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (cdMidTimerRef.current !== undefined) window.clearTimeout(cdMidTimerRef.current);
+    if (cdEndTimerRef.current !== undefined) window.clearTimeout(cdEndTimerRef.current);
+    setCdCut(null);
+    document.getElementById('hero')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    setActiveId('hero');
+    if (window.location.hash && window.location.hash !== '#hero') {
+      window.history.replaceState(null, '', '#hero');
     }
     setArrivalReplaySignal((n) => n + 1);
     setIntroState('playing');
@@ -302,6 +365,7 @@ function PortfolioShell() {
       <div className="spotlight-grid" aria-hidden="true" />
 
       <CustomCursor />
+      <CdTransitionOverlay cut={cdCut} />
       <FullScreenArrivalStage
         active={introState !== 'done'}
         isScreenMode={isScreenMode}

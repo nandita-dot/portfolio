@@ -187,6 +187,7 @@ export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTra
 
   const trackRef = useRef<HTMLDivElement>(null);
   const ballRef = useRef<HTMLDivElement>(null);
+  const bubbleRef = useRef<HTMLDivElement>(null);
   const trailDotRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
   const trackWidthRef = useRef(0);
@@ -328,11 +329,17 @@ export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTra
     if (!movingNow && snappedIndex !== settledIdxRef.current) {
       settledIdxRef.current = snappedIndex;
       setSettledIdx(snappedIndex);
+      if (bubbleRef.current && snappedIndex % 2 === 1) {
+        // Ensure bubble never flashes off-screen right on instant snap before React state commits
+        bubbleRef.current.style.opacity = '0';
+      }
       if (!hidden && snappedIndex !== lastBubbleIdxRef.current) {
         lastBubbleIdxRef.current = snappedIndex;
         setBubbleVisible(true);
         scheduleBubbleHide();
       }
+    } else if (bubbleRef.current) {
+      bubbleRef.current.style.opacity = '';
     }
   });
 
@@ -407,6 +414,7 @@ export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTra
 
           {!prefersReducedMotion && (
             <div
+              ref={bubbleRef}
               data-companion-bubble
               className={`font-mono-code absolute bottom-[8px] whitespace-nowrap rounded-[8px] border border-accent bg-canvas px-2.5 py-1 text-[11px] font-medium text-accent shadow-lg transition-opacity duration-200 ${
                 isRightEnd ? 'right-[90px]' : 'left-[90px]'
