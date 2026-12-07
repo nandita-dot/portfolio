@@ -26,6 +26,8 @@ interface WorkstationSceneSvgProps {
   activeLineIdx: number;
   pieces: WorkstationScenePieces;
   arrivalStage?: number;
+  walkDurationMs?: number;
+  walkEasing?: string;
   className?: string;
 }
 
@@ -35,6 +37,8 @@ export function WorkstationSceneSvg({
   activeLineIdx,
   pieces,
   arrivalStage = 7,
+  walkDurationMs = 1450,
+  walkEasing = 'cubic-bezier(0.42, 0, 0.2, 1)',
   className = 'h-auto w-full',
 }: WorkstationSceneSvgProps) {
   const skyLabel =
@@ -286,7 +290,7 @@ export function WorkstationSceneSvg({
           transition:
             prefersReducedMotion || !isWalking
               ? 'none'
-              : 'transform 1050ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease',
+              : `transform ${walkDurationMs}ms ${walkEasing}, opacity 280ms ease-in-out`,
         }}
       >
         {!isSeated ? (
