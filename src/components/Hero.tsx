@@ -305,6 +305,7 @@ export function Hero({
       id="hero"
       sectionRef={heroRef}
       ariaLabel="Introduction"
+      disableEntrance
       visualFirstOnDesktop={false}
       columnsClassName="lg:grid-cols-[0.95fr_1.05fr]"
       backdrop={backdrop}

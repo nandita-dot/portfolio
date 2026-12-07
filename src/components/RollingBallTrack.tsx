@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePointer } from '../context/PointerContext';
 import { useScreenMode } from '../hooks/useScreenMode';
+import { useScrollProgress } from '../hooks/useScrollProgress';
 
 interface RollingBallTrackProps {
   activeIndex: number;
@@ -10,8 +11,6 @@ interface RollingBallTrackProps {
 const SPRITE_SIZE = 44;
 const DESK_WIDTH = 40;
 const GROUP_WIDTH = 84;
-const BASE_TRAVEL_MS = 780;
-const MAX_TRAVEL_MS = 1200;
 const BUBBLE_HOLD_MS = 2500;
 
 const POSES = [
@@ -187,107 +186,169 @@ export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTra
   const { prefersReducedMotion } = usePointer();
 
   const trackRef = useRef<HTMLDivElement>(null);
-  const prevIdxRef = useRef(activeIndex);
-  const [trackWidth, setTrackWidth] = useState(0);
-  const [facingRight, setFacingRight] = useState(true);
-  const [isMoving, setIsMoving] = useState(false);
-  const [travelDurationMs, setTravelDurationMs] = useState(BASE_TRAVEL_MS);
-  const [bubbleVisible, setBubbleVisible] = useState(() => !prefersReducedMotion);
+  const ballRef = useRef<HTMLDivElement>(null);
+  const trailDotRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
-  // Measure horizontal track length on mount/resize without layout work during motion
+  const trackWidthRef = useRef(0);
+  const lastProgressRef = useRef(activeIndex);
+  const prevXRef = useRef(0);
+  const isMovingRef = useRef(false);
+  const facingRightRef = useRef(activeIndex % 2 === 0);
+  const settledIdxRef = useRef(activeIndex);
+  const lastBubbleIdxRef = useRef(0);
+  const bubbleTimerRef = useRef<number | undefined>(undefined);
+
+  const [settledIdx, setSettledIdx] = useState(activeIndex);
+  const [facingRight, setFacingRight] = useState(() => activeIndex % 2 === 0);
+  const [isMoving, setIsMoving] = useState(false);
+  const [bubbleVisible, setBubbleVisible] = useState(false);
+
+  const applyTrackDom = useCallback(
+    (progress: number, isSettled: boolean, snappedIndex: number, moveFacingRight: boolean) => {
+      const maxTravel = Math.max(0, trackWidthRef.current - GROUP_WIDTH);
+      const maxSeg = Math.max(0, POSES.length - 2);
+      const segIdx = Math.min(maxSeg, Math.max(0, Math.floor(progress)));
+      const t = Math.min(1, Math.max(0, progress - segIdx));
+      const x0 = segIdx % 2 === 1 ? maxTravel : 0;
+      const x1 = (segIdx + 1) % 2 === 1 ? maxTravel : 0;
+      const x = isSettled ? (snappedIndex % 2 === 1 ? maxTravel : 0) : x0 + (x1 - x0) * t;
+
+      if (ballRef.current) {
+        ballRef.current.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      }
+
+      for (let step = 0; step < 4; step++) {
+        const dot = trailDotRefs.current[step];
+        if (!dot) continue;
+        const scale = 1 - step * 0.16;
+        const trailX = moveFacingRight
+          ? Math.max(0, x - (step + 1) * 14)
+          : Math.min(maxTravel + DESK_WIDTH, x + GROUP_WIDTH + (step + 1) * 14);
+        dot.style.transform = `translate3d(${trailX.toFixed(1)}px, 0, 0) scale(${scale})`;
+        dot.style.opacity = !isSettled ? (0.55 - step * 0.12).toFixed(2) : '0';
+      }
+
+      return x;
+    },
+    [],
+  );
+
+  // Measure horizontal track length on mount/resize without layout thrash during scroll
   useLayoutEffect(() => {
     if (!isScreenMode || !trackRef.current) return;
     const el = trackRef.current;
 
     const measure = () => {
-      setTrackWidth(el.clientWidth);
+      trackWidthRef.current = el.clientWidth;
+      const idx = prefersReducedMotion ? activeIndex : settledIdxRef.current;
+      const snapped = Math.abs(lastProgressRef.current - Math.round(lastProgressRef.current)) <= 0.03;
+      applyTrackDom(
+        prefersReducedMotion ? activeIndex : lastProgressRef.current,
+        prefersReducedMotion || snapped,
+        idx,
+        facingRightRef.current,
+      );
     };
     measure();
 
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [isScreenMode]);
+  }, [activeIndex, applyTrackDom, isScreenMode, prefersReducedMotion]);
 
-  const isRightEnd = activeIndex % 2 === 1;
-  const maxTravel = Math.max(0, trackWidth - GROUP_WIDTH);
-  const targetX = isRightEnd ? maxTravel : 0;
-  const poseIdx = Math.max(0, Math.min(POSES.length - 1, activeIndex));
-  const settledPose = POSES[poseIdx] ?? 'typing';
-  const activePose: CompanionPose =
-    isMoving && !prefersReducedMotion ? 'pushing' : settledPose;
-  const caption = SECTION_CAPTIONS[poseIdx] ?? SECTION_CAPTIONS[0];
+  const scheduleBubbleHide = useCallback(() => {
+    if (bubbleTimerRef.current !== undefined) {
+      window.clearTimeout(bubbleTimerRef.current);
+    }
+    bubbleTimerRef.current = window.setTimeout(() => {
+      setBubbleVisible(false);
+    }, BUBBLE_HOLD_MS);
+  }, []);
 
-  // Auto-hide initial hero speech bubble after ~2.5s ONLY while still at initial index 0
   useEffect(() => {
-    if (prefersReducedMotion || !isScreenMode) {
+    return () => {
+      if (bubbleTimerRef.current !== undefined) {
+        window.clearTimeout(bubbleTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Show Hero initial bubble cleanly once intro finishes docking
+  useEffect(() => {
+    if (prefersReducedMotion || !isScreenMode || hidden) {
       setBubbleVisible(false);
       return;
     }
-    const initialFade = window.setTimeout(() => {
-      if (prevIdxRef.current === 0) {
+    lastBubbleIdxRef.current = settledIdxRef.current;
+    setBubbleVisible(true);
+    scheduleBubbleHide();
+  }, [hidden, isScreenMode, prefersReducedMotion, scheduleBubbleHide]);
+
+  // Pure scroll-driven choreography between snap points (zero wheel hijacking, zero timers for motion)
+  useScrollProgress(isScreenMode && !prefersReducedMotion, ({ progress, snappedIndex, isSettled, direction }) => {
+    lastProgressRef.current = progress;
+    const maxTravel = Math.max(0, trackWidthRef.current - GROUP_WIDTH);
+    const maxSeg = Math.max(0, POSES.length - 2);
+    const segIdx = Math.min(maxSeg, Math.max(0, Math.floor(progress)));
+    const t = Math.min(1, Math.max(0, progress - segIdx));
+    const x0 = segIdx % 2 === 1 ? maxTravel : 0;
+    const x1 = (segIdx + 1) % 2 === 1 ? maxTravel : 0;
+    const nextX = isSettled ? (snappedIndex % 2 === 1 ? maxTravel : 0) : x0 + (x1 - x0) * t;
+
+    let nextFacingRight: boolean;
+    if (!isSettled) {
+      const dx = nextX - prevXRef.current;
+      if (Math.abs(dx) > 0.25) {
+        nextFacingRight = dx > 0;
+      } else {
+        nextFacingRight = (x1 - x0) * direction >= 0;
+      }
+    } else {
+      // Settled at left end faces inward right; settled at right end faces inward left
+      nextFacingRight = snappedIndex % 2 === 0;
+    }
+
+    applyTrackDom(progress, isSettled, snappedIndex, nextFacingRight);
+    prevXRef.current = nextX;
+
+    const movingNow = !isSettled;
+    if (movingNow !== isMovingRef.current) {
+      isMovingRef.current = movingNow;
+      setIsMoving(movingNow);
+      if (movingNow) {
         setBubbleVisible(false);
       }
-    }, BUBBLE_HOLD_MS);
-    return () => window.clearTimeout(initialFade);
-  }, [isScreenMode, prefersReducedMotion]);
-
-  useEffect(() => {
-    if (prevIdxRef.current === activeIndex) return;
-    const delta = Math.abs(activeIndex - prevIdxRef.current);
-    const wasRight = prevIdxRef.current % 2 === 1;
-    const nowRight = activeIndex % 2 === 1;
-    prevIdxRef.current = activeIndex;
-
-    if (prefersReducedMotion) {
-      setIsMoving(false);
-      setBubbleVisible(false);
-      return;
     }
 
-    setBubbleVisible(false);
-    const scaledDuration =
-      delta <= 1
-        ? BASE_TRAVEL_MS
-        : Math.min(MAX_TRAVEL_MS, BASE_TRAVEL_MS + (delta - 1) * 140);
-    setTravelDurationMs(scaledDuration);
-
-    const arrivalDelay = wasRight === nowRight ? 90 : scaledDuration;
-
-    let settleTimer: number | undefined;
-    if (wasRight !== nowRight) {
-      setFacingRight(nowRight);
-      setIsMoving(true);
-      settleTimer = window.setTimeout(() => {
-        setIsMoving(false);
-      }, scaledDuration);
+    if (nextFacingRight !== facingRightRef.current) {
+      facingRightRef.current = nextFacingRight;
+      setFacingRight(nextFacingRight);
     }
 
-    const showBubbleTimer = window.setTimeout(() => {
-      setBubbleVisible(true);
-    }, arrivalDelay);
-
-    const hideBubbleTimer = window.setTimeout(() => {
-      setBubbleVisible(false);
-    }, arrivalDelay + BUBBLE_HOLD_MS);
-
-    return () => {
-      if (settleTimer !== undefined) window.clearTimeout(settleTimer);
-      window.clearTimeout(showBubbleTimer);
-      window.clearTimeout(hideBubbleTimer);
-    };
-  }, [activeIndex, prefersReducedMotion]);
+    if (!movingNow && snappedIndex !== settledIdxRef.current) {
+      settledIdxRef.current = snappedIndex;
+      setSettledIdx(snappedIndex);
+      if (!hidden && snappedIndex !== lastBubbleIdxRef.current) {
+        lastBubbleIdxRef.current = snappedIndex;
+        setBubbleVisible(true);
+        scheduleBubbleHide();
+      }
+    }
+  });
 
   if (!isScreenMode) {
     return null;
   }
 
-  const moveTransition = prefersReducedMotion
-    ? 'none'
-    : `transform ${travelDurationMs}ms cubic-bezier(0.42, 0, 0.22, 1)`;
-
-  const showDeskFirst = isMoving ? !facingRight : isRightEnd;
-  const spriteFacesRight = isMoving ? facingRight : !isRightEnd;
+  const effectiveIdx = prefersReducedMotion ? activeIndex : settledIdx;
+  const poseIdx = Math.max(0, Math.min(POSES.length - 1, effectiveIdx));
+  const settledPose = POSES[poseIdx] ?? 'typing';
+  const activePose: CompanionPose =
+    isMoving && !prefersReducedMotion ? 'pushing' : settledPose;
+  const caption = SECTION_CAPTIONS[poseIdx] ?? SECTION_CAPTIONS[0];
+  const isRightEnd = effectiveIdx % 2 === 1;
+  const spriteFacesRight = prefersReducedMotion ? !isRightEnd : facingRight;
+  const showDeskFirst = isMoving ? !spriteFacesRight : isRightEnd;
 
   return (
     <div
@@ -302,32 +363,24 @@ export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTra
         className="relative w-full max-w-6xl"
         style={{ height: `${SPRITE_SIZE}px` }}
       >
-        {/* Subtle pixel trail dots lagging behind pushed desk during travel */}
+        {/* Subtle pixel trail dots lagging behind pushed desk during scroll travel */}
         {!prefersReducedMotion &&
-          [0, 1, 2, 3].map((step) => {
-            const lagMs = 70 * (step + 1);
-            const trailScale = 1 - step * 0.16;
-            const trailX = isRightEnd
-              ? Math.max(0, targetX - (step + 1) * 16)
-              : Math.min(maxTravel + DESK_WIDTH, targetX + GROUP_WIDTH + step * 16);
-            return (
-              <span
-                key={step}
-                className="absolute bottom-[3px] h-[6px] w-[6px] rounded-[1px] bg-accent"
-                style={{
-                  transform: `translate3d(${trailX}px, 0, 0) scale(${trailScale})`,
-                  opacity: isMoving ? 0.55 - step * 0.12 : 0,
-                  transition: `transform ${travelDurationMs + lagMs}ms cubic-bezier(0.42, 0, 0.22, 1), opacity 220ms ease`,
-                }}
-              />
-            );
-          })}
+          [0, 1, 2, 3].map((step) => (
+            <span
+              key={step}
+              ref={(el) => {
+                trailDotRefs.current[step] = el;
+              }}
+              className="absolute bottom-[3px] h-[6px] w-[6px] rounded-[1px] bg-accent opacity-0"
+            />
+          ))}
 
-        {/* Scroll-following Nandita sprite pushing compact pixel workstation desk */}
+        {/* Scroll-driven Nandita sprite pushing compact pixel workstation desk */}
         <div
+          ref={ballRef}
           data-rolling-ball
           data-companion-pose={activePose}
-          data-companion-moving={isMoving ? 'true' : 'false'}
+          data-companion-moving={isMoving && !prefersReducedMotion ? 'true' : 'false'}
           data-companion-dir={spriteFacesRight ? 'right' : 'left'}
           data-end={isRightEnd ? 'right' : 'left'}
           className={`absolute top-0 flex items-end gap-0 ${
@@ -336,8 +389,6 @@ export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTra
           style={{
             width: `${GROUP_WIDTH}px`,
             height: `${SPRITE_SIZE}px`,
-            transform: `translate3d(${targetX}px, 0, 0)`,
-            transition: moveTransition,
           }}
         >
           <div
@@ -350,7 +401,7 @@ export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTra
           </div>
 
           <CompactPixelDesk
-            isPushing={isMoving}
+            isPushing={isMoving && !prefersReducedMotion}
             prefersReducedMotion={prefersReducedMotion}
           />
 
@@ -359,7 +410,7 @@ export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTra
               data-companion-bubble
               className={`font-mono-code absolute bottom-[8px] whitespace-nowrap rounded-[8px] border border-accent bg-canvas px-2.5 py-1 text-[11px] font-medium text-accent shadow-lg transition-opacity duration-200 ${
                 isRightEnd ? 'right-[90px]' : 'left-[90px]'
-              } ${bubbleVisible ? 'opacity-100' : 'opacity-0'}`}
+              } ${bubbleVisible && !isMoving ? 'opacity-100' : 'opacity-0'}`}
             >
               {caption}
             </div>

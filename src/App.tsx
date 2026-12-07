@@ -10,6 +10,7 @@ import { Navbar } from './components/Navbar';
 import { PixelSkyScene } from './components/PixelSkyScene';
 import { ResearchSection } from './components/ResearchSection';
 import { RollingBallTrack } from './components/RollingBallTrack';
+import { ScrollSceneLayer } from './components/ScrollSceneLayer';
 import { StackMapSection } from './components/StackMapSection';
 import { WorkSection } from './components/WorkSection';
 import { PointerProvider, usePointer } from './context/PointerContext';
@@ -99,6 +100,11 @@ function PortfolioShell() {
     const targetEl = scrollEl ?? document.getElementById(targetId);
     const fromId = activeIdRef.current;
 
+    const fromIdx = PORTFOLIO_SECTION_IDS.indexOf(fromId);
+    const toIdx = PORTFOLIO_SECTION_IDS.indexOf(targetId);
+    const jumpDistance =
+      fromIdx !== -1 && toIdx !== -1 ? Math.abs(toIdx - fromIdx) : 0;
+
     onSectionJump(fromId, targetId);
     setActiveId(targetId);
     if (updateHash && window.location.hash !== `#${targetId}`) {
@@ -106,7 +112,11 @@ function PortfolioShell() {
     }
 
     targetEl?.scrollIntoView({
-      behavior: prefersReducedMotion ? 'auto' : 'instant',
+      behavior: prefersReducedMotion
+        ? 'auto'
+        : jumpDistance === 1
+          ? 'smooth'
+          : 'instant',
       block: 'start',
     });
     if (!prefersReducedMotion) {
@@ -274,12 +284,20 @@ function PortfolioShell() {
         Skip to main content
       </a>
 
-      {/* Cursor spotlight, pixel sky backdrop & terminal grid texture */}
-      <PixelSkyScene
-        theme={theme}
-        variant="backdrop"
-        prefersReducedMotion={prefersReducedMotion}
-      />
+      {/* Cursor spotlight, Screen Mode parallax screenplay (desktop) or subtle sky backdrop (mobile) */}
+      {isScreenMode ? (
+        <ScrollSceneLayer
+          theme={theme}
+          activeIndex={activeIndex}
+          hidden={introState !== 'done'}
+        />
+      ) : (
+        <PixelSkyScene
+          theme={theme}
+          variant="backdrop"
+          prefersReducedMotion={prefersReducedMotion}
+        />
+      )}
       <div className="spotlight-backdrop" aria-hidden="true" />
       <div className="spotlight-grid" aria-hidden="true" />
 
@@ -301,7 +319,7 @@ function PortfolioShell() {
         onToggleSound={toggleSound}
       />
 
-      <main id="main-content" tabIndex={-1} className="outline-none">
+      <main id="main-content" tabIndex={-1} className="relative z-10 outline-none">
         <Hero
           theme={theme}
           onSelectProject={handleHeroNodeSelect}
