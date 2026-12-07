@@ -43,7 +43,7 @@ export const journeyItems: JourneyItem[] = [
     period: '2026',
     stage: 'Shipping',
     icon: 'hackathon',
-    detail: 'Top 10 national team building RoadSafe India (frontend, UX, testing, and QA).',
+    detail: 'Top 10 national team building RoadSafe (frontend development, UX design, testing, and QA).',
     visibility: 'public',
   },
   {
@@ -67,7 +67,7 @@ export const journeyItems: JourneyItem[] = [
     stage: 'Analytics',
     icon: 'analytics',
     detail:
-      'Built BERTopic, VADER, 0.75 drift detection, and TreeSHAP dashboard over 535K+ reviews.',
+      'Built BERTopic, VADER, 0.75 drift detection, and TreeSHAP dashboard over 535,320 reviews.',
     visibility: 'public',
   },
   {
@@ -93,7 +93,7 @@ export const journeyItems: JourneyItem[] = [
     icon: 'ledger',
     isDashed: true,
     detail:
-      'Started 23 Nov 2026 with one teammate (target release 14 Feb 2027); simulated bank only.',
+      'Started 23 Nov 2026 with one teammate (planned release 14 Feb 2027); simulated bank only.',
     visibility: 'public',
   },
   {

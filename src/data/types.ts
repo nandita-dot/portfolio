@@ -81,10 +81,12 @@ export interface ResearchItem {
   features?: string[];
   cvResults?: {
     metricLabel: string;
-    datasetSplitNote: string;
-    heldOutBaselineNote: string;
+    datasetSplitNote?: string;
+    heldOutBaselineNote?: string;
     honestFinding: string;
-    bars: CvBarResult[];
+    datasetOverview?: string;
+    limitations?: string[];
+    bars?: CvBarResult[];
   };
   gaps?: string[];
   futureDirections?: string[];

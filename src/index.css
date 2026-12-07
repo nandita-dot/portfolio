@@ -20,6 +20,7 @@
   --green-terminal: #64D98B;
   --green-secondary: #369C68;
   --cream-contrast: #F1E8CF;
+  --nav-height: 4rem;
 
   --font-pixel: "Silkscreen", "JetBrains Mono", monospace;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -92,6 +93,52 @@
   background-image: radial-gradient(circle, rgba(100, 217, 139, 0.55) 1.5px, transparent 1.6px);
   background-size: 12px 4px;
   background-repeat: repeat-x;
+}
+
+/* Flowing fallback default: natural vertical flow with sticky-header anchor clearance */
+html {
+  scroll-padding-top: var(--nav-height);
+}
+
+/* Screen Mode (>= 1024px wide AND >= 520px tall): slide-by-slide full-viewport layout */
+@media (min-width: 1024px) and (min-height: 520px) {
+  html {
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--nav-height);
+  }
+
+  .screen-section {
+    height: calc(100dvh - var(--nav-height));
+    min-height: calc(100dvh - var(--nav-height));
+    max-height: calc(100dvh - var(--nav-height));
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(0.75rem, 2dvh, 2rem) !important;
+    padding-bottom: max(0.85rem, env(safe-area-inset-bottom)) !important;
+    overflow: hidden;
+  }
+
+  .screen-section .dotted-green-divider {
+    margin-bottom: 0 !important;
+  }
+
+  .screen-section .text-section-title {
+    font-size: clamp(1.65rem, 2.5vw + 0.7dvh, 2.85rem);
+    line-height: 1.06;
+  }
+
+  .screen-section .text-hero-title {
+    font-size: clamp(2.25rem, 4vw + 1.1dvh, 4.75rem);
+    line-height: 1.04;
+  }
+
+  .screen-section .text-lead {
+    font-size: clamp(1rem, 0.4vw + 0.9dvh, 1.25rem);
+    line-height: 1.5;
+  }
 }
 
 /* Subtle cursor spotlight + terminal grid texture */

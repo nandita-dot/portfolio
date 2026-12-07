@@ -7,10 +7,13 @@ import { Hero } from './components/Hero';
 import { JourneySection } from './components/JourneySection';
 import { Navbar } from './components/Navbar';
 import { ResearchSection } from './components/ResearchSection';
+import { RollingBallTrack } from './components/RollingBallTrack';
 import { StackMapSection } from './components/StackMapSection';
 import { WorkSection } from './components/WorkSection';
-import { PointerProvider } from './context/PointerContext';
+import { PointerProvider, usePointer } from './context/PointerContext';
 import type { PortfolioItem, ProjectCategory } from './data/types';
+import { PORTFOLIO_SECTION_IDS, useActiveSection } from './hooks/useActiveSection';
+import { useScreenMode } from './hooks/useScreenMode';
 
 const ProjectDetailModal = lazy(() =>
   import('./components/ProjectDetailModal').then((m) => ({
@@ -22,6 +25,9 @@ function PortfolioShell() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Software');
   const [selectedProject, setSelectedProject] = useState<PortfolioItem | null>(null);
   const [highlightedProjectId, setHighlightedProjectId] = useState<string | null>(null);
+  const { prefersReducedMotion } = usePointer();
+  const isScreenMode = useScreenMode();
+  const { activeId, activeIndex, setActiveId } = useActiveSection();
 
   useEffect(() => {
     if (!highlightedProjectId) return;
@@ -29,14 +35,105 @@ function PortfolioShell() {
     return () => window.clearTimeout(timer);
   }, [highlightedProjectId]);
 
+  // Align deep-linked hash URLs (e.g. /#research) after React mounts and fonts settle
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '');
+    if (!hash) return;
+    let cancelled = false;
+
+    const align = () => {
+      if (cancelled) return;
+      const target = document.getElementById(hash);
+      if (!target) return;
+      requestAnimationFrame(() => {
+        if (!cancelled) {
+          target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
+      });
+    };
+
+    align();
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(align);
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Keyboard slide navigation (PageDown/PageUp/Space/ArrowUp/ArrowDown) in Screen Mode
+  useEffect(() => {
+    if (!isScreenMode || selectedProject) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+
+      let step: number | 'home' | 'end' | null = null;
+      if (e.key === 'PageDown' || e.key === 'ArrowDown') step = 1;
+      else if (e.key === 'PageUp' || e.key === 'ArrowUp') step = -1;
+      else if (e.key === ' ') {
+        if (target?.closest('a, button, [role="button"], [role="tab"]')) return;
+        step = e.shiftKey ? -1 : 1;
+      } else if (e.key === 'Home' && !target?.closest('[role="tablist"]')) {
+        step = 'home';
+      } else if (e.key === 'End' && !target?.closest('[role="tablist"]')) {
+        step = 'end';
+      }
+
+      if (step === null) return;
+
+      const sections = PORTFOLIO_SECTION_IDS.map((id) => document.getElementById(id)).filter(
+        (el): el is HTMLElement => Boolean(el),
+      );
+      if (sections.length === 0) return;
+
+      // Determine current snapped slide by distance from navbar bottom (~64px)
+      let currentIdx = 0;
+      let bestDist = Infinity;
+      sections.forEach((sec, idx) => {
+        const d = Math.abs(sec.getBoundingClientRect().top - 64);
+        if (d < bestDist) {
+          bestDist = d;
+          currentIdx = idx;
+        }
+      });
+
+      const nextIdx =
+        step === 'home'
+          ? 0
+          : step === 'end'
+            ? sections.length - 1
+            : Math.max(0, Math.min(sections.length - 1, currentIdx + step));
+
+      e.preventDefault();
+      setActiveId(PORTFOLIO_SECTION_IDS[nextIdx]);
+      sections[nextIdx].scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isScreenMode, prefersReducedMotion, selectedProject, setActiveId]);
+
   const handleHeroNodeSelect = (item: PortfolioItem) => {
     setActiveCategory(item.category);
     setHighlightedProjectId(item.id);
+    setActiveId('work');
 
     requestAnimationFrame(() => {
-      const cardEl = document.getElementById(`project-card-${item.id}`);
-      const target = cardEl ?? document.getElementById('work');
-      target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const target = isScreenMode
+        ? document.getElementById('work')
+        : (document.getElementById(`project-card-${item.id}`) ?? document.getElementById('work'));
+      target?.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
     });
   };
 
@@ -54,7 +151,7 @@ function PortfolioShell() {
       <div className="spotlight-grid" aria-hidden="true" />
 
       <CustomCursor />
-      <Navbar />
+      <Navbar activeId={activeId} onSelectSection={setActiveId} />
 
       <main id="main-content" tabIndex={-1} className="outline-none">
         <Hero onSelectProject={handleHeroNodeSelect} />
@@ -76,6 +173,8 @@ function PortfolioShell() {
 
         <ContactSection />
       </main>
+
+      <RollingBallTrack activeIndex={activeIndex} />
 
       <Suspense fallback={null}>
         <ProjectDetailModal

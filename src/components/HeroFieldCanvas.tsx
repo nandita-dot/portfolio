@@ -532,7 +532,7 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
     // Draw collision-free project label pills on top of links
     for (const item of labelsToDraw) {
       const { node, rect, fontSize, isHovered } = item;
-      ctx.fillStyle = isHovered ? 'rgba(23, 28, 36, 0.92)' : 'rgba(13, 16, 21, 0.76)';
+      ctx.fillStyle = isHovered ? 'rgba(23, 28, 36, 0.82)' : 'rgba(13, 16, 21, 0.66)';
       ctx.beginPath();
       ctx.roundRect(rect.x, rect.y, rect.w, rect.h, 4);
       ctx.fill();
@@ -715,7 +715,7 @@ export function HeroFieldCanvas({ onSelectProject }: HeroFieldCanvasProps) {
           role="status"
           aria-live="polite"
           style={tooltipStyle}
-          className="pointer-events-none absolute z-20 rounded-[10px] border border-[#64D98B] bg-[#171C24]/95 p-3 shadow-xl backdrop-blur-xs"
+          className="pointer-events-none absolute z-20 rounded-[10px] border border-[#64D98B] bg-[#171C24]/85 p-3 shadow-xl backdrop-blur-xs"
         >
           <div className="mb-1 flex items-center justify-between gap-2">
             <span className="font-mono-code text-xs font-semibold text-[#64D98B]">

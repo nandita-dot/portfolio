@@ -22,7 +22,9 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
     setCursorMode('default');
     previousFocusRef.current = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
     requestAnimationFrame(() => {
@@ -58,7 +60,8 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = prevOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
       previousFocusRef.current?.focus();
     };
   }, [project, onClose, setCursorMode]);
@@ -78,7 +81,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
         >
           <div
             onClick={onClose}
-            className="fixed inset-0 bg-[#0D1015]/85 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0D1015]/75 backdrop-blur-sm"
             aria-hidden="true"
           />
 

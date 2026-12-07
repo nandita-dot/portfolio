@@ -6,40 +6,32 @@ export const researchItems: ResearchItem[] = [
     projectId: 'issue-escalation-research',
     title: 'Predicting customer issue escalation',
     shortTitle: 'Issue escalation prediction',
-    venueContext: 'IEEE-style conference paper (team of four; led much of the research)',
-    roleNote: 'Led much of the research building on the implemented Customer Feedback Intelligence System.',
+    venueContext:
+      'IEEE-style conference paper (Four student authors under faculty guidance, Acharya Institute of Technology)',
+    roleNote:
+      'Led much of the research building on the implemented Customer Feedback Intelligence System.',
     status: 'Submitted, awaiting decision',
     visibility: 'public',
     kind: 'Empirical conference paper',
     researchQuestion:
-      'Can multiple temporal signals predict which customer-feedback issues will escalate soon, before they become severe?',
+      'Can multiple temporal signals in historical customer reviews indicate which issues are likely to escalate in the near future before they become severe?',
     summary:
-      'Evaluated seven temporal issue signals across Foodpanda, Uber Eats, and Zomato reviews using chronological walk-forward validation and TreeSHAP explainability.',
-    features: [
-      'Frequency',
-      'Prevalence',
-      'Prevalence growth',
-      'Growth acceleration',
-      'Negative ratio',
-      'Negative ratio change',
-      'Persistence',
-    ],
+      'Evaluated multiple temporal signals covering issue volume, trend, and sentiment context across 535,320 dated one-star reviews from three food-delivery platforms (Foodpanda, Uber Eats, and Zomato) spanning May 2011 to September 2020 across 9 issue categories, using strict chronological validation with leakage controls and TreeSHAP explainability.',
     methodology: [
-      'Frozen experiment of 1,003 observable issue-level observations (614 train, 389 test) using a chronological split.',
-      'Five-fold chronological walk-forward cross-validation with a two-month purge to reduce temporal leakage.',
-      'PR-AUC selected as the primary metric because classes are imbalanced; TreeSHAP used to explain Random Forest predictions.',
+      'Dataset spans 535,320 dated one-star reviews from Foodpanda, Uber Eats, and Zomato (May 2011 to September 2020) grouped into 9 broad issue categories.',
+      'Uses multiple temporal signals covering issue volume, trend, and sentiment context evaluated under strict chronological validation with leakage controls.',
+      'Evaluates ranking quality with PR-AUC and top-20% prioritization metrics alongside TreeSHAP for model explainability.',
     ],
     cvResults: {
-      metricLabel: 'Mean PR-AUC in 5-fold chronological walk-forward cross-validation',
-      datasetSplitNote: '1,003 issue-level observations (614 train, 389 test) across Foodpanda, Uber Eats, and Zomato.',
-      heldOutBaselineNote: 'Held-out test majority-class PR-AUC: 0.1954.',
+      metricLabel: 'Evaluation summary (chronological validation with leakage controls)',
+      datasetOverview:
+        '535,320 dated one-star reviews · 3 platforms (Foodpanda, Uber Eats, Zomato) · 9 issue categories · May 2011 to September 2020.',
       honestFinding:
-        'Logistic Regression scored higher than Random Forest on cross-validation mean PR-AUC. These results reflect statistical associations rather than causal relationships.',
-      bars: [
-        { model: 'Majority baseline', meanPrAuc: 0.1975 },
-        { model: 'Severity baseline', meanPrAuc: 0.209 },
-        { model: 'Random Forest', meanPrAuc: 0.3191 },
-        { model: 'Logistic Regression', meanPrAuc: 0.3739, note: 'Highest CV mean PR-AUC' },
+        'No single model won on every measure: Logistic Regression scored higher on PR-AUC while Random Forest was stronger at ranking the top 20% of flagged issues. Findings reflect statistical associations rather than causal relationships.',
+      limitations: [
+        'Restricted to one-star reviews from three food-delivery apps; not generalizable to mixed ratings or other domains without external validation.',
+        'Substantial heterogeneity exists across business categories, and low-volume issues are excluded rather than predicted.',
+        'Research prototype only—not production-deployed.',
       ],
     },
   },
@@ -48,7 +40,8 @@ export const researchItems: ResearchItem[] = [
     projectId: 'sensor-drift-chapter',
     title: 'Machine Learning-Based Sensor Drift Detection and Compensation in IoT Systems: Techniques, Challenges and Edge Computing Approaches',
     shortTitle: 'Sensor drift in IoT',
-    venueContext: 'Book chapter in Advances in Sensors and Internet of Things, Volume 6S3, 2026, IIP International Publishers',
+    venueContext:
+      'Book chapter in Advances in Sensors and Internet of Things, Volume 6S3, 2026, IIP International Publishers',
     roleNote: 'Literature review comparing existing approaches (not a new algorithm).',
     status: 'Submitted, awaiting decision',
     visibility: 'public',

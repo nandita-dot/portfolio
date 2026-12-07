@@ -7,6 +7,7 @@ interface TiltCardProps {
   onClick: () => void;
   highlighted?: boolean;
   isDashed?: boolean;
+  compact?: boolean;
   variant?: 'panel' | 'open' | 'featured' | 'blueprint';
   children: React.ReactNode;
   ariaLabel: string;
@@ -17,6 +18,7 @@ export function TiltCard({
   onClick,
   highlighted = false,
   isDashed = false,
+  compact = false,
   variant = 'panel',
   children,
   ariaLabel,
@@ -48,11 +50,14 @@ export function TiltCard({
     setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
   };
 
-  const variantClasses =
-    variant === 'featured'
+  const variantClasses = compact
+    ? variant === 'blueprint'
+      ? 'rounded-[14px] border border-dashed bg-[#12171E] p-2.5 xl:p-3.5'
+      : 'rounded-[14px] border bg-[#171C24] p-2.5 xl:p-3.5'
+    : variant === 'featured'
       ? 'rounded-[16px] border bg-gradient-to-br from-[#171C24] via-[#131820] to-[#0D1015] p-6 sm:p-9'
       : variant === 'open'
-        ? 'rounded-[14px] border border-[#2A333E]/60 bg-[#0D1015]/60 p-4 sm:p-6 hover:bg-[#171C24]/55'
+        ? 'rounded-[14px] border border-[#2A333E]/60 bg-[#0D1015]/55 p-4 sm:p-6 hover:bg-[#171C24]/55'
         : variant === 'blueprint'
           ? 'rounded-[16px] border border-dashed bg-[#12171E] p-6 sm:p-8'
           : 'rounded-[14px] border bg-[#171C24] p-6 sm:p-7';

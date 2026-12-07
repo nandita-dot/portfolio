@@ -4,7 +4,7 @@ import { usePointer } from '../context/PointerContext';
 const TERMINAL_COMMITS = [
   'vaayana: local-first classroom SQLite sync',
   'feedback-intel: cosine drift 0.75 detector',
-  'roadsafe-india: IBM Hackathon Top 10 UI',
+  'roadsafe: IBM Hackathon Top 10 UI',
   'movieverse: unique(show_id, seat_id) lock',
   'ledgerflow: SHA-256 ledger [target 2027-02]',
 ];

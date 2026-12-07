@@ -1,45 +1,25 @@
 import { Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { profile } from '../data/profile';
+import type { PortfolioSectionId } from '../hooks/useActiveSection';
 import { Magnetic } from './Magnetic';
 
-const NAV_ITEMS = [
+const NAV_ITEMS: Array<{ id: PortfolioSectionId; label: string }> = [
   { id: 'about', label: 'About' },
   { id: 'work', label: 'Quests' },
   { id: 'research', label: 'Research' },
   { id: 'stack-map', label: 'Toolkit' },
   { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact' },
-] as const;
+];
 
-export function Navbar() {
-  const [activeId, setActiveId] = useState<string>('about');
+interface NavbarProps {
+  activeId: PortfolioSectionId;
+  onSelectSection: (id: PortfolioSectionId) => void;
+}
+
+export function Navbar({ activeId, onSelectSection }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => Boolean(el),
-    );
-    if (sections.length === 0) return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.05, 0.25, 0.5],
-      },
-    );
-
-    sections.forEach((sec) => io.observe(sec));
-    return () => io.disconnect();
-  }, []);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -51,10 +31,11 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#2A333E] bg-[#0D1015]/88 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+    <header className="sticky top-0 z-40 box-border border-b border-[#2A333E] bg-[#0D1015]/78 backdrop-blur-sm">
+      <div className="mx-auto flex h-[calc(var(--nav-height)-1px)] max-w-6xl items-center justify-between px-5 sm:px-8">
         <a
           href="#hero"
+          onClick={() => onSelectSection('hero')}
           className="font-pixel inline-flex min-h-[44px] items-center gap-2 text-xs tracking-tight text-[#E7E9E8] transition-colors hover:text-[#64D98B] sm:text-sm"
         >
           <span className="text-[#64D98B]" aria-hidden="true">
@@ -71,6 +52,7 @@ export function Navbar() {
               <Magnetic key={item.id} strength={3.5} radius={60}>
                 <a
                   href={`#${item.id}`}
+                  onClick={() => onSelectSection(item.id)}
                   aria-current={isActive ? 'location' : undefined}
                   className={`font-mono-code inline-flex min-h-[44px] items-center rounded-[8px] px-3.5 text-xs font-medium transition-colors ${
                     isActive
@@ -116,7 +98,10 @@ export function Navbar() {
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => {
+                      onSelectSection(item.id);
+                      setMobileOpen(false);
+                    }}
                     aria-current={isActive ? 'location' : undefined}
                     className={`font-mono-code flex min-h-[44px] items-center rounded-[8px] px-3 text-sm font-medium transition-colors ${
                       isActive

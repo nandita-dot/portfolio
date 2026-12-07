@@ -30,7 +30,7 @@ export const skills: SkillItem[] = [
   { id: 'resilience4j', name: 'Resilience4j', cluster: 'Backend', categoryGroup: 'Backend', inProgressOnly: true },
 
   // Databases & Data
-  { id: 'mysql', name: 'MySQL', cluster: 'Data', categoryGroup: 'Databases' },
+  { id: 'mysql', name: 'MySQL 8.4', cluster: 'Data', categoryGroup: 'Databases' },
   { id: 'sqlite', name: 'SQLite', cluster: 'Data', categoryGroup: 'Databases' },
   { id: 'indexeddb', name: 'IndexedDB', cluster: 'Data', categoryGroup: 'Databases' },
   { id: 'postgresql', name: 'PostgreSQL', cluster: 'Data', categoryGroup: 'Databases', inProgressOnly: true },
@@ -63,8 +63,11 @@ export const skills: SkillItem[] = [
   // Hardware
   { id: 'servo-control', name: 'Servo motor control', cluster: 'Hardware and IoT', categoryGroup: 'Hardware' },
   { id: '3d-printing', name: '3D printing', cluster: 'Hardware and IoT', categoryGroup: 'Hardware' },
+  { id: 'arduino-uno', name: 'Arduino Uno', cluster: 'Hardware and IoT', categoryGroup: 'Hardware' },
+  { id: 'arduino-ide', name: 'Arduino IDE', cluster: 'Hardware and IoT', categoryGroup: 'Hardware' },
   { id: 'embedded-programming', name: 'Embedded programming', cluster: 'Hardware and IoT', categoryGroup: 'Hardware' },
-  { id: 'electronics-prototyping', name: 'Electronics prototyping', cluster: 'Hardware and IoT', categoryGroup: 'Hardware' },
+  { id: 'mechanical-assembly', name: 'Mechanical assembly', cluster: 'Hardware and IoT', categoryGroup: 'Hardware' },
+  { id: 'rapid-prototyping', name: 'Rapid prototyping', cluster: 'Hardware and IoT', categoryGroup: 'Hardware' },
   { id: 'edge-computing', name: 'Edge Computing', cluster: 'Hardware and IoT', categoryGroup: 'Hardware' },
   { id: 'iot-systems', name: 'IoT Systems', cluster: 'Hardware and IoT', categoryGroup: 'Hardware' },
 ];
@@ -109,8 +112,11 @@ export const stackMapSkills: SkillItem[] = skills.filter((s) =>
     'resilience4j',
     'servo-control',
     '3d-printing',
+    'arduino-uno',
+    'arduino-ide',
     'embedded-programming',
-    'electronics-prototyping',
+    'mechanical-assembly',
+    'rapid-prototyping',
     'nlp',
     'machine-learning',
     'edge-computing',

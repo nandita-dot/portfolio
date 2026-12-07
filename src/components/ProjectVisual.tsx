@@ -1,12 +1,16 @@
 interface ProjectVisualProps {
   projectId: string;
+  compact?: boolean;
 }
 
-export function ProjectVisual({ projectId }: ProjectVisualProps) {
+export function ProjectVisual({ projectId, compact = false }: ProjectVisualProps) {
   switch (projectId) {
     case 'vaayana':
       return (
-        <div className="overflow-hidden rounded-[12px] border border-[#2A333E] bg-[#0B0E13] shadow-2xl">
+        <div
+          aria-hidden="true"
+          className="overflow-hidden rounded-[12px] border border-[#2A333E] bg-[#0B0E13] shadow-2xl"
+        >
           {/* Desktop app window chrome */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#2A333E] bg-[#171C24] px-4 py-2.5">
             <div className="flex items-center gap-2" aria-hidden="true">
@@ -29,7 +33,11 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
 
           <div className="grid sm:grid-cols-[175px_1fr]">
             {/* Left Classroom Sidebar */}
-            <div className="border-b border-[#2A333E] bg-[#0D1015] p-4 sm:border-b-0 sm:border-r">
+            <div
+              className={`border-b border-[#2A333E] bg-[#0D1015] sm:border-b-0 sm:border-r ${
+                compact ? 'p-3' : 'p-4'
+              }`}
+            >
               <p className="font-mono-code text-[11px] font-semibold text-[#64D98B]">
                 Kerala Govt. School
               </p>
@@ -37,52 +45,54 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
                 Class 4 Malayalam Medium
               </p>
 
-              <div className="font-mono-code mt-4 space-y-1.5 text-xs">
-                <div className="rounded-[6px] border border-[#64D98B]/70 bg-[#64D98B]/14 px-2.5 py-1.5 font-semibold text-[#64D98B]">
+              <div className={`font-mono-code space-y-1 text-xs ${compact ? 'mt-2' : 'mt-4 space-y-1.5'}`}>
+                <div className="rounded-[6px] border border-[#64D98B]/70 bg-[#64D98B]/14 px-2.5 py-1 font-semibold text-[#64D98B]">
                   &gt; Maths
                 </div>
-                <div className="rounded-[6px] border border-[#2A333E] bg-[#171C24] px-2.5 py-1.5 text-[#E7E9E8]">
+                <div className="rounded-[6px] border border-[#2A333E] bg-[#171C24] px-2.5 py-1 text-[#E7E9E8]">
                   &nbsp; EVS
                 </div>
-                <div className="rounded-[6px] border border-[#2A333E] bg-[#171C24] px-2.5 py-1.5 text-[#E7E9E8]">
+                <div className="rounded-[6px] border border-[#2A333E] bg-[#171C24] px-2.5 py-1 text-[#E7E9E8]">
                   &nbsp; English
                 </div>
               </div>
 
-              <div className="font-mono-code mt-4 rounded-[6px] border border-[#2A333E] bg-[#171C24] p-2.5 text-[10px] leading-relaxed text-[#929B9A]">
-                Teacher-guided classroom mode. Zero student logins or cloud dependency.
-              </div>
+              {!compact && (
+                <div className="font-mono-code mt-4 rounded-[6px] border border-[#2A333E] bg-[#171C24] p-2.5 text-[10px] leading-relaxed text-[#929B9A]">
+                  Teacher-guided classroom mode. Zero student logins or cloud dependency.
+                </div>
+              )}
             </div>
 
             {/* Classroom Workspace & Local Architecture */}
-            <div className="p-4 sm:p-5">
-              <div className="grid gap-3 sm:grid-cols-3">
-                <div className="rounded-[8px] border border-[#64D98B]/55 bg-[#171C24] p-3">
+            <div className={compact ? 'p-3' : 'p-4 sm:p-5'}>
+              <div className="grid gap-2.5 sm:grid-cols-3">
+                <div className={`rounded-[8px] border border-[#64D98B]/55 bg-[#171C24] ${compact ? 'p-2' : 'p-3'}`}>
                   <div className="font-mono-code flex items-center justify-between text-[10px]">
                     <span className="font-semibold text-[#64D98B]">MATHS</span>
                     <span className="text-[#929B9A]">Class 4</span>
                   </div>
-                  <p className="mt-2 text-sm font-bold text-[#F1E8CF]">24 + 18</p>
-                  <div className="mt-2 flex gap-1" aria-hidden="true">
+                  <p className={`font-bold text-[#F1E8CF] ${compact ? 'mt-1 text-xs' : 'mt-2 text-sm'}`}>24 + 18</p>
+                  <div className="mt-1.5 flex gap-1" aria-hidden="true">
                     <span className="h-2.5 w-5 rounded-[2px] bg-[#64D98B]" />
                     <span className="h-2.5 w-4 rounded-[2px] bg-[#F1E8CF]" />
                     <span className="h-2.5 w-3 rounded-[2px] bg-[#2A333E]" />
                   </div>
                 </div>
 
-                <div className="rounded-[8px] border border-[#2A333E] bg-[#171C24] p-3">
+                <div className={`rounded-[8px] border border-[#2A333E] bg-[#171C24] ${compact ? 'p-2' : 'p-3'}`}>
                   <div className="font-mono-code flex items-center justify-between text-[10px]">
                     <span className="font-semibold text-[#F1E8CF]">EVS</span>
                     <span className="text-[#929B9A]">Visual</span>
                   </div>
-                  <svg viewBox="0 0 80 34" className="mt-2 h-8 w-full" aria-hidden="true">
+                  <svg viewBox="0 0 80 34" className="mt-1.5 h-7 w-full" aria-hidden="true">
                     <path d="M10 28 Q 28 8 48 22 T 72 10" fill="none" stroke="#64D98B" strokeWidth="1.8" />
                     <circle cx="48" cy="22" r="3" fill="#F1E8CF" />
                     <circle cx="72" cy="10" r="3" fill="#64D98B" />
                   </svg>
                 </div>
 
-                <div className="rounded-[8px] border border-[#2A333E] bg-[#171C24] p-3">
+                <div className={`rounded-[8px] border border-[#2A333E] bg-[#171C24] ${compact ? 'p-2' : 'p-3'}`}>
                   <div className="font-mono-code flex items-center justify-between text-[10px]">
                     <span className="font-semibold text-[#E7E9E8]">ENGLISH</span>
                     <span className="text-[#929B9A]">Lesson</span>
@@ -95,8 +105,8 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
               </div>
 
               {/* Local-First Desktop Architecture Strip */}
-              <div className="mt-4 rounded-[8px] border border-[#2A333E] bg-[#10151C] p-3">
-                <p className="font-mono-code mb-2 text-[10px] text-[#929B9A]">
+              <div className={`rounded-[8px] border border-[#2A333E] bg-[#10151C] ${compact ? 'mt-2.5 p-2' : 'mt-4 p-3'}`}>
+                <p className="font-mono-code mb-1.5 text-[10px] text-[#929B9A]">
                   Local-first architecture (Windows &amp; Linux Electron builds)
                 </p>
                 <svg viewBox="0 0 460 50" shapeRendering="crispEdges" className="h-12 w-full" aria-hidden="true">
@@ -130,7 +140,7 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
         <div className="overflow-hidden rounded-[12px] border border-[#2A333E] bg-[#0B0E13] p-4 sm:p-5">
           <div className="font-mono-code mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#2A333E] pb-2.5 text-xs">
             <span className="font-semibold text-[#64D98B]">analytics_dashboard.view</span>
-            <span className="text-[#F1E8CF]">535K+ 1-star reviews (2011–2020)</span>
+            <span className="text-[#F1E8CF]">535,320 1-star reviews (2011–2020)</span>
           </div>
 
           <svg viewBox="0 0 540 220" className="h-52 w-full sm:h-56" aria-hidden="true">
@@ -319,39 +329,39 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
           <svg viewBox="0 0 680 260" shapeRendering="crispEdges" className="h-60 w-full sm:h-64" aria-hidden="true">
             <rect x="8" y="10" width="430" height="240" rx="8" fill="#171C24" stroke="#64D98B" strokeOpacity="0.5" strokeDasharray="5 4" strokeWidth="1.4" />
             <text x="24" y="32" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="10">
-              Modular monolith (Spring Modulith + ArchUnit)
+              Team platform &amp; Processing Edge (Nandita&apos;s half)
             </text>
 
-            <rect x="24" y="48" width="122" height="44" rx="4" fill="#0D1015" stroke="#64D98B" />
-            <text x="85" y="68" textAnchor="middle" fill="#E7E9E8" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="600">payment</text>
-            <text x="85" y="82" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">idempotency + FSM</text>
+            <rect x="24" y="48" width="122" height="44" rx="4" fill="#0D1015" stroke="#2A333E" />
+            <text x="85" y="68" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="600">payments (team)</text>
+            <text x="85" y="82" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">idempotency</text>
 
-            <rect x="162" y="48" width="128" height="44" rx="4" fill="#0D1015" stroke="#F1E8CF" />
-            <text x="226" y="68" textAnchor="middle" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="600">ledger</text>
-            <text x="226" y="82" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">SHA-256 hash chain</text>
+            <rect x="162" y="48" width="128" height="44" rx="4" fill="#0D1015" stroke="#2A333E" />
+            <text x="226" y="68" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="600">ledger (team)</text>
+            <text x="226" y="82" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">hash-chained + auditor</text>
 
-            <rect x="306" y="48" width="116" height="44" rx="4" fill="#0D1015" stroke="#2A333E" />
-            <text x="364" y="68" textAnchor="middle" fill="#E7E9E8" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="600">settlement</text>
-            <text x="364" y="82" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">payables</text>
+            <rect x="306" y="48" width="116" height="44" rx="4" fill="#0D1015" stroke="#64D98B" />
+            <text x="364" y="68" textAnchor="middle" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="600">risk checks</text>
+            <text x="364" y="82" textAnchor="middle" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="8">Processing Edge</text>
 
-            <rect x="24" y="108" width="122" height="44" rx="4" fill="#0D1015" stroke="#2A333E" />
-            <text x="85" y="128" textAnchor="middle" fill="#E7E9E8" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="600">risk</text>
-            <text x="85" y="142" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">pre-auth checks</text>
+            <rect x="24" y="108" width="122" height="44" rx="4" fill="#0D1015" stroke="#64D98B" />
+            <text x="85" y="128" textAnchor="middle" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="600">reconciliation</text>
+            <text x="85" y="142" textAnchor="middle" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="8">Processing Edge</text>
 
-            <rect x="162" y="108" width="128" height="44" rx="4" fill="#0D1015" stroke="#2A333E" />
-            <text x="226" y="128" textAnchor="middle" fill="#E7E9E8" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="600">webhook</text>
-            <text x="226" y="142" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">async callbacks</text>
+            <rect x="162" y="108" width="128" height="44" rx="4" fill="#0D1015" stroke="#64D98B" />
+            <text x="226" y="128" textAnchor="middle" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="600">webhooks</text>
+            <text x="226" y="142" textAnchor="middle" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="8">Processing Edge</text>
 
             <rect x="306" y="108" width="116" height="44" rx="4" fill="#0D1015" stroke="#64D98B" />
-            <text x="364" y="128" textAnchor="middle" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="600">audit</text>
-            <text x="364" y="142" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">Invariant Auditor</text>
+            <text x="364" y="128" textAnchor="middle" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="9.5" fontWeight="600">Ops Console</text>
+            <text x="364" y="142" textAnchor="middle" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="8">Processing Edge</text>
 
             <rect x="24" y="170" width="398" height="62" rx="6" fill="#0D1015" stroke="#369C68" />
             <text x="40" y="194" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="600">
-              reconciliation + Spring AI copilot
+              AI reconciliation copilot (Spring AI) + eval harness
             </text>
             <text x="40" y="213" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8.8">
-              Explains breaks with evidence — human decides, AI never moves money
+              Processing Edge — explains breaks with evidence (simulated bank only)
             </text>
 
             <path d="M 146 70 H 160 M 290 70 H 304 M 364 92 V 106" stroke="#64D98B" strokeWidth="1.4" />
@@ -431,31 +441,35 @@ export function ProjectVisual({ projectId }: ProjectVisualProps) {
     case 'issue-escalation-research':
       return (
         <div className="overflow-hidden rounded-[12px] border border-dashed border-[#F1E8CF]/55 bg-[#0B0E13] p-4 sm:p-5">
-          <div className="font-mono-code mb-3 flex items-center justify-between border-b border-[#2A333E] pb-2 text-xs">
-            <span className="font-semibold text-[#64D98B]">walk_forward_cv.plot</span>
-            <span className="text-[#F1E8CF]">LogReg 0.3739 vs. RF 0.3191</span>
+          <div className="font-mono-code mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#2A333E] pb-2 text-xs">
+            <span className="font-semibold text-[#64D98B]">temporal_escalation.study</span>
+            <span className="text-[#F1E8CF]">535,320 reviews · 3 apps · 9 categories</span>
           </div>
           <svg viewBox="0 0 400 155" shapeRendering="crispEdges" className="h-40 w-full" aria-hidden="true">
-            <rect x="8" y="14" width="110" height="58" rx="6" fill="#171C24" stroke="#2A333E" />
-            <text x="63" y="38" textAnchor="middle" fill="#E7E9E8" fontFamily="JetBrains Mono, monospace" fontSize="9.5">7 signals</text>
-            <text x="63" y="54" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">1,003 obs</text>
+            <rect x="8" y="14" width="114" height="58" rx="6" fill="#171C24" stroke="#2A333E" />
+            <text x="65" y="38" textAnchor="middle" fill="#E7E9E8" fontFamily="JetBrains Mono, monospace" fontSize="9">Temporal signals</text>
+            <text x="65" y="54" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">Vol · Trend · Sent</text>
 
-            <path d="M 122 43 H 148" stroke="#64D98B" strokeWidth="1.6" />
+            <path d="M 124 43 H 148" stroke="#64D98B" strokeWidth="1.6" />
 
-            <rect x="152" y="14" width="122" height="58" rx="6" fill="#171C24" stroke="#64D98B" strokeDasharray="3 2" />
-            <text x="213" y="38" textAnchor="middle" fill="#E7E9E8" fontFamily="JetBrains Mono, monospace" fontSize="9.5">5-fold CV</text>
-            <text x="213" y="54" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">2-month purge</text>
+            <rect x="150" y="14" width="124" height="58" rx="6" fill="#171C24" stroke="#64D98B" strokeDasharray="3 2" />
+            <text x="212" y="38" textAnchor="middle" fill="#E7E9E8" fontFamily="JetBrains Mono, monospace" fontSize="9">Chronological</text>
+            <text x="212" y="54" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">Leakage controls</text>
 
-            <path d="M 278 43 H 304" stroke="#F1E8CF" strokeWidth="1.6" />
+            <path d="M 276 43 H 302" stroke="#F1E8CF" strokeWidth="1.6" />
 
-            <rect x="308" y="14" width="84" height="58" rx="6" fill="#171C24" stroke="#F1E8CF" />
-            <text x="350" y="38" textAnchor="middle" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="9.5">PR-AUC</text>
-            <text x="350" y="54" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">TreeSHAP</text>
+            <rect x="304" y="14" width="88" height="58" rx="6" fill="#171C24" stroke="#F1E8CF" />
+            <text x="348" y="38" textAnchor="middle" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="9">Evaluation</text>
+            <text x="348" y="54" textAnchor="middle" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8">PR-AUC · TreeSHAP</text>
 
-            <rect x="8" y="92" width="290" height="14" rx="3" fill="#64D98B" />
-            <text x="306" y="103" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="9.5">LogReg 0.3739</text>
-            <rect x="8" y="116" width="246" height="14" rx="3" fill="#369C68" />
-            <text x="262" y="127" fill="#F1E8CF" fontFamily="JetBrains Mono, monospace" fontSize="9.5">RF 0.3191</text>
+            <rect x="8" y="92" width="384" height="22" rx="3" fill="#171C24" stroke="#2A333E" />
+            <text x="18" y="106" fill="#64D98B" fontFamily="JetBrains Mono, monospace" fontSize="8.8">
+              LogReg: higher PR-AUC · RF: stronger top-20% ranking
+            </text>
+            <rect x="8" y="120" width="384" height="22" rx="3" fill="#171C24" stroke="#2A333E" />
+            <text x="18" y="134" fill="#929B9A" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
+              May 2011 – Sept 2020 · Associations, not causal claims
+            </text>
           </svg>
         </div>
       );
