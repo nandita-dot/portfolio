@@ -410,7 +410,7 @@ function PortfolioShell() {
         <ContactSection />
       </main>
 
-      <RollingBallTrack activeIndex={activeIndex} hidden={introState !== 'done'} />
+      <RollingBallTrack activeIndex={activeIndex} theme={theme} hidden={introState !== 'done'} />
 
       <Suspense fallback={null}>
         <ProjectDetailModal

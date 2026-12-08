@@ -27,7 +27,6 @@ export function ScrollSceneLayer({
   const nearFloorRef = useRef<HTMLDivElement>(null);
 
   useScrollProgress(isScreenMode && !prefersReducedMotion, ({ progress }) => {
-    // 3 horizontal parallax speeds moving cleanly across continuous 0..6 slide range
     if (farSkyRef.current) {
       farSkyRef.current.style.transform = `translate3d(${(-progress * 18).toFixed(2)}px, 0, 0)`;
     }
@@ -67,22 +66,18 @@ export function ScrollSceneLayer({
           viewBox="0 0 960 360"
           preserveAspectRatio="xMidYMid slice"
           shapeRendering="crispEdges"
-          className={`h-full w-full ${
-            theme === 'day'
-              ? 'opacity-[0.07]'
-              : theme === 'sunset'
-                ? 'opacity-[0.08]'
-                : 'opacity-[0.07]'
-          }`}
+          className="h-full w-full"
+          style={{ opacity: 'var(--bg-graphic-opacity)' }}
         >
           {theme === 'night' && (
             <>
-              <rect x="60" y="38" width="160" height="8" fill="#64D98B" fillOpacity="0.45" />
-              <rect x="110" y="46" width="190" height="8" fill="#369C68" fillOpacity="0.45" />
-              <rect x="480" y="30" width="210" height="8" fill="#369C68" fillOpacity="0.4" />
-              <rect x="530" y="38" width="150" height="6" fill="#64D98B" fillOpacity="0.32" />
-              <rect x="780" y="44" width="26" height="26" fill="#F1E8CF" />
-              <rect x="790" y="44" width="18" height="18" fill="#0D1015" />
+              {/* Navy base sky + faint mint aurora (#6FE3C8) + crescent moon + stars */}
+              <rect x="60" y="38" width="160" height="8" fill="#6FE3C8" fillOpacity="0.45" />
+              <rect x="110" y="46" width="190" height="8" fill="#6FE3C8" fillOpacity="0.34" />
+              <rect x="480" y="30" width="210" height="8" fill="#6FE3C8" fillOpacity="0.4" />
+              <rect x="530" y="38" width="150" height="6" fill="#6FE3C8" fillOpacity="0.28" />
+              <rect x="780" y="44" width="26" height="26" fill="#ECEAF4" />
+              <rect x="790" y="44" width="18" height="18" fill="#0E1220" />
               {[
                 [140, 92],
                 [310, 28],
@@ -99,41 +94,49 @@ export function ScrollSceneLayer({
                   y={sy}
                   width="4"
                   height="4"
-                  fill={i % 2 === 0 ? '#F1E8CF' : '#64D98B'}
+                  fill={i % 2 === 0 ? '#ECEAF4' : '#6FE3C8'}
                 />
               ))}
             </>
           )}
           {theme === 'sunset' && (
             <>
-              <rect x="700" y="128" width="68" height="40" fill="#E9966E" fillOpacity="0.72" />
-              <rect x="714" y="114" width="40" height="14" fill="#F9DFBE" fillOpacity="0.68" />
-              <rect x="90" y="58" width="90" height="12" fill="#E9966E" fillOpacity="0.58" />
-              <rect x="110" y="48" width="52" height="10" fill="#F9DFBE" fillOpacity="0.48" />
-              <rect x="420" y="76" width="112" height="12" fill="#C96D68" fillOpacity="0.52" />
-              <rect x="280" y="38" width="5" height="5" fill="#F9DFBE" />
-              <rect x="860" y="52" width="5" height="5" fill="#F9DFBE" />
+              {/* Plum-to-coral-to-gold bands + low pixel sun */}
+              <rect x="0" y="0" width="960" height="130" fill="#22182E" fillOpacity="0.45" />
+              <rect x="0" y="130" width="960" height="115" fill="#7D3D58" fillOpacity="0.35" />
+              <rect x="0" y="245" width="960" height="115" fill="#FF9E7D" fillOpacity="0.2" />
+              <rect x="700" y="202" width="68" height="38" fill="#FF9E7D" fillOpacity="0.78" />
+              <rect x="714" y="210" width="40" height="22" fill="#FFCB6B" fillOpacity="0.82" />
+              <rect x="90" y="58" width="90" height="12" fill="#FF9E7D" fillOpacity="0.58" />
+              <rect x="110" y="48" width="52" height="10" fill="#FFCB6B" fillOpacity="0.52" />
+              <rect x="420" y="76" width="112" height="12" fill="#D4746A" fillOpacity="0.52" />
+              <rect x="280" y="38" width="5" height="5" fill="#FCEFE6" />
+              <rect x="860" y="52" width="5" height="5" fill="#FFCB6B" />
             </>
           )}
           {theme === 'day' && (
             <>
-              <rect x="740" y="36" width="36" height="36" fill="#14633B" fillOpacity="0.48" />
-              <rect x="747" y="43" width="22" height="22" fill="#369C68" fillOpacity="0.62" />
-              <rect x="96" y="64" width="96" height="14" fill="#0B552F" fillOpacity="0.45" />
-              <rect x="118" y="52" width="52" height="12" fill="#0B552F" fillOpacity="0.45" />
-              <rect x="430" y="92" width="110" height="14" fill="#157042" fillOpacity="0.4" />
-              <rect x="458" y="80" width="58" height="12" fill="#157042" fillOpacity="0.4" />
+              {/* Soft derived sky blue + cream clouds + terracotta secondary sun */}
+              <rect x="0" y="0" width="960" height="180" fill="#B5CCE0" fillOpacity="0.48" />
+              <rect x="0" y="180" width="960" height="180" fill="#D7E4EF" fillOpacity="0.36" />
+              <rect x="740" y="36" width="36" height="36" fill="#8C2F0D" fillOpacity="0.6" />
+              <rect x="747" y="43" width="22" height="22" fill="#C45329" fillOpacity="0.74" />
+              <rect x="96" y="64" width="96" height="14" fill="#FFFBF2" fillOpacity="0.92" />
+              <rect x="118" y="52" width="52" height="12" fill="#FFFBF2" fillOpacity="0.92" />
+              <rect x="430" y="92" width="110" height="14" fill="#FFFBF2" fillOpacity="0.88" />
+              <rect x="458" y="80" width="58" height="12" fill="#FFFBF2" fillOpacity="0.88" />
             </>
           )}
         </svg>
       </div>
 
-      {/* Layer 2 (Medium): Parallax Architectural Wall Bays & Window Mullions (low opacity, preserves >= 6.01:1 text contrast) */}
+      {/* Layer 2 (Medium): Parallax Architectural Wall Bays & Window Mullions */}
       <div
         ref={midWallRef}
         data-parallax-layer="wall"
-        className="absolute inset-y-0 left-0 flex w-[150vw] items-start pt-20 opacity-[0.14]"
+        className="absolute inset-y-0 left-0 flex w-[150vw] items-start pt-20"
         style={{
+          opacity: 'calc(var(--bg-graphic-opacity) * 1.4)',
           transform: `translate3d(${(-staticOffset * 46).toFixed(2)}px, 0, 0)`,
         }}
       >
@@ -154,13 +157,13 @@ export function ScrollSceneLayer({
       <div
         ref={nearFloorRef}
         data-parallax-layer="floor"
-        className="absolute inset-x-0 bottom-0 h-[56px] w-[180vw] border-t border-line/40 bg-deep/25"
+        className="absolute inset-x-0 bottom-0 h-[56px] w-[180vw] border-t border-line/45 bg-deep/25"
         style={{
           transform: `translate3d(${(-staticOffset * 92).toFixed(2)}px, 0, 0)`,
         }}
       >
         <div
-          className="h-full w-full opacity-35"
+          className="h-full w-full opacity-40"
           style={{
             backgroundImage: 'repeating-linear-gradient(90deg, var(--border-line) 0 2px, transparent 2px 140px)',
           }}

@@ -288,7 +288,7 @@ export function StackMapSection() {
               <path
                 d={d}
                 fill="none"
-                stroke={line.inProgress ? 'var(--cream-contrast)' : 'var(--green-terminal)'}
+                stroke={line.inProgress ? 'var(--text-heading)' : 'var(--accent-primary)'}
                 strokeOpacity={0.75}
                 strokeWidth={1.7}
                 strokeDasharray={line.inProgress ? '5 4' : undefined}
@@ -298,7 +298,7 @@ export function StackMapSection() {
                 y={line.y2 - 2.5}
                 width="5"
                 height="5"
-                fill={line.inProgress ? 'var(--cream-contrast)' : 'var(--green-terminal)'}
+                fill={line.inProgress ? 'var(--text-heading)' : 'var(--accent-primary)'}
               />
             </g>
           );

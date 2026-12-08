@@ -66,12 +66,12 @@ export function AboutSection() {
           aria-hidden="true"
         >
           <rect x="8" y="8" width="80" height="80" fill="var(--bg-charcoal)" />
-          <rect x="20" y="22" width="16" height="16" fill="var(--green-terminal)" />
-          <rect x="60" y="22" width="16" height="16" fill="var(--green-terminal)" />
-          <rect x="36" y="38" width="24" height="16" fill="var(--green-terminal)" />
-          <rect x="26" y="48" width="10" height="24" fill="var(--green-terminal)" />
-          <rect x="60" y="48" width="10" height="24" fill="var(--green-terminal)" />
-          <rect x="36" y="54" width="24" height="10" fill="var(--green-terminal)" />
+          <rect x="20" y="22" width="16" height="16" fill="var(--accent-primary)" />
+          <rect x="60" y="22" width="16" height="16" fill="var(--accent-primary)" />
+          <rect x="36" y="38" width="24" height="16" fill="var(--accent-primary)" />
+          <rect x="26" y="48" width="10" height="24" fill="var(--accent-primary)" />
+          <rect x="60" y="48" width="10" height="24" fill="var(--accent-primary)" />
+          <rect x="36" y="54" width="24" height="10" fill="var(--accent-primary)" />
         </svg>
       </div>
 

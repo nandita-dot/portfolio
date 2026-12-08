@@ -2,9 +2,11 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { usePointer } from '../context/PointerContext';
 import { useScreenMode } from '../hooks/useScreenMode';
 import { useScrollProgress } from '../hooks/useScrollProgress';
+import type { PortfolioTheme } from '../hooks/useTheme';
 
 interface RollingBallTrackProps {
   activeIndex: number;
+  theme?: PortfolioTheme;
   hidden?: boolean;
 }
 
@@ -38,10 +40,14 @@ type CompanionPose = (typeof POSES)[number] | 'pushing';
 function CompactPixelDesk({
   isPushing,
   prefersReducedMotion,
+  theme,
 }: {
   isPushing: boolean;
   prefersReducedMotion: boolean;
+  theme: PortfolioTheme;
 }) {
+  const lampOn = theme !== 'day';
+
   return (
     <svg
       data-companion-desk
@@ -63,15 +69,21 @@ function CompactPixelDesk({
         strokeWidth="0.6"
       />
       <rect x="7" y="4" width="9" height="6" fill="var(--bg-deep)" />
-      <rect x="8" y="5.2" width="5" height="1" fill="var(--green-terminal)" />
-      <rect x="8" y="7" width="6.5" height="1" fill="var(--green-secondary)" />
+      <rect x="8" y="5.2" width="5" height="1" fill="var(--accent-primary)" />
+      <rect x="8" y="7" width="6.5" height="1" fill="var(--accent-secondary)" />
       <rect x="10.5" y="11" width="2" height="2" fill="var(--border-line)" />
 
-      {/* Compact pixel desk lamp */}
+      {/* Compact pixel desk lamp (amber glow in night & sunset; off in day) */}
       <rect x="1.5" y="11.5" width="2.5" height="1.5" fill="var(--border-line)" />
       <rect x="2" y="7" width="1" height="4.5" fill="var(--border-line)" />
       <rect x="2" y="6.5" width="3" height="1" fill="var(--border-line)" />
-      <rect x="3.5" y="5.5" width="2.5" height="2" fill="var(--cream-contrast)" />
+      <rect
+        x="3.5"
+        y="5.5"
+        width="2.5"
+        height="2"
+        fill={lampOn ? '#FFB454' : 'var(--border-line)'}
+      />
 
       {/* Keyboard + mug */}
       <rect
@@ -79,10 +91,10 @@ function CompactPixelDesk({
         y="11.8"
         width="6.5"
         height="1.2"
-        fill="var(--green-terminal)"
+        fill="var(--accent-primary)"
         fillOpacity="0.85"
       />
-      <rect x="18" y="11" width="2" height="2" fill="var(--cream-contrast)" />
+      <rect x="18" y="11" width="2" height="2" fill="#F1E8CF" />
 
       {/* Desk surface & legs */}
       <rect x="1" y="13" width="20" height="2.5" fill="var(--border-line)" />
@@ -93,8 +105,15 @@ function CompactPixelDesk({
   );
 }
 
-function PixelCompanionSprite({ pose }: { pose: CompanionPose }) {
+function PixelCompanionSprite({
+  pose,
+  theme,
+}: {
+  pose: CompanionPose;
+  theme: PortfolioTheme;
+}) {
   const isPushing = pose === 'pushing';
+  const hairClipFill = theme === 'day' ? '#5C96C9' : 'var(--accent-primary)';
 
   return (
     <svg
@@ -104,26 +123,26 @@ function PixelCompanionSprite({ pose }: { pose: CompanionPose }) {
       aria-hidden="true"
     >
       <g transform={isPushing ? 'rotate(6 12 22)' : undefined}>
-        {/* Approved Pixel Nandita Hair + green pixel pin */}
+        {/* Hair + theme-matched pixel hair clip */}
         <rect x="7" y="2" width="10" height="8" fill="#181D24" />
         <rect x="6" y="5" width="3" height="6" fill="#181D24" />
-        <rect x="9" y="3" width="2" height="2" fill="var(--green-terminal)" />
+        <rect x="9" y="3" width="2" height="2" fill={hairClipFill} />
         {/* Face */}
         <rect x="9" y="5" width="7" height="5" fill="#E6B89C" />
         <rect x="14" y="6" width="1.5" height="1.5" fill="#10151C" />
-        {/* Hoodie */}
-        <rect x="8" y="10" width="8" height="8" fill="var(--green-secondary)" />
-        <rect x="13" y="10" width="2" height="8" fill="var(--green-terminal)" />
-        {/* Legs & sneakers (striding stance when pushing) */}
+        {/* Harmonious slate-teal hoodie */}
+        <rect x="8" y="10" width="8" height="8" fill="#2E5E6E" />
+        <rect x="13" y="10" width="2" height="8" fill="#4C8C9E" />
+        {/* Legs & sneakers */}
         <rect x={isPushing ? 7 : 8} y="18" width="3" height="4" fill="#202832" />
         <rect x={isPushing ? 14 : 13} y="18" width="3" height="4" fill="#202832" />
-        <rect x={isPushing ? 7 : 8} y="22" width="4" height="2" fill="var(--cream-contrast)" />
-        <rect x={isPushing ? 14 : 13} y="22" width="4" height="2" fill="var(--cream-contrast)" />
+        <rect x={isPushing ? 7 : 8} y="22" width="4" height="2" fill="#F1E8CF" />
+        <rect x={isPushing ? 14 : 13} y="22" width="4" height="2" fill="#F1E8CF" />
 
-        {/* Pushing pose frame (arms forward gripping desk) */}
+        {/* Pushing pose frame */}
         {isPushing && (
           <>
-            <rect x="14" y="12" width="7" height="2.6" fill="var(--green-secondary)" />
+            <rect x="14" y="12" width="7" height="2.6" fill="#2E5E6E" />
             <rect x="20" y="11.5" width="3" height="2.6" fill="#E6B89C" />
           </>
         )}
@@ -131,48 +150,47 @@ function PixelCompanionSprite({ pose }: { pose: CompanionPose }) {
         {/* Section-specific handheld/prop pose */}
         {pose === 'typing' && (
           <>
-            <rect x="16" y="13" width="6" height="4" fill="#202832" />
-            <rect x="17" y="14" width="4" height="2" fill="var(--green-terminal)" />
+            <rect x="16" y="13" width="6" height="4" fill="#212844" />
+            <rect x="17" y="14" width="4" height="2" fill="var(--accent-primary)" />
           </>
         )}
         {pose === 'trophy' && (
           <>
             <rect x="17" y="9" width="5" height="4" fill="#F1C453" />
             <rect x="19" y="13" width="1.5" height="2" fill="#D9A441" />
-            <rect x="18" y="15" width="3" height="1.5" fill="var(--cream-contrast)" />
+            <rect x="18" y="15" width="3" height="1.5" fill="#F1E8CF" />
           </>
         )}
         {pose === 'blocks' && (
           <>
-            <rect x="17" y="12" width="3" height="3" fill="var(--green-terminal)" />
-            <rect x="20" y="13" width="3" height="3" fill="var(--cream-contrast)" />
-            <rect x="18" y="9" width="3" height="3" fill="var(--green-secondary)" />
+            <rect x="17" y="12" width="3" height="3" fill="var(--accent-primary)" />
+            <rect x="20" y="13" width="3" height="3" fill="#F1E8CF" />
+            <rect x="18" y="9" width="3" height="3" fill="var(--accent-secondary)" />
           </>
         )}
         {pose === 'paper' && (
           <>
-            <rect x="16" y="10" width="6" height="7" fill="var(--cream-contrast)" />
-            <rect x="17" y="12" width="4" height="1" fill="var(--bg-charcoal)" />
-            <rect x="17" y="14" width="3" height="1" fill="var(--green-secondary)" />
+            <rect x="16" y="10" width="6" height="7" fill="#F1E8CF" />
+            <rect x="17" y="12" width="4" height="1" fill="#0E1220" />
+            <rect x="17" y="14" width="3" height="1" fill="var(--accent-primary)" />
           </>
         )}
         {pose === 'wires' && (
           <>
-            <rect x="16" y="13" width="4" height="1.5" fill="var(--green-terminal)" />
-            <rect x="20" y="11" width="3" height="2" fill="var(--cream-contrast)" />
-            <rect x="18" y="15" width="5" height="1.5" fill="var(--green-secondary)" />
+            <rect x="16" y="13" width="4" height="1.5" fill="var(--accent-primary)" />
+            <rect x="20" y="11" width="3" height="2" fill="#F1E8CF" />
+            <rect x="18" y="15" width="5" height="1.5" fill="var(--accent-secondary)" />
           </>
         )}
         {pose === 'walking' && (
           <>
-            {/* Backpack satchel + lifted stride */}
-            <rect x="5" y="11" width="3" height="6" fill="var(--cream-contrast)" />
+            <rect x="5" y="11" width="3" height="6" fill="#F1E8CF" />
             <rect x="16" y="12" width="3" height="2" fill="#E6B89C" />
           </>
         )}
         {pose === 'waving' && (
           <>
-            <rect x="16" y="6" width="3" height="5" fill="var(--green-secondary)" />
+            <rect x="16" y="6" width="3" height="5" fill="#2E5E6E" />
             <rect x="17" y="4" width="3" height="3" fill="#E6B89C" />
           </>
         )}
@@ -181,7 +199,11 @@ function PixelCompanionSprite({ pose }: { pose: CompanionPose }) {
   );
 }
 
-export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTrackProps) {
+export function RollingBallTrack({
+  activeIndex,
+  theme = 'night',
+  hidden = false,
+}: RollingBallTrackProps) {
   const isScreenMode = useScreenMode();
   const { prefersReducedMotion } = usePointer();
 
@@ -404,12 +426,13 @@ export function RollingBallTrack({ activeIndex, hidden = false }: RollingBallTra
               transform: `scaleX(${spriteFacesRight ? 1 : -1})`,
             }}
           >
-            <PixelCompanionSprite pose={activePose} />
+            <PixelCompanionSprite pose={activePose} theme={theme} />
           </div>
 
           <CompactPixelDesk
             isPushing={isMoving && !prefersReducedMotion}
             prefersReducedMotion={prefersReducedMotion}
+            theme={theme}
           />
 
           {!prefersReducedMotion && (

@@ -18,7 +18,7 @@ function EscalationPipelineGraphic() {
       </p>
       <svg viewBox="0 0 540 210" shapeRendering="crispEdges" className="h-auto w-full" aria-hidden="true">
         <rect x="8" y="10" width="144" height="190" rx="6" fill="var(--bg-surface)" stroke="var(--border-line)" />
-        <text x="20" y="34" fill="var(--cream-contrast)" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700">
+        <text x="20" y="34" fill="var(--text-heading)" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700">
           Temporal signals
         </text>
         {[
@@ -30,17 +30,17 @@ function EscalationPipelineGraphic() {
           '2011 – 2020',
         ].map((sig, i) => (
           <g key={sig}>
-            <rect x="20" y={52 + i * 23} width="5" height="5" fill="var(--green-terminal)" />
+            <rect x="20" y={52 + i * 23} width="5" height="5" fill="var(--accent-primary)" />
             <text x="32" y={58 + i * 23} fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace" fontSize="9">
               {sig}
             </text>
           </g>
         ))}
 
-        <path d="M 156 105 H 184" stroke="var(--green-terminal)" strokeWidth="1.8" strokeDasharray="4 3" />
+        <path d="M 156 105 H 184" stroke="var(--accent-primary)" strokeWidth="1.8" strokeDasharray="4 3" />
 
-        <rect x="188" y="10" width="212" height="190" rx="6" fill="var(--bg-surface)" stroke="var(--green-secondary)" />
-        <text x="202" y="34" fill="var(--cream-contrast)" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700">
+        <rect x="188" y="10" width="212" height="190" rx="6" fill="var(--bg-surface)" stroke="var(--accent-secondary)" />
+        <text x="202" y="34" fill="var(--text-heading)" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="700">
           Chronological CV
         </text>
         <text x="202" y="50" fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace" fontSize="8.8">
@@ -52,24 +52,24 @@ function EscalationPipelineGraphic() {
           const tw = 52 + fold * 18;
           return (
             <g key={fold}>
-              <rect x="202" y={y} width={tw} height="12" fill="var(--green-secondary)" />
-              <rect x={202 + tw + 4} y={y} width="12" height="12" fill="none" stroke="var(--cream-contrast)" strokeDasharray="2 2" />
-              <rect x={202 + tw + 20} y={y} width="26" height="12" fill="var(--green-terminal)" />
+              <rect x="202" y={y} width={tw} height="12" fill="var(--accent-secondary)" />
+              <rect x={202 + tw + 4} y={y} width="12" height="12" fill="none" stroke="var(--text-heading)" strokeDasharray="2 2" />
+              <rect x={202 + tw + 20} y={y} width="26" height="12" fill="var(--accent-primary)" />
             </g>
           );
         })}
 
-        <path d="M 404 105 H 426" stroke="var(--green-terminal)" strokeWidth="1.8" strokeDasharray="4 3" />
+        <path d="M 404 105 H 426" stroke="var(--accent-primary)" strokeWidth="1.8" strokeDasharray="4 3" />
 
-        <rect x="428" y="28" width="104" height="154" rx="6" fill="var(--bg-surface)" stroke="var(--cream-contrast)" strokeDasharray="4 3" />
-        <text x="454" y="64" fill="var(--green-terminal)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
+        <rect x="428" y="28" width="104" height="154" rx="6" fill="var(--bg-surface)" stroke="var(--text-heading)" strokeDasharray="4 3" />
+        <text x="454" y="64" fill="var(--accent-primary)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
           PR-AUC
         </text>
         <text x="448" y="80" fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace" fontSize="8.5">
           imbalanced
         </text>
         <line x1="444" y1="100" x2="516" y2="100" stroke="var(--border-line)" />
-        <text x="448" y="124" fill="var(--cream-contrast)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
+        <text x="448" y="124" fill="var(--text-heading)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
           TreeSHAP
         </text>
         <text x="440" y="140" fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace" fontSize="8">
@@ -88,16 +88,16 @@ function SensorDriftVisual() {
       </p>
       <svg viewBox="0 0 540 190" className="h-auto w-full" aria-hidden="true">
         <rect x="8" y="14" width="150" height="162" rx="8" fill="var(--bg-surface)" stroke="var(--border-line)" />
-        <text x="20" y="36" fill="var(--cream-contrast)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
+        <text x="20" y="36" fill="var(--text-heading)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
           Sensor drift curve
         </text>
-        <path d="M 22 142 C 62 138, 102 96, 144 64" fill="none" stroke="var(--cream-contrast)" strokeWidth="2" />
-        <path d="M 22 142 C 68 140, 108 134, 144 128" fill="none" stroke="var(--green-terminal)" strokeWidth="2" strokeDasharray="4 3" />
+        <path d="M 22 142 C 62 138, 102 96, 144 64" fill="none" stroke="var(--text-heading)" strokeWidth="2" />
+        <path d="M 22 142 C 68 140, 108 134, 144 128" fill="none" stroke="var(--accent-primary)" strokeWidth="2" strokeDasharray="4 3" />
 
-        <path d="M 162 95 H 186" stroke="var(--green-terminal)" strokeWidth="1.8" strokeDasharray="4 3" />
+        <path d="M 162 95 H 186" stroke="var(--accent-primary)" strokeWidth="1.8" strokeDasharray="4 3" />
 
-        <rect x="190" y="14" width="160" height="162" rx="8" fill="var(--bg-surface)" stroke="var(--green-secondary)" />
-        <text x="206" y="36" fill="var(--green-terminal)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
+        <rect x="190" y="14" width="160" height="162" rx="8" fill="var(--bg-surface)" stroke="var(--accent-secondary)" />
+        <text x="206" y="36" fill="var(--accent-primary)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
           Edge constraints
         </text>
         {[
@@ -114,10 +114,10 @@ function SensorDriftVisual() {
           </g>
         ))}
 
-        <path d="M 354 95 H 378" stroke="var(--cream-contrast)" strokeWidth="1.8" strokeDasharray="4 3" />
+        <path d="M 354 95 H 378" stroke="var(--text-heading)" strokeWidth="1.8" strokeDasharray="4 3" />
 
-        <rect x="382" y="14" width="150" height="162" rx="8" fill="var(--bg-surface)" stroke="var(--cream-contrast)" strokeDasharray="4 3" />
-        <text x="394" y="36" fill="var(--cream-contrast)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
+        <rect x="382" y="14" width="150" height="162" rx="8" fill="var(--bg-surface)" stroke="var(--text-heading)" strokeDasharray="4 3" />
+        <text x="394" y="36" fill="var(--text-heading)" fontFamily="JetBrains Mono, monospace" fontSize="10" fontWeight="700">
           Edge directions
         </text>
         {['Lightweight ML', 'Continual learn', 'Self-calibration', 'Explainable drift', 'Federated IoT'].map((d, i) => (

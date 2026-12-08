@@ -52,10 +52,13 @@ export function CdTransitionOverlay({ cut }: CdTransitionOverlayProps) {
       {/* Theme-aware veil peaking around midpoint (240ms) while desk/avatar snap cleanly behind */}
       <div className="animate-cd-veil absolute inset-0 bg-canvas" />
 
-      {/* Green terminal scanline beam sweeping top -> bottom via GPU transform */}
+      {/* Accent horizontal scanline beam sweeping top -> bottom via GPU transform */}
       <div
         data-cd-scanline
-        className="animate-cd-scanline absolute inset-x-0 top-0 h-10 border-b-[3px] border-accent bg-gradient-to-b from-transparent to-accent/25 shadow-[0_6px_28px_rgba(100,217,139,0.55)]"
+        className="animate-cd-scanline absolute inset-x-0 top-0 h-10 border-b-[3px] border-accent bg-gradient-to-b from-transparent to-accent/25"
+        style={{
+          boxShadow: '0 6px 28px color-mix(in srgb, var(--accent-primary) 55%, transparent)',
+        }}
       />
 
       {/* Bottom terminal command readout */}
