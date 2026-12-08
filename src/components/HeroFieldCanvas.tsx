@@ -142,38 +142,38 @@ function hexToRgbTriplet(hex: string, fallback: string): string {
 function readCanvasPalette(): CanvasPalette {
   if (typeof document === 'undefined') {
     return {
-      accentHex: '#64D98B',
-      accentRgb: '100, 217, 139',
-      secondaryRgb: '54, 156, 104',
-      headingHex: '#F1E8CF',
-      headingRgb: '241, 232, 207',
-      inkRgb: '231, 233, 232',
-      mutedRgb: '146, 155, 154',
-      charcoalHex: '#0D1015',
-      charcoalRgb: '13, 16, 21',
-      surfaceRgb: '23, 28, 36',
+      accentHex: '#FFB454',
+      accentRgb: '255, 180, 84',
+      secondaryRgb: '111, 227, 200',
+      headingHex: '#ECEAF4',
+      headingRgb: '236, 234, 244',
+      inkRgb: '236, 234, 244',
+      mutedRgb: '169, 174, 203',
+      charcoalHex: '#0E1220',
+      charcoalRgb: '14, 18, 32',
+      surfaceRgb: '23, 28, 48',
     };
   }
   const styles = getComputedStyle(document.documentElement);
-  const accentHex = styles.getPropertyValue('--green-terminal').trim() || '#64D98B';
-  const secondaryHex = styles.getPropertyValue('--green-secondary').trim() || '#369C68';
-  const headingHex = styles.getPropertyValue('--cream-contrast').trim() || '#F1E8CF';
-  const inkHex = styles.getPropertyValue('--text-main').trim() || '#E7E9E8';
-  const mutedHex = styles.getPropertyValue('--text-muted').trim() || '#929B9A';
-  const charcoalHex = styles.getPropertyValue('--bg-charcoal').trim() || '#0D1015';
-  const surfaceHex = styles.getPropertyValue('--bg-surface').trim() || '#171C24';
+  const accentHex = styles.getPropertyValue('--accent-primary').trim() || '#FFB454';
+  const secondaryHex = styles.getPropertyValue('--accent-secondary').trim() || '#6FE3C8';
+  const headingHex = styles.getPropertyValue('--text-heading').trim() || '#ECEAF4';
+  const inkHex = styles.getPropertyValue('--text-main').trim() || '#ECEAF4';
+  const mutedHex = styles.getPropertyValue('--text-muted').trim() || '#A9AECB';
+  const charcoalHex = styles.getPropertyValue('--bg-charcoal').trim() || '#0E1220';
+  const surfaceHex = styles.getPropertyValue('--bg-surface').trim() || '#171C30';
 
   return {
     accentHex,
-    accentRgb: hexToRgbTriplet(accentHex, '100, 217, 139'),
-    secondaryRgb: hexToRgbTriplet(secondaryHex, '54, 156, 104'),
+    accentRgb: hexToRgbTriplet(accentHex, '255, 180, 84'),
+    secondaryRgb: hexToRgbTriplet(secondaryHex, '111, 227, 200'),
     headingHex,
-    headingRgb: hexToRgbTriplet(headingHex, '241, 232, 207'),
-    inkRgb: hexToRgbTriplet(inkHex, '231, 233, 232'),
-    mutedRgb: hexToRgbTriplet(mutedHex, '146, 155, 154'),
+    headingRgb: hexToRgbTriplet(headingHex, '236, 234, 244'),
+    inkRgb: hexToRgbTriplet(inkHex, '236, 234, 244'),
+    mutedRgb: hexToRgbTriplet(mutedHex, '169, 174, 203'),
     charcoalHex,
-    charcoalRgb: hexToRgbTriplet(charcoalHex, '13, 16, 21'),
-    surfaceRgb: hexToRgbTriplet(surfaceHex, '23, 28, 36'),
+    charcoalRgb: hexToRgbTriplet(charcoalHex, '14, 18, 32'),
+    surfaceRgb: hexToRgbTriplet(surfaceHex, '23, 28, 48'),
   };
 }
 

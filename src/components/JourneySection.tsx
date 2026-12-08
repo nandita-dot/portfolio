@@ -12,10 +12,10 @@ function PixelStationSprite({ icon }: { icon: JourneyIconKey }) {
     case 'education':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="4" y="8" width="16" height="3" fill="var(--green-terminal)" />
-          <rect x="8" y="5" width="8" height="3" fill="var(--green-terminal)" />
-          <rect x="6" y="11" width="12" height="7" fill="var(--green-secondary)" />
-          <rect x="18" y="11" width="2" height="7" fill="var(--cream-contrast)" />
+          <rect x="4" y="8" width="16" height="3" fill="var(--accent-primary)" />
+          <rect x="8" y="5" width="8" height="3" fill="var(--accent-primary)" />
+          <rect x="6" y="11" width="12" height="7" fill="var(--accent-secondary)" />
+          <rect x="18" y="11" width="2" height="7" fill="var(--text-heading)" />
         </svg>
       );
     case 'hackathon':
@@ -25,27 +25,27 @@ function PixelStationSprite({ icon }: { icon: JourneyIconKey }) {
           <rect x="3" y="5" width="3" height="5" fill="#D9A441" />
           <rect x="18" y="5" width="3" height="5" fill="#D9A441" />
           <rect x="10" y="13" width="4" height="4" fill="#D9A441" />
-          <rect x="7" y="17" width="10" height="3" fill="var(--green-terminal)" />
+          <rect x="7" y="17" width="10" height="3" fill="var(--accent-primary)" />
         </svg>
       );
     case 'shortlist':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="5" y="12" width="3" height="3" fill="var(--green-terminal)" />
-          <rect x="8" y="15" width="3" height="3" fill="var(--green-terminal)" />
-          <rect x="11" y="12" width="3" height="3" fill="var(--green-terminal)" />
-          <rect x="14" y="9" width="3" height="3" fill="var(--cream-contrast)" />
-          <rect x="17" y="6" width="3" height="3" fill="var(--cream-contrast)" />
+          <rect x="5" y="12" width="3" height="3" fill="var(--accent-primary)" />
+          <rect x="8" y="15" width="3" height="3" fill="var(--accent-primary)" />
+          <rect x="11" y="12" width="3" height="3" fill="var(--accent-primary)" />
+          <rect x="14" y="9" width="3" height="3" fill="var(--text-heading)" />
+          <rect x="17" y="6" width="3" height="3" fill="var(--text-heading)" />
         </svg>
       );
     case 'classroom':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="3" y="4" width="18" height="12" fill="var(--green-terminal)" />
+          <rect x="3" y="4" width="18" height="12" fill="var(--accent-primary)" />
           <rect x="5" y="6" width="14" height="8" fill="var(--bg-charcoal)" />
-          <rect x="7" y="8" width="6" height="2" fill="var(--cream-contrast)" />
-          <rect x="10" y="16" width="4" height="2" fill="var(--green-secondary)" />
-          <rect x="7" y="18" width="10" height="2" fill="var(--green-terminal)" />
+          <rect x="7" y="8" width="6" height="2" fill="var(--text-heading)" />
+          <rect x="10" y="16" width="4" height="2" fill="var(--accent-secondary)" />
+          <rect x="7" y="18" width="10" height="2" fill="var(--accent-primary)" />
         </svg>
       );
     case 'analytics':
@@ -53,55 +53,55 @@ function PixelStationSprite({ icon }: { icon: JourneyIconKey }) {
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
           <rect x="4" y="4" width="2" height="16" fill="var(--text-muted)" />
           <rect x="4" y="18" width="16" height="2" fill="var(--text-muted)" />
-          <rect x="8" y="13" width="3" height="5" fill="var(--green-secondary)" />
-          <rect x="12" y="9" width="3" height="9" fill="var(--green-terminal)" />
-          <rect x="16" y="6" width="3" height="12" fill="var(--cream-contrast)" />
+          <rect x="8" y="13" width="3" height="5" fill="var(--accent-secondary)" />
+          <rect x="12" y="9" width="3" height="9" fill="var(--accent-primary)" />
+          <rect x="16" y="6" width="3" height="12" fill="var(--text-heading)" />
         </svg>
       );
     case 'research':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="5" y="3" width="14" height="18" fill="var(--bg-surface)" stroke="var(--cream-contrast)" strokeWidth="1.5" />
-          <rect x="8" y="7" width="8" height="2" fill="var(--green-terminal)" />
+          <rect x="5" y="3" width="14" height="18" fill="var(--bg-surface)" stroke="var(--text-heading)" strokeWidth="1.5" />
+          <rect x="8" y="7" width="8" height="2" fill="var(--accent-primary)" />
           <rect x="8" y="11" width="8" height="2" fill="var(--text-muted)" />
-          <rect x="8" y="15" width="5" height="2" fill="var(--green-terminal)" />
+          <rect x="8" y="15" width="5" height="2" fill="var(--accent-primary)" />
         </svg>
       );
     case 'ledger':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="4" y="5" width="7" height="6" fill="var(--green-terminal)" />
-          <rect x="13" y="13" width="7" height="6" fill="var(--cream-contrast)" />
-          <rect x="11" y="7" width="4" height="2" fill="var(--green-secondary)" />
-          <rect x="15" y="7" width="2" height="6" fill="var(--green-secondary)" />
+          <rect x="4" y="5" width="7" height="6" fill="var(--accent-primary)" />
+          <rect x="13" y="13" width="7" height="6" fill="var(--text-heading)" />
+          <rect x="11" y="7" width="4" height="2" fill="var(--accent-secondary)" />
+          <rect x="15" y="7" width="2" height="6" fill="var(--accent-secondary)" />
         </svg>
       );
     case 'benchmark':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="4" y="10" width="3" height="4" fill="var(--green-terminal)" />
-          <rect x="7" y="7" width="3" height="3" fill="var(--green-terminal)" />
-          <rect x="7" y="14" width="3" height="3" fill="var(--green-terminal)" />
-          <rect x="17" y="10" width="3" height="4" fill="var(--cream-contrast)" />
-          <rect x="14" y="7" width="3" height="3" fill="var(--cream-contrast)" />
-          <rect x="14" y="14" width="3" height="3" fill="var(--cream-contrast)" />
+          <rect x="4" y="10" width="3" height="4" fill="var(--accent-primary)" />
+          <rect x="7" y="7" width="3" height="3" fill="var(--accent-primary)" />
+          <rect x="7" y="14" width="3" height="3" fill="var(--accent-primary)" />
+          <rect x="17" y="10" width="3" height="4" fill="var(--text-heading)" />
+          <rect x="14" y="7" width="3" height="3" fill="var(--text-heading)" />
+          <rect x="14" y="14" width="3" height="3" fill="var(--text-heading)" />
         </svg>
       );
     case 'leadership':
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="10" y="4" width="4" height="4" fill="var(--green-terminal)" />
-          <rect x="8" y="9" width="8" height="4" fill="var(--green-secondary)" />
-          <rect x="4" y="15" width="4" height="4" fill="var(--cream-contrast)" />
-          <rect x="16" y="15" width="4" height="4" fill="var(--cream-contrast)" />
+          <rect x="10" y="4" width="4" height="4" fill="var(--accent-primary)" />
+          <rect x="8" y="9" width="8" height="4" fill="var(--accent-secondary)" />
+          <rect x="4" y="15" width="4" height="4" fill="var(--text-heading)" />
+          <rect x="16" y="15" width="4" height="4" fill="var(--text-heading)" />
         </svg>
       );
     case 'cloud':
     default:
       return (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges" className="h-5 w-5" aria-hidden="true">
-          <rect x="7" y="8" width="8" height="4" fill="var(--cream-contrast)" />
-          <rect x="4" y="11" width="16" height="6" fill="var(--green-terminal)" />
+          <rect x="7" y="8" width="8" height="4" fill="var(--text-heading)" />
+          <rect x="4" y="11" width="16" height="6" fill="var(--accent-primary)" />
         </svg>
       );
   }
@@ -173,7 +173,7 @@ export function JourneySection() {
                         : 'M 600 16 H 495 L 470 8 H 325 L 300 24 H 155 L 130 16 H 0'
                     }
                     fill="none"
-                    stroke="var(--green-terminal)"
+                    stroke="var(--accent-primary)"
                     strokeWidth="2.5"
                     pathLength={100}
                     strokeDasharray="100"
@@ -194,7 +194,7 @@ export function JourneySection() {
                   <path
                     d="M 0 0 H 24 V 100 H 0"
                     fill="none"
-                    stroke="var(--green-terminal)"
+                    stroke="var(--accent-primary)"
                     strokeOpacity="0.75"
                     strokeWidth="2.4"
                     vectorEffect="non-scaling-stroke"

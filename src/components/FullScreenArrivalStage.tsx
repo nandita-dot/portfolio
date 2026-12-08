@@ -6,6 +6,31 @@ import { TERMINAL_COMMITS, WorkstationSceneSvg } from './WorkstationSceneSvg';
 
 const BOOT_TITLE = '> NANDITA-NAIR // booting...';
 
+/**
+ * Single timing & easing configuration for the Hero full-screen arrival sequence (~7.8s total desktop / ~4.3s mobile).
+ * Adjust values here (all times in milliseconds except dockDurationSec) to tune pacing without touching logic.
+ */
+export const ARRIVAL_TIMINGS = {
+  bootTypingIntervalMs: 24,
+  crtLogCycleMs: 2200,
+  focusDelayMs: 30,
+  deskMs: 1650,
+  monitorMs: 2250,
+  keyboardMs: 2850,
+  lampMs: 3450,
+  walkMs: 4200, // 750ms pause after lamp lands so the assembled desk holds before walk-in
+  walkDurationMs: 1450,
+  walkEasing: 'cubic-bezier(0.42, 0, 0.2, 1)',
+  seatedMs: 5700,
+  dockMs: 6850, // 1150ms pause after sitting + annotation lands before docking
+  dockDurationSec: 0.95,
+  backdropFadeDurationSec: 0.78,
+  completeMs: 7800,
+  mobileSeatedMs: 1200,
+  mobileDockMs: 3300,
+  mobileCompleteMs: 4300,
+} as const;
+
 type StagePhase =
   | 'boot'
   | 'desk'
@@ -83,7 +108,7 @@ export function FullScreenArrivalStage({
 
     const focusTimer = window.setTimeout(() => {
       skipBtnRef.current?.focus();
-    }, 30);
+    }, ARRIVAL_TIMINGS.focusDelayMs);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === ' ') {
@@ -112,7 +137,7 @@ export function FullScreenArrivalStage({
         }
         return prev + 1;
       });
-    }, 18);
+    }, ARRIVAL_TIMINGS.bootTypingIntervalMs);
     return () => window.clearInterval(id);
   }, [active, prefersReducedMotion]);
 
@@ -121,11 +146,11 @@ export function FullScreenArrivalStage({
     if (!active || prefersReducedMotion) return;
     const id = window.setInterval(() => {
       setActiveLineIdx((prev) => (prev + 1) % TERMINAL_COMMITS.length);
-    }, 1800);
+    }, ARRIVAL_TIMINGS.crtLogCycleMs);
     return () => window.clearInterval(id);
   }, [active, prefersReducedMotion]);
 
-  // Master timeline (~5.6s desktop / ~3.2s lightweight mobile fallback)
+  // Master timeline (~7.8s desktop / ~4.3s lightweight mobile fallback)
   useEffect(() => {
     if (!active || prefersReducedMotion) return;
     completedRef.current = false;
@@ -134,12 +159,12 @@ export function FullScreenArrivalStage({
     setDockDelta(null);
 
     if (!isScreenMode) {
-      const m1 = window.setTimeout(() => setPhase('seated'), 900);
+      const m1 = window.setTimeout(() => setPhase('seated'), ARRIVAL_TIMINGS.mobileSeatedMs);
       const m2 = window.setTimeout(() => {
         onDockStart();
         setPhase('dock');
-      }, 2450);
-      const m3 = window.setTimeout(finishStage, 3200);
+      }, ARRIVAL_TIMINGS.mobileDockMs);
+      const m3 = window.setTimeout(finishStage, ARRIVAL_TIMINGS.mobileCompleteMs);
       return () => {
         window.clearTimeout(m1);
         window.clearTimeout(m2);
@@ -147,20 +172,20 @@ export function FullScreenArrivalStage({
       };
     }
 
-    const tDesk = window.setTimeout(() => setPhase('desk'), 1250);
-    const tMon = window.setTimeout(() => setPhase('monitor'), 1700);
-    const tKb = window.setTimeout(() => setPhase('keyboard'), 2200);
-    const tLamp = window.setTimeout(() => setPhase('lamp'), 2650);
+    const tDesk = window.setTimeout(() => setPhase('desk'), ARRIVAL_TIMINGS.deskMs);
+    const tMon = window.setTimeout(() => setPhase('monitor'), ARRIVAL_TIMINGS.monitorMs);
+    const tKb = window.setTimeout(() => setPhase('keyboard'), ARRIVAL_TIMINGS.keyboardMs);
+    const tLamp = window.setTimeout(() => setPhase('lamp'), ARRIVAL_TIMINGS.lampMs);
     const tWalk = window.setTimeout(() => {
       setPhase('walk');
       requestAnimationFrame(() => setWalkTriggered(true));
-    }, 3200);
-    const tSeated = window.setTimeout(() => setPhase('seated'), 4300);
+    }, ARRIVAL_TIMINGS.walkMs);
+    const tSeated = window.setTimeout(() => setPhase('seated'), ARRIVAL_TIMINGS.seatedMs);
     const tDock = window.setTimeout(() => {
       onDockStart();
       setPhase('dock');
-    }, 5050);
-    const tEnd = window.setTimeout(finishStage, 5800);
+    }, ARRIVAL_TIMINGS.dockMs);
+    const tEnd = window.setTimeout(finishStage, ARRIVAL_TIMINGS.completeMs);
 
     return () => {
       window.clearTimeout(tDesk);
@@ -242,7 +267,7 @@ export function FullScreenArrivalStage({
         aria-hidden="true"
         initial={{ opacity: 1 }}
         animate={{ opacity: isDocking ? 0 : 1 }}
-        transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: ARRIVAL_TIMINGS.backdropFadeDurationSec, ease: [0.42, 0, 0.2, 1] }}
         className="absolute inset-0 bg-canvas"
       >
         {showRoom && (
@@ -326,7 +351,7 @@ export function FullScreenArrivalStage({
                   }
                 : { x: 0, y: 0, scale: 1, opacity: 1 }
             }
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: ARRIVAL_TIMINGS.dockDurationSec, ease: [0.42, 0, 0.2, 1] }}
             style={{ transformOrigin: 'center center' }}
             className={`w-full overflow-hidden rounded-[14px] border border-line bg-deep shadow-2xl ${
               isScreenMode
@@ -363,6 +388,8 @@ export function FullScreenArrivalStage({
                   prefersReducedMotion={prefersReducedMotion}
                   activeLineIdx={activeLineIdx}
                   arrivalStage={idx}
+                  walkDurationMs={ARRIVAL_TIMINGS.walkDurationMs}
+                  walkEasing={ARRIVAL_TIMINGS.walkEasing}
                   className={`mx-auto h-auto w-full ${
                     isScreenMode ? 'max-h-[clamp(220px,50dvh,430px)] w-auto' : ''
                   }`}
